@@ -98,6 +98,15 @@ public class UserManagementService implements UserManagementUseCases {
     }
 
     @Override
+    public User updateRole(Long userId, Role newRole) {
+        User user = getOrThrow(userId);
+        User updated = new User(
+                user.id(), user.tenantId(), user.username(), user.passwordHash(), user.fullName(),
+                newRole, user.active(), user.allowedMenus(), user.employeeId());
+        return repository.save(updated);
+    }
+
+    @Override
     public void changeOwnPassword(Long userId, String currentPassword, String newPassword) {
         User user = getOrThrow(userId);
         if (!passwordEncoder.matches(currentPassword, user.passwordHash())) {

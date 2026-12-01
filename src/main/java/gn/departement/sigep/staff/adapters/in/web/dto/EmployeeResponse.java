@@ -12,7 +12,10 @@ public record EmployeeResponse(
         Genre genre,
         Long positionId,
         String phone,
+        String phone2,
         String city,
+        String email,
+        String profession,
         boolean active
 ) {
 
@@ -26,7 +29,10 @@ public record EmployeeResponse(
                 employee.genre(),
                 employee.positionId(),
                 employee.phone(),
+                employee.phone2(),
                 employee.city(),
+                employee.email(),
+                employee.profession(),
                 employee.active()
         );
     }

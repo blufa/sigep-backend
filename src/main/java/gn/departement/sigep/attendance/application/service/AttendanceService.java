@@ -19,8 +19,11 @@ import gn.departement.sigep.staff.application.port.out.EmployeeRepository;
 import gn.departement.sigep.staff.application.port.out.PositionRepository;
 import gn.departement.sigep.staff.domain.Employee;
 import gn.departement.sigep.staff.domain.Position;
+import jakarta.persistence.LockModeType;
+import jakarta.persistence.Version;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
+import org.springframework.data.jpa.repository.Lock;
 import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
 

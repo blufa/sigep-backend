@@ -51,8 +51,14 @@ class EmployeeJpaEntity {
 
     private String phone;
 
+    private String phone2;
+
     @Column(name = "city")
     private String city;
+
+    private String email;
+
+    private String profession;
 
     @Column(nullable = false)
     private Boolean active = true;

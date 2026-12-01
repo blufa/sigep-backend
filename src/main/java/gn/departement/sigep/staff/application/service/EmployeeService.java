@@ -69,7 +69,10 @@ public class EmployeeService implements EmployeeUseCases {
                 command.genre(),
                 command.positionId(),
                 command.phone(),
+                command.phone2(),
                 command.city(),
+                command.email(),
+                command.profession(),
                 true,
                 now,
                 now
@@ -94,7 +97,10 @@ public class EmployeeService implements EmployeeUseCases {
                 command.genre(),
                 command.positionId(),
                 command.phone(),
+                command.phone2(),
                 command.city(),
+                command.email(),
+                command.profession(),
                 command.active(),
                 existing.createdAt(),
                 Instant.now()

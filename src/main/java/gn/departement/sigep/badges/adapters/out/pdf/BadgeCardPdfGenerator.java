@@ -29,22 +29,25 @@ import java.util.List;
 import javax.imageio.ImageIO;
 
 /**
- * Rend la carte de badge employé en PDF (OpenPDF), gabarit officiel CR80
- * portrait (54 x 85.6 mm) validé par le client (voir sigep-ui/docs/Badge
- * Ministère.*) : liseré tricolore, en-tête ministère/service, identité,
- * QR code secret de pointage, pied "BADGE AGENT".
+ * Rend la carte de badge employé en PDF (OpenPDF), gabarit officiel
+ * portrait 55,125 x 85,407mm (mesuré dans DIMENSION BADGE.pdf fourni par le
+ * client — proche du CR80 générique mais pas identique) : liseré tricolore,
+ * en-tête ministère/service, identité, QR code secret de pointage, pied
+ * "BADGE AGENT".
  *
  * Les tailles (police, marges) sont dérivées du gabarit source (canevas
- * 540x856px = 54x85.6mm) via le facteur PX ci-dessous, pour reproduire
- * fidèlement les proportions sur une vraie carte CR80 — d'où des corps de
- * police très réduits (3-8pt), normaux sur un badge imprimé à cette taille.
+ * 540x856px ramené à CARD_WIDTH/CARD_HEIGHT) via le facteur PX ci-dessous,
+ * pour reproduire fidèlement les proportions sur une vraie carte imprimée —
+ * d'où des corps de police très réduits (3-8pt), normaux à cette taille.
  */
 @Component
 public class BadgeCardPdfGenerator implements BadgeCardRenderer {
 
     private static final float MM = 2.83465f;
-    private static final float CARD_WIDTH = 54f * MM;
-    private static final float CARD_HEIGHT = 85.6f * MM;
+    // Dimensions exactes mesurées dans DIMENSION BADGE.pdf (gabarit fourni par le client) —
+    // 55,125 x 85,407mm, pas le CR80 générique (54 x 85,6mm).
+    private static final float CARD_WIDTH = 55.125f * MM;
+    private static final float CARD_HEIGHT = 85.407f * MM;
     /** points par pixel du gabarit source (canevas 540px de large = CARD_WIDTH). */
     private static final float PX = CARD_WIDTH / 540f;
     private static final int SHEET_COLUMNS = 3;

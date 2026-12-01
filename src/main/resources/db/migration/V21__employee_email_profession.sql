@@ -1,0 +1,2 @@
+ALTER TABLE employees ADD COLUMN email VARCHAR(150);
+ALTER TABLE employees ADD COLUMN profession VARCHAR(150);
