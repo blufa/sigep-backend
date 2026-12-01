@@ -5,7 +5,6 @@ import gn.departement.sigep.minutes.adapters.in.web.dto.MinutesPointDto;
 import gn.departement.sigep.minutes.adapters.in.web.dto.MinutesRequest;
 import gn.departement.sigep.minutes.adapters.in.web.dto.MinutesResponse;
 import gn.departement.sigep.minutes.application.port.in.MinutesUseCases;
-import gn.departement.sigep.minutes.domain.MeetingMinutes;
 import jakarta.validation.Valid;
 import org.springframework.data.domain.Pageable;
 import org.springframework.http.HttpHeaders;
@@ -36,7 +35,7 @@ public class MinutesController {
 
     @GetMapping
     public PageResponse<MinutesResponse> list(Pageable pageable) {
-        PageResponse<MeetingMinutes> page = useCases.list(pageable);
+        PageResponse<MinutesUseCases.MinutesView> page = useCases.list(pageable);
         return new PageResponse<>(
                 page.items().stream().map(MinutesResponse::from).toList(),
                 page.page(), page.size(), page.totalItems(), page.totalPages());
@@ -74,8 +73,7 @@ public class MinutesController {
     private MinutesUseCases.MinutesCommand toCommand(MinutesRequest request) {
         List<MinutesPointDto> points = request.points() != null ? request.points() : List.of();
         return new MinutesUseCases.MinutesCommand(
-                request.numero(), request.date(), request.debut(), request.fin(), request.objet(), request.lieu(),
-                request.president(), request.secretaire(),
+                request.meetingId(), request.fin(), request.president(), request.secretaire(),
                 request.presents() != null ? request.presents() : List.of(),
                 request.absents() != null ? request.absents() : List.of(),
                 points.stream().map(MinutesPointDto::toDomain).toList(),

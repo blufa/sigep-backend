@@ -22,6 +22,8 @@ import org.springframework.stereotype.Component;
 
 import java.awt.Color;
 import java.io.ByteArrayOutputStream;
+import java.time.LocalDate;
+import java.time.LocalTime;
 import java.time.format.DateTimeFormatter;
 import java.time.format.TextStyle;
 import java.util.Base64;
@@ -31,7 +33,8 @@ import java.util.Locale;
 /**
  * Procès-verbal de réunion (PV), format A4, reproduisant le design fourni par le client
  * ("Modèle PV réunion SNIESM/PV Reunion SNIESM.dc.html") — en-tête ministère/service résolu
- * dynamiquement depuis le tenant courant (jamais de nom d'organisation en dur).
+ * dynamiquement depuis le tenant courant (jamais de nom d'organisation en dur), objet/date/
+ * horaire/lieu repris de la réunion associée ({@link MinutesPdfView#objet()} etc.).
  */
 @Component
 public class MinutesPdfGenerator implements MinutesPdfRenderer {
@@ -57,13 +60,13 @@ public class MinutesPdfGenerator implements MinutesPdfRenderer {
 
             document.add(header(view));
             document.add(title());
-            document.add(subtitle(m.objet()));
-            document.add(infoGrid(m));
+            document.add(subtitle(view.objet()));
+            document.add(infoGrid(view));
             document.add(nameSection("PRÉSENTS", m.presents()));
             if (m.absents() != null && !m.absents().isEmpty()) {
                 document.add(nameSection("ABSENTS / EXCUSÉS", m.absents()));
             }
-            document.add(openingParagraph(m));
+            document.add(openingParagraph(view));
             document.add(agendaList(m.points()));
             for (MinutesPoint point : m.points()) {
                 document.add(pointSection(m.points().indexOf(point) + 1, point));
@@ -74,7 +77,7 @@ public class MinutesPdfGenerator implements MinutesPdfRenderer {
             }
             document.add(closingParagraph(m));
             document.add(signatureBlock(m));
-            document.add(footer(m));
+            document.add(footer(view));
 
             document.close();
             return out.toByteArray();
@@ -122,8 +125,8 @@ public class MinutesPdfGenerator implements MinutesPdfRenderer {
         Paragraph numero = new Paragraph();
         numero.setAlignment(Element.ALIGN_RIGHT);
         numero.add(new Chunk("PV n° ", metaFont));
-        numero.add(new Chunk(nullToEmpty(m(view).numero()), metaBold));
-        Paragraph date = new Paragraph(dateLong(view), metaFont);
+        numero.add(new Chunk(nullToEmpty(view.minutes().numero()), metaBold));
+        Paragraph date = new Paragraph(dateLong(view.date()), metaFont);
         date.setAlignment(Element.ALIGN_RIGHT);
         right.addElement(numero);
         right.addElement(date);
@@ -149,7 +152,8 @@ public class MinutesPdfGenerator implements MinutesPdfRenderer {
         return p;
     }
 
-    private PdfPTable infoGrid(MeetingMinutes m) {
+    private PdfPTable infoGrid(MinutesPdfView view) {
+        MeetingMinutes m = view.minutes();
         PdfPTable table = new PdfPTable(4);
         table.setWidthPercentage(100);
         table.setWidths(new float[]{1.1f, 2.6f, 1.1f, 2.6f});
@@ -157,9 +161,9 @@ public class MinutesPdfGenerator implements MinutesPdfRenderer {
         table.getDefaultCell().setBorder(Rectangle.BOX);
         table.getDefaultCell().setBorderColor(GRAY_BORDER);
 
-        infoCell(table, "Date", dateLong(m));
-        infoCell(table, "Horaire", timeRange(m));
-        infoCell(table, "Lieu", nullToEmpty(m.lieu()));
+        infoCell(table, "Date", dateLong(view.date()));
+        infoCell(table, "Horaire", timeRange(view.debut(), m.fin()));
+        infoCell(table, "Lieu", nullToEmpty(view.lieu()));
         infoCell(table, "Présidence", nullToEmpty(m.president()));
         infoCell(table, "Secrétariat", nullToEmpty(m.secretaire()));
         infoCell(table, "Participants", (m.presents() != null ? m.presents().size() : 0) + " présent(s)");
@@ -197,9 +201,9 @@ public class MinutesPdfGenerator implements MinutesPdfRenderer {
         return p;
     }
 
-    private Paragraph openingParagraph(MeetingMinutes m) {
-        String text = "La séance est ouverte à " + nullToEmpty(fmtTime(m.debut()))
-                + " sous la présidence de " + nullToEmpty(m.president()) + ". L'ordre du jour est le suivant :";
+    private Paragraph openingParagraph(MinutesPdfView view) {
+        String text = "La séance est ouverte à " + nullToEmpty(fmtTime(view.debut()))
+                + " sous la présidence de " + nullToEmpty(view.minutes().president()) + ". L'ordre du jour est le suivant :";
         return bodyParagraph(text, 10f);
     }
 
@@ -303,9 +307,10 @@ public class MinutesPdfGenerator implements MinutesPdfRenderer {
         return wrapper;
     }
 
-    private Paragraph footer(MeetingMinutes m) {
+    private Paragraph footer(MinutesPdfView view) {
         Font font = FontFactory.getFont(FontFactory.HELVETICA, 8f, FOOTER_GRAY);
-        String text = "Fait à " + nullToEmpty(m.lieu()) + ", le " + dateLong(m) + " · PV n° " + nullToEmpty(m.numero());
+        String text = "Fait à " + nullToEmpty(view.lieu()) + ", le " + dateLong(view.date())
+                + " · PV n° " + nullToEmpty(view.minutes().numero());
         Paragraph p = new Paragraph(text, font);
         p.setAlignment(Element.ALIGN_CENTER);
         p.setSpacingBefore(6f);
@@ -343,33 +348,25 @@ public class MinutesPdfGenerator implements MinutesPdfRenderer {
         return cell;
     }
 
-    private MeetingMinutes m(MinutesPdfView view) {
-        return view.minutes();
-    }
-
-    private String dateLong(MinutesPdfView view) {
-        return dateLong(view.minutes());
-    }
-
-    private String dateLong(MeetingMinutes m) {
-        if (m.date() == null) {
+    private String dateLong(LocalDate date) {
+        if (date == null) {
             return "";
         }
-        String dayOfWeek = m.date().getDayOfWeek().getDisplayName(TextStyle.FULL, Locale.FRENCH);
-        String month = m.date().getMonth().getDisplayName(TextStyle.FULL, Locale.FRENCH);
-        return dayOfWeek + " " + m.date().getDayOfMonth() + " " + month + " " + m.date().getYear();
+        String dayOfWeek = date.getDayOfWeek().getDisplayName(TextStyle.FULL, Locale.FRENCH);
+        String month = date.getMonth().getDisplayName(TextStyle.FULL, Locale.FRENCH);
+        return dayOfWeek + " " + date.getDayOfMonth() + " " + month + " " + date.getYear();
     }
 
-    private String timeRange(MeetingMinutes m) {
-        String debut = fmtTime(m.debut());
-        String fin = fmtTime(m.fin());
-        if (fin == null) {
-            return debut;
+    private String timeRange(LocalTime debut, LocalTime fin) {
+        String debutStr = fmtTime(debut);
+        String finStr = fmtTime(fin);
+        if (finStr == null) {
+            return debutStr;
         }
-        return debut + " – " + fin;
+        return debutStr + " – " + finStr;
     }
 
-    private String fmtTime(java.time.LocalTime time) {
+    private String fmtTime(LocalTime time) {
         return time != null ? time.format(DateTimeFormatter.ofPattern("HH:mm")) : null;
     }
 

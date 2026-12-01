@@ -6,6 +6,8 @@ import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Component;
 
+import java.time.ZoneId;
+import java.time.ZonedDateTime;
 import java.util.Optional;
 
 @Component
@@ -37,5 +39,13 @@ class MinutesPersistenceAdapter implements MinutesRepository {
     @Override
     public void deleteById(Long id) {
         jpaRepository.deleteById(id);
+    }
+
+    @Override
+    public long countCreatedInYear(int year) {
+        ZoneId zone = ZoneId.of("Africa/Conakry");
+        var start = ZonedDateTime.of(year, 1, 1, 0, 0, 0, 0, zone).toInstant();
+        var end = ZonedDateTime.of(year + 1, 1, 1, 0, 0, 0, 0, zone).toInstant();
+        return jpaRepository.countByCreatedAtBetween(start, end);
     }
 }

@@ -17,7 +17,6 @@ import lombok.Setter;
 import org.hibernate.annotations.Filter;
 
 import java.time.Instant;
-import java.time.LocalDate;
 import java.time.LocalTime;
 import java.util.ArrayList;
 import java.util.List;
@@ -37,21 +36,14 @@ class MinutesJpaEntity {
     @Column(name = "tenant_id", nullable = false)
     private Long tenantId;
 
+    @Column(name = "meeting_id", nullable = false)
+    private Long meetingId;
+
     @Column(nullable = false)
     private String numero;
 
-    @Column(nullable = false)
-    private LocalDate date;
-
-    @Column(nullable = false)
-    private LocalTime debut;
-
     private LocalTime fin;
 
-    @Column(nullable = false)
-    private String objet;
-
-    private String lieu;
     private String president;
     private String secretaire;
 

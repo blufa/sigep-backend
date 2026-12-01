@@ -1,6 +1,6 @@
 package gn.departement.sigep.minutes.adapters.in.web.dto;
 
-import gn.departement.sigep.minutes.domain.MeetingMinutes;
+import gn.departement.sigep.minutes.application.port.in.MinutesUseCases;
 
 import java.time.Instant;
 import java.time.LocalDate;
@@ -9,6 +9,8 @@ import java.util.List;
 
 public record MinutesResponse(
         Long id,
+        Long meetingId,
+        String meetingTitle,
         String numero,
         LocalDate date,
         LocalTime debut,
@@ -27,10 +29,11 @@ public record MinutesResponse(
         Instant updatedAt
 ) {
 
-    public static MinutesResponse from(MeetingMinutes m) {
+    public static MinutesResponse from(MinutesUseCases.MinutesView v) {
         return new MinutesResponse(
-                m.id(), m.numero(), m.date(), m.debut(), m.fin(), m.objet(), m.lieu(), m.president(), m.secretaire(),
-                m.presents(), m.absents(), m.points().stream().map(MinutesPointDto::from).toList(), m.divers(),
-                m.signatureSecretaire(), m.signaturePresident(), m.createdAt(), m.updatedAt());
+                v.id(), v.meetingId(), v.meetingTitle(), v.numero(), v.date(), v.debut(), v.fin(), v.objet(), v.lieu(),
+                v.president(), v.secretaire(), v.presents(), v.absents(),
+                v.points().stream().map(MinutesPointDto::from).toList(), v.divers(),
+                v.signatureSecretaire(), v.signaturePresident(), v.createdAt(), v.updatedAt());
     }
 }

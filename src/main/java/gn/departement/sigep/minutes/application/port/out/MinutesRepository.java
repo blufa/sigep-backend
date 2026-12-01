@@ -15,4 +15,8 @@ public interface MinutesRepository {
     Page<MeetingMinutes> findAll(Pageable pageable);
 
     void deleteById(Long id);
+
+    /** Nombre de PV déjà créés cette année (tenant courant, filtre Hibernate) — base du numéro
+     * généré à la création, voir {@code MinutesService#nextNumero}. */
+    long countCreatedInYear(int year);
 }
