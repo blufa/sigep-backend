@@ -9,6 +9,8 @@ public record BusinessCardView(
         /** Titre professionnel/académique (ex. "Architecte") — {@code null}/vide si non renseigné. */
         String profession,
         String phone,
+        /** Second numéro — {@code null}/vide si non renseigné (pas de 2e ligne TÉL.). */
+        String phone2,
         /** {@code null}/vide si non renseigné — la ligne E-MAIL du verso est alors omise. */
         String email,
         String ministryName,

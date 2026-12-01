@@ -12,6 +12,7 @@ public record EmployeeRequest(
         @NotNull(message = "Le genre est requis") Genre genre,
         Long positionId,
         String phone,
+        String phone2,
         String city,
         String email,
         String profession,

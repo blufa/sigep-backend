@@ -87,7 +87,7 @@ class AttendanceServiceTest {
         when(badgeUseCases.findActiveByQrToken(QR_TOKEN)).thenReturn(badge);
 
         Employee inactiveEmployee = new Employee(
-                EMPLOYEE_ID, 1L, "ETAT-00123", "Camara", "Mamadou", null, Genre.HOMME, null, null, null, null, null,
+                EMPLOYEE_ID, 1L, "ETAT-00123", "Camara", "Mamadou", null, Genre.HOMME, null, null, null, null, null, null,
                 false, Instant.now(), Instant.now());
         when(employeeRepository.findById(EMPLOYEE_ID)).thenReturn(Optional.of(inactiveEmployee));
 
@@ -102,7 +102,7 @@ class AttendanceServiceTest {
 
         Employee employee = new Employee(
                 EMPLOYEE_ID, 1L, "ETAT-00123", "Camara", "Mamadou", "Agent de maîtrise", Genre.HOMME, null,
-                "620000000", "Conakry", null, null, true, Instant.now(), Instant.now());
+                "620000000", null, "Conakry", null, null, true, Instant.now(), Instant.now());
         when(employeeRepository.findById(EMPLOYEE_ID)).thenReturn(Optional.of(employee));
     }
 }

@@ -51,6 +51,8 @@ class EmployeeJpaEntity {
 
     private String phone;
 
+    private String phone2;
+
     @Column(name = "city")
     private String city;
 

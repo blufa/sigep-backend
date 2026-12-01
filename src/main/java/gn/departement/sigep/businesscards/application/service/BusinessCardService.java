@@ -60,6 +60,7 @@ public class BusinessCardService implements BusinessCardUseCases {
                 positionTitle,
                 employee.profession(),
                 employee.phone(),
+                employee.phone2(),
                 employee.email(),
                 organization.ministryName(),
                 organization.serviceName()

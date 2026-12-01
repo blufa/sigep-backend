@@ -1,0 +1,1 @@
+ALTER TABLE employees ADD COLUMN phone2 VARCHAR(30);

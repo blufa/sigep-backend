@@ -38,8 +38,10 @@ import java.util.Map;
 public class BusinessCardPdfGenerator implements BusinessCardRenderer {
 
     private static final float MM = 2.83465f;
-    private static final float CARD_WIDTH = 85f * MM;
-    private static final float CARD_HEIGHT = 55f * MM;
+    // Dimensions exactes mesurées dans DIMENSION BADGE.pdf (page 2, gabarit fourni par le client) —
+    // 85,407 x 55,125mm, pas 85 x 55mm.
+    private static final float CARD_WIDTH = 85.407f * MM;
+    private static final float CARD_HEIGHT = 55.125f * MM;
     private static final int SHEET_COLUMNS = 2;
     private static final float SHEET_MARGIN_X = 15f * MM;
     private static final float SHEET_MARGIN_Y = 3f * MM;
@@ -218,8 +220,6 @@ public class BusinessCardPdfGenerator implements BusinessCardRenderer {
         addTricolorLine(center);
         addDivider(center, 1.1f);
         addCentered(center, upper(card.ministryName(), DEFAULT_MINISTRY), FontFactory.getFont(FontFactory.HELVETICA_BOLD, 5f, BLUE), 0f, 1.2f * 5f, 0f);
-        addDivider(center, 1.1f);
-        addCentered(center, serviceWithAcronym(card.serviceName()), FontFactory.getFont(FontFactory.HELVETICA, 5.4f, GRAY_TEXT), 0f, 1.2f * 5.4f, 0f);
         addDivider(center, 0.9f);
         addCentered(center, fullNameUpper, FontFactory.getFont(FontFactory.HELVETICA_BOLD, nameSize, GRAY_TEXT), 0.01f, 1.05f * nameSize, 0.5f * MM);
         if (card.positionTitle() != null && !card.positionTitle().isBlank()) {
@@ -233,6 +233,9 @@ public class BusinessCardPdfGenerator implements BusinessCardRenderer {
         contact.setTotalWidth(CARD_WIDTH - 2 * paddingSide - 20f * MM);
         contact.setLockedWidth(true);
         addContactLine(contact, "TÉL.", card.phone());
+        if (card.phone2() != null && !card.phone2().isBlank()) {
+            addContactLine(contact, "TÉL.", card.phone2());
+        }
         if (card.email() != null && !card.email().isBlank()) {
             addContactLine(contact, "E-MAIL", card.email());
         }
@@ -259,12 +262,6 @@ public class BusinessCardPdfGenerator implements BusinessCardRenderer {
     private String upper(String value, String fallback) {
         String v = (value != null && !value.isBlank()) ? value : fallback;
         return v.toUpperCase();
-    }
-
-    private String serviceWithAcronym(String serviceName) {
-        String v = (serviceName != null && !serviceName.isBlank())
-                ? serviceName : "Service National des Infrastructures, Equipements Scolaires et Maintenance";
-        return v.contains("SNIESM") ? v : v + " (SNIESM)";
     }
 
     private void addCentered(PdfPTable table, String text, Font font, float letterSpacingEm, float leading, float spacingAfter) {
