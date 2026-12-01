@@ -13,6 +13,8 @@ public record EmployeeRequest(
         Long positionId,
         String phone,
         String city,
+        String email,
+        String profession,
         boolean active
 ) {
 }

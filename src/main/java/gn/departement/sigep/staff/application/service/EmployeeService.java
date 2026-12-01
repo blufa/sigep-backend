@@ -70,6 +70,8 @@ public class EmployeeService implements EmployeeUseCases {
                 command.positionId(),
                 command.phone(),
                 command.city(),
+                command.email(),
+                command.profession(),
                 true,
                 now,
                 now
@@ -95,6 +97,8 @@ public class EmployeeService implements EmployeeUseCases {
                 command.positionId(),
                 command.phone(),
                 command.city(),
+                command.email(),
+                command.profession(),
                 command.active(),
                 existing.createdAt(),
                 Instant.now()

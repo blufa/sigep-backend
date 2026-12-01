@@ -13,6 +13,8 @@ public record EmployeeResponse(
         Long positionId,
         String phone,
         String city,
+        String email,
+        String profession,
         boolean active
 ) {
 
@@ -27,6 +29,8 @@ public record EmployeeResponse(
                 employee.positionId(),
                 employee.phone(),
                 employee.city(),
+                employee.email(),
+                employee.profession(),
                 employee.active()
         );
     }

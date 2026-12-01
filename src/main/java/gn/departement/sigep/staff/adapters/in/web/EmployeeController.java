@@ -52,7 +52,8 @@ public class EmployeeController {
     public EmployeeResponse create(@Valid @RequestBody EmployeeRequest request) {
         EmployeeUseCases.CreateEmployeeCommand command = new EmployeeUseCases.CreateEmployeeCommand(
                 request.matricule(), request.lastName(), request.firstName(),
-                request.hierarchie(), request.genre(), request.positionId(), request.phone(), request.city());
+                request.hierarchie(), request.genre(), request.positionId(), request.phone(), request.city(),
+                request.email(), request.profession());
         return EmployeeResponse.from(useCases.create(command));
     }
 
@@ -61,7 +62,8 @@ public class EmployeeController {
     public EmployeeResponse update(@PathVariable Long id, @Valid @RequestBody EmployeeRequest request) {
         EmployeeUseCases.UpdateEmployeeCommand command = new EmployeeUseCases.UpdateEmployeeCommand(
                 request.matricule(), request.lastName(), request.firstName(), request.hierarchie(),
-                request.genre(), request.positionId(), request.phone(), request.city(), request.active());
+                request.genre(), request.positionId(), request.phone(), request.city(),
+                request.email(), request.profession(), request.active());
         return EmployeeResponse.from(useCases.update(id, command));
     }
 

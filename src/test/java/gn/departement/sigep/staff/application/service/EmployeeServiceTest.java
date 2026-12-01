@@ -44,7 +44,8 @@ class EmployeeServiceTest {
         when(repository.existsByMatricule("ETAT-00123")).thenReturn(true);
 
         CreateEmployeeCommand command = new CreateEmployeeCommand(
-                "ETAT-00123", "Camara", "Mamadou", "Agent de maîtrise", Genre.HOMME, null, "620000000", "Conakry");
+                "ETAT-00123", "Camara", "Mamadou", "Agent de maîtrise", Genre.HOMME, null, "620000000", "Conakry",
+                null, null);
 
         assertThatThrownBy(() -> service.create(command))
                 .isInstanceOf(BusinessRuleException.class)
@@ -57,7 +58,7 @@ class EmployeeServiceTest {
         when(repository.save(any(Employee.class))).thenAnswer(invocation -> invocation.getArgument(0));
 
         CreateEmployeeCommand command = new CreateEmployeeCommand(
-                "ETAT-00124", "Diallo", "Fatoumata", null, Genre.FEMME, 42L, "621111111", "Kindia");
+                "ETAT-00124", "Diallo", "Fatoumata", null, Genre.FEMME, 42L, "621111111", "Kindia", null, null);
 
         Employee created = service.create(command);
 

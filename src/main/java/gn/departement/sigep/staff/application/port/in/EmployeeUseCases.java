@@ -37,7 +37,9 @@ public interface EmployeeUseCases {
             Genre genre,
             Long positionId,
             String phone,
-            String city
+            String city,
+            String email,
+            String profession
     ) {
     }
 
@@ -50,6 +52,8 @@ public interface EmployeeUseCases {
             Long positionId,
             String phone,
             String city,
+            String email,
+            String profession,
             boolean active
     ) {
     }

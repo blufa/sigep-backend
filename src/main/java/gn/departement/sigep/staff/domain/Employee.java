@@ -13,6 +13,10 @@ public record Employee(
         Long positionId,
         String phone,
         String city,
+        String email,
+        /** Titre professionnel/académique (ex. "Architecte", "Ingénieur") — distinct du poste/fonction
+         * occupé au service (voir {@code positionId}), affiché sur la carte de visite. */
+        String profession,
         boolean active,
         Instant createdAt,
         Instant updatedAt
