@@ -25,6 +25,11 @@ public interface UserManagementUseCases {
      * création — espaces, tirets… rendant la connexion impossible). Réservé à l'administrateur. */
     User updateUsername(Long userId, String newUsername);
 
+    /** Change le rôle (ADMIN/AGENT) d'un compte existant — ex. pour donner accès à des menus
+     * réservés aux administrateurs (Missions, Réunions…) à un compte créé en AGENT. Réservé à
+     * l'administrateur. */
+    User updateRole(Long userId, Role newRole);
+
     /** Changement par l'utilisateur lui-même : l'ancien mot de passe doit être vérifié. */
     void changeOwnPassword(Long userId, String currentPassword, String newPassword);
 

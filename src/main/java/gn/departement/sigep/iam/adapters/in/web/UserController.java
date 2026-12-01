@@ -4,6 +4,7 @@ import gn.departement.sigep.common.PageResponse;
 import gn.departement.sigep.iam.adapters.in.web.dto.ChangePasswordRequest;
 import gn.departement.sigep.iam.adapters.in.web.dto.CreateUserRequest;
 import gn.departement.sigep.iam.adapters.in.web.dto.ResetPasswordRequest;
+import gn.departement.sigep.iam.adapters.in.web.dto.UpdateRoleRequest;
 import gn.departement.sigep.iam.adapters.in.web.dto.UpdateUserMenusRequest;
 import gn.departement.sigep.iam.adapters.in.web.dto.UpdateUsernameRequest;
 import gn.departement.sigep.iam.adapters.in.web.dto.UserResponse;
@@ -62,6 +63,12 @@ public class UserController {
     @PreAuthorize("hasRole('ADMIN')")
     public UserResponse updateUsername(@PathVariable Long id, @Valid @RequestBody UpdateUsernameRequest request) {
         return UserResponse.from(useCases.updateUsername(id, request.username()));
+    }
+
+    @PutMapping("/{id}/role")
+    @PreAuthorize("hasRole('ADMIN')")
+    public UserResponse updateRole(@PathVariable Long id, @Valid @RequestBody UpdateRoleRequest request) {
+        return UserResponse.from(useCases.updateRole(id, request.role()));
     }
 
     @PutMapping("/me/password")
