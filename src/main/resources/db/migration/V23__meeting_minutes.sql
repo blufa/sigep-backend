@@ -1,4 +1,4 @@
-CREATE TABLE meeting_minutes (
+CREATE TABLE IF NOT EXISTS meeting_minutes (
     id BIGSERIAL PRIMARY KEY,
     tenant_id BIGINT NOT NULL,
     numero VARCHAR(50) NOT NULL,
@@ -16,23 +16,23 @@ CREATE TABLE meeting_minutes (
     updated_at TIMESTAMPTZ NOT NULL
 );
 
-CREATE INDEX idx_meeting_minutes_tenant ON meeting_minutes (tenant_id);
+CREATE INDEX IF NOT EXISTS idx_meeting_minutes_tenant ON meeting_minutes (tenant_id);
 
-CREATE TABLE meeting_minutes_presents (
+CREATE TABLE IF NOT EXISTS meeting_minutes_presents (
     minutes_id BIGINT NOT NULL REFERENCES meeting_minutes (id) ON DELETE CASCADE,
     list_index INT NOT NULL,
     name VARCHAR(200) NOT NULL,
     PRIMARY KEY (minutes_id, list_index)
 );
 
-CREATE TABLE meeting_minutes_absents (
+CREATE TABLE IF NOT EXISTS meeting_minutes_absents (
     minutes_id BIGINT NOT NULL REFERENCES meeting_minutes (id) ON DELETE CASCADE,
     list_index INT NOT NULL,
     name VARCHAR(200) NOT NULL,
     PRIMARY KEY (minutes_id, list_index)
 );
 
-CREATE TABLE meeting_minutes_points (
+CREATE TABLE IF NOT EXISTS meeting_minutes_points (
     minutes_id BIGINT NOT NULL REFERENCES meeting_minutes (id) ON DELETE CASCADE,
     list_index INT NOT NULL,
     titre VARCHAR(300) NOT NULL,
