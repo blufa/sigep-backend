@@ -151,7 +151,6 @@ public class BusinessCardPdfGenerator implements BusinessCardRenderer {
         grid.addCell(logoCell);
 
         Font ministryFont = FontFactory.getFont(FontFactory.HELVETICA, 5.4f, GRAY_TEXT);
-        Font serviceFont = FontFactory.getFont(FontFactory.HELVETICA_BOLD, 5.6f, BLUE);
 
         PdfPCell textCell = new PdfPCell();
         textCell.setBorder(Rectangle.LEFT);
@@ -168,13 +167,7 @@ public class BusinessCardPdfGenerator implements BusinessCardRenderer {
         textCell.addElement(ministry);
 
         Image sigle = image("sniesm-sigle.png", 27f);
-        sigle.setSpacingAfter(2f * MM);
         textCell.addElement(sigle);
-
-        Paragraph service = new Paragraph(
-                "Service National des Infrastructures, Equipements Scolaires et Maintenance", serviceFont);
-        service.setLeading(5.6f * 1.35f);
-        textCell.addElement(service);
         grid.addCell(textCell);
 
         float gridHeight = grid.getTotalHeight();
@@ -220,6 +213,8 @@ public class BusinessCardPdfGenerator implements BusinessCardRenderer {
         addTricolorLine(center);
         addDivider(center, 1.1f);
         addCentered(center, upper(card.ministryName(), DEFAULT_MINISTRY), FontFactory.getFont(FontFactory.HELVETICA_BOLD, 5f, BLUE), 0f, 1.2f * 5f, 0f);
+        addDivider(center, 1.1f);
+        addCentered(center, serviceWithAcronym(card.serviceName()), FontFactory.getFont(FontFactory.HELVETICA, 5.4f, GRAY_TEXT), 0f, 1.2f * 5.4f, 0f);
         addDivider(center, 0.9f);
         addCentered(center, fullNameUpper, FontFactory.getFont(FontFactory.HELVETICA_BOLD, nameSize, GRAY_TEXT), 0.01f, 1.05f * nameSize, 0.5f * MM);
         if (card.positionTitle() != null && !card.positionTitle().isBlank()) {
@@ -262,6 +257,11 @@ public class BusinessCardPdfGenerator implements BusinessCardRenderer {
     private String upper(String value, String fallback) {
         String v = (value != null && !value.isBlank()) ? value : fallback;
         return v.toUpperCase();
+    }
+
+    private String serviceWithAcronym(String serviceName) {
+        return (serviceName != null && !serviceName.isBlank())
+                ? serviceName : "Service National des Infrastructures, Equipements Scolaires et Maintenance";
     }
 
     private void addCentered(PdfPTable table, String text, Font font, float letterSpacingEm, float leading, float spacingAfter) {
