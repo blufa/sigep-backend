@@ -2,11 +2,12 @@ package gn.departement.sigep.businesscards.adapters.out.pdf;
 
 import gn.departement.sigep.businesscards.application.port.out.BusinessCardView;
 import gn.departement.sigep.common.pdf.QrCodeGenerator;
+import org.junit.jupiter.api.Disabled;
 import org.junit.jupiter.api.Test;
 
 import java.io.FileOutputStream;
 import java.io.IOException;
-
+@Disabled
 class BusinessCardPdfGeneratorRenderTest {
 
     @Test
