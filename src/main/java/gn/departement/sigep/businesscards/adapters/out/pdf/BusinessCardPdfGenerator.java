@@ -185,12 +185,12 @@ public class BusinessCardPdfGenerator implements BusinessCardRenderer {
         Paragraph ministry = new Paragraph(
                 "Ministère de l'Éducation Nationale, de l'Alphabétisation, de l'Enseignement Technique et de la Formation Professionnelle",
                 ministryFont);
-        ministry.setAlignment(Element.ALIGN_JUSTIFIED);
+        ministry.setAlignment(Element.ALIGN_CENTER);
         ministry.setLeading(5.4f * 1.35f);
         ministry.setSpacingAfter(2f * MM);
         textCell.addElement(ministry);
 
-        Image sigle = image("sniesm-sigle.png", 27f);
+        Image sigle = image("sniesm-sigle.png", 45f);
         sigle.setAlignment(Image.ALIGN_CENTER);
         textCell.addElement(sigle);
         grid.addCell(textCell);
@@ -210,10 +210,10 @@ public class BusinessCardPdfGenerator implements BusinessCardRenderer {
     private void drawVerso(PdfContentByte canvas, float cardX, float cardTopY, BusinessCardView card) throws IOException {
         // Filigrane du logo ministère, centré (left:50%,top:54%,transform:translate(-50%,-50%)) —
         // dessiné en premier pour rester SOUS le texte, 36mm, opacité 14% (plus visible qu'avant).
-        float watermarkWidth = 36f;
+        float watermarkWidth = 34f;
         float watermarkHeight = watermarkWidth * imageRatio("logo-mena-etfp.png");
         placeImage(canvas, "logo-mena-etfp.png", cardX, cardTopY,
-                42.5f - watermarkWidth / 2f, 29.7f - watermarkHeight / 2f, watermarkWidth, 0.14f);
+                42.5f - watermarkWidth / 2f, 36f - watermarkHeight / 2f, watermarkWidth, 0.26f);
 
         placeImage(canvas, "armoiries-guinee.png", cardX, cardTopY, 3.4f, 3f, 10.5f, null);
         placeImage(canvas, "embleme-guinee.png", cardX, cardTopY,
@@ -234,7 +234,7 @@ public class BusinessCardPdfGenerator implements BusinessCardRenderer {
         // le pied de carte, plutôt que d'essayer de reproduire un corps de police condensé absent.
         String fullNameUpper = card.fullName() != null ? card.fullName().toUpperCase() : "";
         float nameSize = fullNameUpper.length() > 18 ? 9.5f : 12f;
-        addCentered(center, "RÉPUBLIQUE DE GUINÉE", FontFactory.getFont(FontFactory.HELVETICA_BOLD, 9.6f, GRAY_TEXT), 0.04f, 0f, 0.5f * MM);
+        addCentered(center, "REPUBLIQUE DE GUINEE", FontFactory.getFont(FontFactory.HELVETICA_BOLD, 9.6f, GRAY_TEXT), 0.04f, 0f, 0.5f * MM);
         addTricolorLine(center);
         addDivider(center, 1.1f);
         addCentered(center, upper(card.ministryName(), DEFAULT_MINISTRY), FontFactory.getFont(FontFactory.HELVETICA_BOLD, 5f, BLUE), 0f, 1.2f * 5f, 0f);
@@ -252,12 +252,12 @@ public class BusinessCardPdfGenerator implements BusinessCardRenderer {
         PdfPTable contact = new PdfPTable(1);
         contact.setTotalWidth(CARD_WIDTH - 2 * paddingSide - 20f * MM);
         contact.setLockedWidth(true);
-        addContactLine(contact, "TÉL.", card.phone());
+        addContactLine(contact, "TEL:", formatGuineaPhone(card.phone()));
         if (card.phone2() != null && !card.phone2().isBlank()) {
-            addContactLine(contact, "TÉL.", card.phone2());
+            addContactLine(contact, "TEL:", formatGuineaPhone(card.phone2()));
         }
         if (card.email() != null && !card.email().isBlank()) {
-            addContactLine(contact, "E-MAIL", card.email());
+            addContactLine(contact, "E-MAIL:", card.email());
         }
 
         float footerHeight = 2.4f * MM;
@@ -352,7 +352,7 @@ public class BusinessCardPdfGenerator implements BusinessCardRenderer {
         line.add(new Chunk("  -  ", font));
         line.add(new Chunk("JUSTICE", FontFactory.getFont(FontFactory.HELVETICA_BOLD, 4.6f, GOLD)));
         line.add(new Chunk("  -  ", font));
-        line.add(new Chunk("SOLIDARITÉ", FontFactory.getFont(FontFactory.HELVETICA_BOLD, 4.6f, GREEN)));
+        line.add(new Chunk("SOLIDARITE", FontFactory.getFont(FontFactory.HELVETICA_BOLD, 4.6f, GREEN)));
         Paragraph p = new Paragraph(line);
         p.setAlignment(Element.ALIGN_CENTER);
         p.setSpacingBefore(0.6f * MM);
@@ -474,5 +474,30 @@ public class BusinessCardPdfGenerator implements BusinessCardRenderer {
             imageCache.put(resourceName, image);
             return image;
         }
+    }
+
+    private String formatGuineaPhone(String phone) {
+        if (phone == null || phone.isBlank()) {
+            return "";
+        }
+
+        // Supprimer les espaces et caractères non numériques
+        String number = phone.replaceAll("\\D", "");
+
+        // Supprimer l'indicatif 224 s'il est déjà présent
+        if (number.startsWith("224") && number.length() == 12) {
+            number = number.substring(3);
+        }
+
+        // Vérifier que le numéro contient 9 chiffres
+        if (number.length() != 9) {
+            return phone;
+        }
+
+        // Format guinéen : +224 XXX XX XX XX
+        return "+224 " + number.substring(0, 3)
+                + " " + number.substring(3, 5)
+                + " " + number.substring(5, 7)
+                + " " + number.substring(7, 9);
     }
 }
