@@ -150,11 +150,13 @@ public class BusinessCardPdfGenerator implements BusinessCardRenderer {
         PdfPTable grid = new PdfPTable(2);
         grid.setTotalWidth(contentWidth);
         grid.setLockedWidth(true);
-        grid.setWidths(new float[]{19f, contentWidth / MM - 19f});
+        grid.setWidths(new float[]{21f, contentWidth / MM - 21f});
 
         PdfPCell logoCell = new PdfPCell();
         logoCell.setBorder(Rectangle.NO_BORDER);
         logoCell.setVerticalAlignment(Element.ALIGN_TOP);
+        // Marge avant la ligne de séparation — sans ça le QR touche le filet, trop collé.
+        logoCell.setPaddingRight(2f * MM);
 
         Image qrImage = qrCodeGenerator.generatePdfImage(buildVCard(card), 300);
         qrImage.scaleAbsolute(19f * MM, 19f * MM);
@@ -183,11 +185,13 @@ public class BusinessCardPdfGenerator implements BusinessCardRenderer {
         Paragraph ministry = new Paragraph(
                 "Ministère de l'Éducation Nationale, de l'Alphabétisation, de l'Enseignement Technique et de la Formation Professionnelle",
                 ministryFont);
+        ministry.setAlignment(Element.ALIGN_JUSTIFIED);
         ministry.setLeading(5.4f * 1.35f);
         ministry.setSpacingAfter(2f * MM);
         textCell.addElement(ministry);
 
         Image sigle = image("sniesm-sigle.png", 27f);
+        sigle.setAlignment(Image.ALIGN_CENTER);
         textCell.addElement(sigle);
         grid.addCell(textCell);
 
