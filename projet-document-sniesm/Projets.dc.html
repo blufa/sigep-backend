@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<title>Projets et réalisations — SNIESM</title>
+<link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,500;8..60,600;8..60,700&display=swap" rel="stylesheet">
+<style>body{margin:0;font-family:'Source Sans 3',system-ui,sans-serif;color:#263445;background:#fff}a{color:#1E5AA8}a:hover{color:#12345A}*{box-sizing:border-box}:focus-visible{outline:3px solid #F2B544;outline-offset:2px}</style>
+</helmet>
+<dc-import name="SiteHeader" current="projets" hint-size="100%,124px"></dc-import>
+<main style="font-family:'Source Sans 3',system-ui,sans-serif;overflow-x:hidden">
+<dc-import name="PageHero" eyebrow="Réalisations" title="Projets et réalisations" intro="Constructions, réhabilitations, équipements et maintenances : consultez les projets suivis par le SNIESM et filtrez-les par catégorie, région ou statut." trail="{{ trail }}" hint-size="100%,300px"></dc-import>
+
+<section style="max-width:1280px;margin:0 auto;padding:clamp(36px,5vw,56px) 24px clamp(64px,8vw,104px)">
+  <p style="margin:0 0 24px;font-family:ui-monospace,monospace;font-size:12.5px;color:#7A5A12;background:#FDF3DE;padding:10px 14px;border-radius:6px">Projets fictifs de démonstration — à remplacer par les projets officiels.</p>
+  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:14px;padding:20px;border:1px solid #E1E6EC;border-radius:12px;background:#F4F6F8">
+    <label style="display:flex;flex-direction:column;gap:6px;font-size:14px;font-weight:600;color:#263445">Catégorie
+      <select value="{{ fCat }}" onChange="{{ setCat }}" style="font:inherit;font-size:15.5px;font-weight:400;padding:11px 12px;border:1px solid #C4CDD8;border-radius:6px;background:#fff;color:#263445"><sc-for list="{{ cats }}" as="o" hint-placeholder-count="5"><option value="{{ o }}">{{ o }}</option></sc-for></select></label>
+    <label style="display:flex;flex-direction:column;gap:6px;font-size:14px;font-weight:600;color:#263445">Région
+      <select value="{{ fReg }}" onChange="{{ setReg }}" style="font:inherit;font-size:15.5px;font-weight:400;padding:11px 12px;border:1px solid #C4CDD8;border-radius:6px;background:#fff;color:#263445"><sc-for list="{{ regs }}" as="o" hint-placeholder-count="9"><option value="{{ o }}">{{ o }}</option></sc-for></select></label>
+    <label style="display:flex;flex-direction:column;gap:6px;font-size:14px;font-weight:600;color:#263445">Statut
+      <select value="{{ fSt }}" onChange="{{ setSt }}" style="font:inherit;font-size:15.5px;font-weight:400;padding:11px 12px;border:1px solid #C4CDD8;border-radius:6px;background:#fff;color:#263445"><sc-for list="{{ sts }}" as="o" hint-placeholder-count="4"><option value="{{ o }}">{{ o }}</option></sc-for></select></label>
+    <div style="display:flex;align-items:flex-end"><button type="button" onClick="{{ reset }}" style="font:inherit;width:100%;font-weight:600;font-size:15px;padding:12px;border:1px solid #C4CDD8;background:#fff;border-radius:6px;cursor:pointer;color:#12345A" style-hover="border-color:#12345A">Réinitialiser</button></div>
+  </div>
+  <p aria-live="polite" style="margin:20px 0 0;font-size:15px;color:#5A6879">{{ countLabel }}</p>
+
+  <div style="margin-top:16px;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:24px">
+    <sc-for list="{{ shown }}" as="p" hint-placeholder-count="6">
+      <a href="Projet-detail.dc.html" style="display:flex;flex-direction:column;border:1px solid #E1E6EC;border-radius:12px;overflow:hidden;text-decoration:none;color:#263445;background:#fff;transition:all .2s" style-hover="box-shadow:0 12px 30px rgba(18,52,90,.12);transform:translateY(-2px);color:#263445">
+        <div role="img" aria-label="{{ p.alt }}" style="overflow:hidden;position:relative;aspect-ratio:16/10;background:#DCE3EB"><img src="{{ p.img }}" alt="" loading="lazy" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block">
+          <span style="position:absolute;top:12px;left:12px;font-size:12.5px;font-weight:700;padding:5px 10px;border-radius:4px;background:{{ p.sBg }};color:{{ p.sFg }}">{{ p.status }}</span>
+          
+        </div>
+        <div style="padding:20px 22px 24px;display:flex;flex-direction:column;gap:10px">
+          <span style="font-size:13px;font-weight:700;color:#16834A;text-transform:uppercase;letter-spacing:.06em">{{ p.cat }}</span>
+          <span style="font-weight:700;font-size:19px;line-height:1.3;color:#12345A">{{ p.title }}</span>
+          <span style="font-size:14.5px;color:#5A6879">Région : {{ p.reg }} · <span style="font-family:ui-monospace,monospace;font-size:12.5px">localité [à renseigner]</span></span>
+        </div>
+      </a>
+    </sc-for>
+  </div>
+  <sc-if value="{{ empty }}" hint-placeholder-val="{{ false }}">
+    <div style="padding:48px 24px;text-align:center;border:1px dashed #C4CDD8;border-radius:12px;color:#4A5A6E;font-size:17px">Aucun projet ne correspond à ces filtres.</div>
+  </sc-if>
+  <sc-if value="{{ more }}" hint-placeholder-val="{{ true }}">
+    <div style="margin-top:32px;display:flex;justify-content:center"><button type="button" onClick="{{ loadMore }}" style="font:inherit;font-weight:600;font-size:16px;padding:14px 28px;border-radius:6px;border:0;background:#12345A;color:#fff;cursor:pointer" style-hover="background:#1E5AA8">Charger plus de projets</button></div>
+  </sc-if>
+</section>
+
+<section aria-labelledby="carte" style="background:#F4F6F8">
+  <div style="max-width:1280px;margin:0 auto;padding:clamp(48px,6vw,88px) 24px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,360px),1fr));gap:32px;align-items:start">
+    <div>
+      <h2 id="carte" style="margin:0;font-family:'Source Serif 4',serif;font-weight:600;font-size:clamp(26px,3vw,36px);color:#12345A">Régions d'intervention</h2>
+      <p style="margin:14px 0 0;font-size:17px;line-height:1.65;color:#3A4A5E">Le SNIESM intervient dans les huit régions administratives. Sélectionnez une région pour filtrer les projets.</p>
+      <div style="margin-top:24px;display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px">
+        <sc-for list="{{ regionTiles }}" as="r" hint-placeholder-count="8">
+          <button type="button" onClick="{{ r.pick }}" aria-pressed="{{ r.on }}" style="font:inherit;font-size:15px;font-weight:600;text-align:left;padding:12px 14px;border-radius:8px;cursor:pointer;border:1px solid {{ r.bd }};background:{{ r.bg }};color:{{ r.fg }}" style-hover="border-color:#1E5AA8">{{ r.name }}</button>
+        </sc-for>
+      </div>
+    </div>
+    <div role="img" aria-label="Carte de la Guinée et de ses régions administratives — à intégrer" style="aspect-ratio:4/3;border-radius:12px;background:repeating-linear-gradient(135deg,#DCE3EB 0 12px,#E7ECF2 12px 24px);display:grid;place-items:center;text-align:center;padding:24px"><span style="font-family:ui-monospace,monospace;font-size:13px;color:#5A6879">[carte de la Guinée — 8 régions administratives<br>localisation des projets à intégrer depuis les données officielles]</span></div>
+  </div>
+</section>
+</main>
+<dc-import name="SiteFooter" hint-size="100%,560px"></dc-import>
+</x-dc>
+<script type="text/x-dc" data-dc-script>
+class Component extends DCLogic {
+  renderVals() {
+    const U=(id,w)=>'https://images.unsplash.com/photo-'+id+'?w='+(w||900)+'&q=80&auto=format&fit=crop';
+    const P={constr:['1504307651254-35680f356dfd','1541888946425-d81bb19240f5','1503387762-592deb58ef4e','1581092160562-40aa08e78837'],classe:['1497375638960-ca368c7231e4','1509062522246-3755977927d7','1542810634-71277d95dcbb','1529390079861-591de354faf5','1580582932707-520aed937b7b','1577896851231-70ef18881754'],equip:['1580582932707-520aed937b7b','1517694712202-14dd9538aa97','1531482615713-2afd69097998','1532094349884-543bc11b234d'],maint:['1621905252507-b35492cc74b4','1621905251189-08b45d6a269e','1504148455328-c376907d081c','1581244277943-fe4a9c777189','1558618666-fcd25c85cd64'],events:['1517048676732-d65bc937f952','1600880292203-757bb62b4baf','1521791136064-7986c2920216','1544531585-9847b68c8c86','1509099836639-18ba1795216d','1488521787991-ed7bbaae773c','1497486751825-1233686d5d80'],building:['1613896527026-f195d5c818ed','1524178232363-1fb2b075b655']};
+    const H=(s,pool)=>{let n=0;for(const c of String(s))n=(n*31+c.charCodeAt(0))>>>0;return U(pool[n%pool.length]);};
+    const v=this._rv(); const M=(v,U,P,H)=>{const C={'Construction':P.constr,'Réhabilitation':P.classe.concat(P.building),'Équipement':P.equip,'Maintenance':P.maint};v.shown=v.shown.map(x=>({...x,img:H(x.title,C[x.cat]||P.constr)}));}; M(v,U,P,H); return v;
+  }
+  state = { cat: 'Toutes', reg: 'Toutes', st: 'Tous', n: 6 };
+  _rv() {
+    const REG = ['Conakry','Boké','Kindia','Mamou','Labé','Faranah','Kankan','N\u2019Zérékoré'];
+    const CAT = ['Construction','Réhabilitation','Équipement','Maintenance'];
+    const STS = ['En cours','Achevé','Programmé'];
+    const ST = { 'Achevé': ['#E3F3EA','#0F6638'], 'En cours': ['#FDF3DE','#7A5A12'], 'Programmé': ['#EAF1FA','#1E5AA8'] };
+    const T = ['Construction d\u2019une école primaire de 6 classes','Réhabilitation d\u2019un collège','Dotation en tables-bancs','Réfection de toitures','Construction d\u2019un bloc sanitaire','Équipement d\u2019une salle informatique','Réhabilitation d\u2019un lycée','Entretien des menuiseries','Construction d\u2019un bloc administratif','Équipement de laboratoire','Réhabilitation d\u2019un centre de formation','Installation d\u2019un point d\u2019eau','Électrification solaire d\u2019une école','Réparation du mobilier scolaire'];
+    const all = T.map((title,i) => ({ title, cat: CAT[[0,1,2,3,0,2,1,3,0,2,1,0,0,3][i]], reg: REG[i % 8], status: STS[i % 3] }));
+    const s = this.state;
+    const list = all.filter(p => (s.cat === 'Toutes' || p.cat === s.cat) && (s.reg === 'Toutes' || p.reg === s.reg) && (s.st === 'Tous' || p.status === s.st));
+    const shown = list.slice(0, s.n).map(p => ({ ...p, sBg: ST[p.status][0], sFg: ST[p.status][1], alt: 'Photo du projet : ' + p.title }));
+    return {
+      trail: [{ label: 'Projets et réalisations' }],
+      cats: ['Toutes', ...CAT], regs: ['Toutes', ...REG], sts: ['Tous', ...STS],
+      fCat: s.cat, fReg: s.reg, fSt: s.st,
+      setCat: e => this.setState({ cat: e.target.value, n: 6 }),
+      setReg: e => this.setState({ reg: e.target.value, n: 6 }),
+      setSt: e => this.setState({ st: e.target.value, n: 6 }),
+      reset: () => this.setState({ cat: 'Toutes', reg: 'Toutes', st: 'Tous', n: 6 }),
+      shown, empty: list.length === 0, more: list.length > s.n,
+      loadMore: () => this.setState(x => ({ n: x.n + 6 })),
+      countLabel: list.length + ' projet' + (list.length > 1 ? 's' : '') + ' — affichage de ' + shown.length,
+      regionTiles: REG.map(name => { const on = s.reg === name; return { name, on, pick: () => this.setState({ reg: on ? 'Toutes' : name, n: 6 }), bg: on ? '#12345A' : '#fff', fg: on ? '#fff' : '#12345A', bd: on ? '#12345A' : '#D3DAE2' }; })
+    };
+  }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&amp;family=Archivo:wdth,wght@62..125,800&amp;display=swap" rel="stylesheet">
+<script src="./doc-page.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.min.js"></script>
+<style>doc-page:not(:defined){visibility:hidden}body{margin:0;font-family:'IBM Plex Sans',sans-serif}a{color:inherit;text-decoration:none}a:hover{text-decoration:underline}</style>
+</helmet>
+<doc-page width="85mm" height="55mm" margin="0">
+<section class="page" data-screen-label="Recto" style="width:85mm;height:55mm;box-sizing:border-box;background:#fff;color:#263445;padding:5mm 5.5mm 0;display:flex;flex-direction:column;position:relative;overflow:hidden">
+  <div style="flex:1;display:grid;grid-template-columns:19mm 1fr;gap:3.5mm;align-items:center">
+    <div style="width:19mm;display:flex;flex-direction:column;align-items:center;gap:0.8mm"><img src="./assets/qr/qr-cheick-mohamed-camara.svg" alt="QR code : coordonnées de Cheick Mohamed Camara" style="width:19mm;height:19mm;display:block"><span style="font-size:4.2pt;font-weight:600;letter-spacing:0.14em;text-transform:uppercase;color:#5A6879">Contact</span></div>
+    <div style="display:flex;flex-direction:column;gap:2mm;padding-left:3.5mm;border-left:0.25mm solid #C9D3DF">
+      <div style="font-size:5.4pt;line-height:1.35;font-weight:500;color:#263445;text-wrap:pretty">Ministère de l'Éducation Nationale, de l'Alphabétisation, de l'Enseignement Technique et de la Formation Professionnelle</div>
+      <img src="./assets/sniesm-sigle.svg" alt="SNIESM" style="width:27mm;height:auto;display:block">
+      <div style="font-size:5.6pt;line-height:1.35;font-weight:600;color:#154A8A;text-wrap:pretty">Service National des Infrastructures, Equipements Scolaires et Maintenance</div>
+    </div>
+  </div>
+  <div style="margin:0 -5.5mm;height:3.2mm;display:flex"><span style="flex:1;background:#154A8A"></span><span style="width:14mm;background:#16834A"></span></div>
+</section>
+<section class="page" data-screen-label="Verso" style="width:85mm;height:55mm;box-sizing:border-box;background:#fff;color:#154A8A;padding:3.6mm 4mm 0;display:flex;flex-direction:column;position:relative;overflow:hidden">
+  <img src="./assets/logo-mena-etfp.png" alt="" aria-hidden="true" style="position:absolute;left:50%;top:54%;width:36mm;height:36mm;transform:translate(-50%,-50%);opacity:0.08;pointer-events:none">
+  <img src="./assets/armoiries-guinee.png" alt="Armoiries de la République de Guinée" style="position:absolute;left:3.4mm;top:3mm;width:10.5mm;height:auto;display:block">
+  <img src="./assets/embleme-guinee.png" alt="Guinée" style="position:absolute;right:3.4mm;top:3.6mm;width:11.5mm;height:auto;display:block">
+  <div style="position:relative;flex:1;display:flex;flex-direction:column;align-items:center;text-align:center;padding:0 12mm">
+    <div style="font-family:'Archivo',sans-serif;font-stretch:88%;font-weight:800;font-size:9.6pt;letter-spacing:0.04em;line-height:1.1">RÉPUBLIQUE DE GUINÉE</div>
+    <div style="display:flex;gap:0.8mm;font-size:4.6pt;font-weight:700;letter-spacing:0.06em;margin-top:0.6mm"><span style="color:#CE1126">TRAVAIL</span><span style="color:#5A6879">-</span><span style="color:#C79100">JUSTICE</span><span style="color:#5A6879">-</span><span style="color:#16834A">SOLIDARITÉ</span></div>
+    <span style="width:20mm;height:0.35mm;background:#154A8A;margin:1.4mm 0"></span>
+    <div style="font-size:5pt;font-weight:600;line-height:1.3;text-transform:uppercase;color:#154A8A;text-wrap:balance">Ministère de l'Éducation Nationale, de l'Alphabétisation, de l'Enseignement Technique et de la Formation Professionnelle</div>
+    <span style="width:20mm;height:0.35mm;background:#154A8A;margin:1.4mm 0"></span>
+    <div style="font-size:5.4pt;font-weight:500;line-height:1.3;color:#263445;text-wrap:balance">Service National des Infrastructures, Equipements Scolaires et Maintenance (SNIESM)</div>
+    <span style="width:20mm;height:0.35mm;background:#154A8A;margin:1.4mm 0 1.2mm"></span>
+    <div style="font-family:'Archivo',sans-serif;font-stretch:85%;font-weight:800;font-size:12pt;line-height:1.05;text-transform:uppercase;letter-spacing:0.01em">{{ nom }}</div>
+    <div style="font-size:6pt;font-weight:600;line-height:1.25;text-transform:uppercase;letter-spacing:0.06em;color:#263445;margin-top:0.8mm">{{ fonction }}</div>
+    <sc-if value="{{ hasProf }}" hint-placeholder-val="{{ true }}"><div style="font-size:5.2pt;font-weight:500;letter-spacing:0.18em;text-transform:uppercase;color:#5A6879;margin-top:0.4mm">{{ profession }}</div></sc-if>
+  </div>
+  <div style="position:relative;display:flex;flex-direction:column;align-items:flex-start;gap:0.5mm;font-size:6pt;line-height:1.2;color:#263445;padding:1.2mm 0 1.6mm;margin-right:20mm">
+    <span style="display:flex;gap:1.4mm;align-items:baseline"><span style="font-size:4.8pt;font-weight:700;letter-spacing:0.12em;color:#2F7BD6">TÉL.</span>{{ telephone }}</span>
+    <sc-if value="{{ hasEmail }}" hint-placeholder-val="{{ true }}"><span style="display:flex;gap:1.4mm;align-items:baseline"><span style="font-size:4.8pt;font-weight:700;letter-spacing:0.12em;color:#2F7BD6">E-MAIL</span><a href="{{ mailto }}">{{ email }}</a></span></sc-if>
+  </div>
+  <img src="./assets/simandou-2040.png" alt="Programme Simandou 2040" style="position:absolute;right:3.6mm;bottom:4mm;width:14mm;height:auto;display:block">
+  <div style="margin:0 -4mm;height:2.4mm;display:flex"><span style="flex:1;background:#154A8A"></span><span style="width:14mm;background:#16834A"></span></div>
+</section>
+</doc-page>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;nom&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;Cheick Mohamed Camara&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Employé&quot;},&quot;profession&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;Architecte&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Employé&quot;},&quot;fonction&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;Chef de département Opérations&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Employé&quot;},&quot;telephone&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;+224 622 12 91 56&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Contact&quot;},&quot;email&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;cheickmohamed88@gmail.com&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Contact&quot;},&quot;adresse&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;Conakry, Guinée&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Contact&quot;}}">
+class Component extends DCLogic {
+  componentDidMount() { const go = () => window.qrcode ? this.forceUpdate() : setTimeout(go, 150); go(); }
+  renderVals() {
+    const p = this.props, email = p.email ?? 'cheickmohamed88@gmail.com';
+    const V = { nom: p.nom ?? 'Cheick Mohamed Camara', fonction: p.fonction ?? 'Chef de département Opérations', tel: p.telephone ?? '+224 622 12 91 56', adr: p.adresse ?? 'Conakry, Guinée' };
+    let qr = 'data:image/gif;base64,R0lGODlhAQABAAAAACw=';
+    if (window.qrcode) {
+      const parts = V.nom.trim().split(/\s+/), last = parts.pop();
+      const card = ['BEGIN:VCARD', 'VERSION:3.0', 'N:' + last + ';' + parts.join(' ') + ';;;', 'FN:' + V.nom,
+        'ORG:Service National des Infrastructures, Equipements Scolaires et Maintenance (SNIESM)', 'TITLE:' + V.fonction,
+        'TEL;TYPE=CELL:' + V.tel.replace(/\s/g, ''), email ? 'EMAIL:' + email : '', 'ADR;TYPE=WORK:;;;' + V.adr + ';;;', 'END:VCARD'].filter(Boolean).join('\r\n');
+      const q = window.qrcode(0, 'M'); q.addData(unescape(encodeURIComponent(card))); q.make();
+      qr = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(q.createSvgTag({ cellSize: 4, margin: 0, scalable: true }).replace(/fill="black"/g, 'fill="#154A8A"').replace(/#000000/g, '#154A8A'));
+    }
+    return {
+      qr, hasQr: !!qr,
+      nom: p.nom ?? 'Cheick Mohamed Camara',
+      profession: p.profession ?? 'Architecte',
+      fonction: p.fonction ?? 'Chef de département Opérations',
+      telephone: p.telephone ?? '+224 622 12 91 56',
+      email, mailto: 'mailto:' + email, hasEmail: !!email, hasProf: !!(p.profession ?? 'Architecte'),
+      adresse: p.adresse ?? 'Conakry, Guinée'
+    };
+  }
+}
+</script>
+</body>
+</html>

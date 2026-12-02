@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<title>Charte graphique — SNIESM</title>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@800&family=Source+Sans+3:wght@400;600;700&family=Source+Serif+4:opsz,wght@8..60,600;8..60,700&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/opentype.js@1.3.4/dist/opentype.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/jszip@3.10.1/dist/jszip.min.js"></script>
+<style>body{margin:0;font-family:'Source Sans 3',system-ui,sans-serif;color:#263445;background:#F4F6F8}a{color:#2F7BD6}a:hover{color:#154A8A}*{box-sizing:border-box}</style>
+</helmet>
+<div style="max-width:1200px;margin:0 auto;padding:40px 28px 96px;display:flex;flex-direction:column;gap:40px">
+
+<section data-screen-label="01 Couverture" style="background:#fff;border-radius:18px;border:1px solid #E1E6EC;overflow:hidden">
+  <div style="height:6px;display:flex"><span style="flex:6;background:#154A8A"></span><span style="flex:2;background:#2F7BD6"></span><span style="flex:1;background:#16834A"></span></div>
+  <div style="padding:72px 56px 56px;display:flex;flex-direction:column;align-items:center;gap:48px;text-align:center">
+    <div style="width:100%;max-width:620px;min-height:150px;display:grid;place-items:center">
+      <sc-if value="{{ ready }}" hint-placeholder-val="{{ false }}"><img src="{{ L.main }}" alt="Logotype SNIESM" style="width:100%;height:auto;display:block"></sc-if>
+      <sc-if value="{{ loading }}" hint-placeholder-val="{{ true }}"><span style="font-size:15px;color:#8A96A5">{{ status }}</span></sc-if>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:10px;align-items:center">
+      <span style="font-size:13px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#16834A">Identité visuelle</span>
+      <h1 style="margin:0;font-family:'Source Serif 4',serif;font-weight:700;font-size:52px;line-height:1.08;color:#154A8A">Charte graphique</h1>
+      <p style="margin:0;font-size:18px;color:#3A4A5E">Document de présentation à la Direction nationale — version 1.0, novembre 2026</p>
+    </div>
+  </div>
+</section>
+
+<section data-screen-label="02 Le logotype" style="background:#154A8A;color:#fff;border-radius:18px;padding:56px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:48px;align-items:center">
+  <div>
+    <span style="font-size:13px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#F2B544">01 — Le logotype</span>
+    <h2 style="margin:14px 0 0;font-family:'Source Serif 4',serif;font-weight:600;font-size:38px;line-height:1.15">Un sigle qui se construit</h2>
+    <p style="margin:18px 0 0;font-size:18px;line-height:1.7;color:#DCE5F0">Le logotype repose uniquement sur le sigle SNIESM, en capitales grasses et ouvertes, gage de lisibilité et d'autorité. Deux lettres sont travaillées comme des éléments d'architecture pour exprimer le métier du service.</p>
+  </div>
+  <ol style="list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:14px">
+    <li style="display:flex;gap:16px;padding:20px;border-radius:12px;background:rgba(255,255,255,.06);border:1px solid #2E5584">
+      <span style="flex:none;width:28px;height:28px;border-radius:4px;background:#16834A;margin-top:2px"></span>
+      <span><strong style="display:block;font-size:17px">Le I : le casque de chantier</strong><span style="font-size:15.5px;line-height:1.6;color:#C9D5E3">Le I porte un casque de chantier vert : la présence sur le terrain, le suivi des travaux et la maintenance des ouvrages.</span></span>
+    </li>
+    <li style="display:flex;gap:16px;padding:20px;border-radius:12px;background:rgba(255,255,255,.06);border:1px solid #2E5584">
+      <span style="flex:none;width:28px;height:28px;border-radius:4px;background:#2F7BD6;margin-top:2px"></span>
+      <span><strong style="display:block;font-size:17px">Le M : un toit</strong><span style="font-size:15.5px;line-height:1.6;color:#C9D5E3">Le sommet détaché du M forme la toiture qui protège la salle de classe : construction, réhabilitation et équipement.</span></span>
+    </li>
+    <li style="display:flex;gap:16px;padding:20px;border-radius:12px;background:rgba(255,255,255,.06);border:1px solid #2E5584">
+      <span style="flex:none;width:28px;height:28px;border-radius:4px;background:#FFFFFF;margin-top:2px"></span>
+      <span><strong style="display:block;font-size:17px">Le bleu institutionnel et les filets</strong><span style="font-size:15.5px;line-height:1.6;color:#C9D5E3">Un bleu ravivé, couleur de l'État et de la confiance. Un filet bleu au-dessus du sigle et un filet vert sous le nom complet encadrent le logo.</span></span>
+    </li>
+  </ol>
+</section>
+
+<section data-screen-label="03 Déclinaisons" style="background:#fff;border-radius:18px;border:1px solid #E1E6EC;padding:56px;display:flex;flex-direction:column;gap:28px">
+  <div>
+    <span style="font-size:13px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#16834A">02 — Déclinaisons</span>
+    <h2 style="margin:10px 0 0;font-family:'Source Serif 4',serif;font-weight:600;font-size:34px;color:#154A8A">Six versions pour tous les usages</h2>
+  </div>
+  <div style="display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:space-between;padding:20px 22px;border-radius:12px;background:#F4F6F8">
+    <span style="font-size:15.5px;line-height:1.5;color:#3A4A5E;flex:1;min-width:240px"><strong style="color:#154A8A">Pack complet</strong> : les 6 versions en SVG, PNG transparent (512, 1024, 2048, 4096 px) et JPG, avec la fiche couleurs.</span>
+    <button type="button" onClick="{{ dlZip }}" style="font:inherit;font-size:15px;font-weight:700;padding:12px 20px;border-radius:8px;border:none;background:#154A8A;color:#fff;cursor:pointer" style-hover="background:#2F7BD6">{{ zipLabel }}</button>
+  </div>
+  <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr));gap:20px">
+    <sc-for list="{{ variants }}" as="v" hint-placeholder-count="6">
+      <div style="border:1px solid #E1E6EC;border-radius:12px;overflow:hidden;display:flex;flex-direction:column">
+        <div style="height:220px;padding:28px;display:grid;place-items:center;background:{{ v.bg }}">
+          <sc-if value="{{ v.ready }}" hint-placeholder-val="{{ false }}"><img src="{{ v.src }}" alt="{{ v.name }}" style="max-width:{{ v.max }};max-height:100%;width:100%;height:auto;display:block;object-fit:contain"></sc-if>
+        </div>
+        <div style="padding:16px 18px;display:flex;justify-content:space-between;align-items:center;gap:10px;border-top:1px solid #E1E6EC">
+          <span><strong style="display:block;font-size:15.5px;color:#154A8A">{{ v.name }}</strong><span style="font-size:13.5px;color:#5A6879">{{ v.use }}</span></span>
+          <span style="display:flex;gap:6px;flex:none">
+            <button type="button" onClick="{{ v.dl }}" style="font:inherit;font-size:13px;font-weight:600;padding:7px 10px;border-radius:6px;border:1px solid #2F7BD6;background:#fff;color:#2F7BD6;cursor:pointer" style-hover="background:#2F7BD6;color:#fff">SVG</button>
+            <button type="button" onClick="{{ v.dlPng }}" style="font:inherit;font-size:13px;font-weight:600;padding:7px 10px;border-radius:6px;border:1px solid #2F7BD6;background:#fff;color:#2F7BD6;cursor:pointer" style-hover="background:#2F7BD6;color:#fff">PNG</button>
+            <button type="button" onClick="{{ v.dlJpg }}" style="font:inherit;font-size:13px;font-weight:600;padding:7px 10px;border-radius:6px;border:1px solid #2F7BD6;background:#fff;color:#2F7BD6;cursor:pointer" style-hover="background:#2F7BD6;color:#fff">JPG</button>
+          </span>
+        </div>
+      </div>
+    </sc-for>
+  </div>
+  <p style="margin:0;font-size:14.5px;color:#5A6879">Fichiers vectoriels, lettres converties en tracés : utilisables directement par l'imprimeur, à toute taille.</p>
+</section>
+
+<section data-screen-label="04 Couleurs" style="background:#fff;border-radius:18px;border:1px solid #E1E6EC;padding:56px;display:flex;flex-direction:column;gap:28px">
+  <div>
+    <span style="font-size:13px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#16834A">03 — Couleurs</span>
+    <h2 style="margin:10px 0 0;font-family:'Source Serif 4',serif;font-weight:600;font-size:34px;color:#154A8A">Palette institutionnelle</h2>
+  </div>
+  <div style="display:grid;grid-template-columns:2fr 1fr 1fr;gap:14px;min-height:240px">
+    <sc-for list="{{ primary }}" as="c" hint-placeholder-count="3">
+      <div style="border-radius:12px;background:{{ c.hex }};color:{{ c.fg }};padding:22px;display:flex;flex-direction:column;justify-content:space-between;gap:20px">
+        <span style="font-weight:700;font-size:19px">{{ c.name }}</span>
+        <span style="font-family:ui-monospace,monospace;font-size:13px;line-height:1.7">HEX {{ c.hex }}<br>RVB {{ c.rgb }}<br>CMJN {{ c.cmyk }}</span>
+      </div>
+    </sc-for>
+  </div>
+  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px">
+    <sc-for list="{{ secondary }}" as="c" hint-placeholder-count="4">
+      <div style="border:1px solid #E1E6EC;border-radius:10px;overflow:hidden;display:flex">
+        <span style="width:64px;flex:none;background:{{ c.hex }}"></span>
+        <span style="padding:12px 14px;display:flex;flex-direction:column;gap:2px"><strong style="font-size:15px">{{ c.name }}</strong><span style="font-family:ui-monospace,monospace;font-size:12.5px;color:#3A4A5E">{{ c.hex }} · RVB {{ c.rgb }}</span><span style="font-size:13px;color:#5A6879">{{ c.use }}</span></span>
+      </div>
+    </sc-for>
+  </div>
+  <div>
+    <div style="display:flex;height:20px;border-radius:6px;overflow:hidden"><span style="flex:60;background:#154A8A"></span><span style="flex:25;background:#F4F6F8"></span><span style="flex:10;background:#2F7BD6"></span><span style="flex:5;background:#16834A"></span></div>
+    <p style="margin:10px 0 0;font-size:15px;line-height:1.6;color:#4A5A6E">Proportions : bleu institutionnel 60 %, blancs et gris 25 %, bleu secondaire 10 %, vert 5 %. Le jaune doré est réservé aux accents ponctuels du site et des supports, jamais dans le logotype. Valeurs CMJN indicatives, à confirmer par épreuve chez l'imprimeur.</p>
+  </div>
+</section>
+
+<section data-screen-label="05 Typographie" style="background:#fff;border-radius:18px;border:1px solid #E1E6EC;padding:56px;display:flex;flex-direction:column;gap:28px">
+  <div>
+    <span style="font-size:13px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#16834A">04 — Typographie</span>
+    <h2 style="margin:10px 0 0;font-family:'Source Serif 4',serif;font-weight:600;font-size:34px;color:#154A8A">Trois familles, trois rôles</h2>
+  </div>
+  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:16px">
+    <div style="border:1px solid #E1E6EC;border-radius:12px;padding:26px;display:flex;flex-direction:column;gap:10px">
+      <span style="font-family:ui-monospace,monospace;font-size:12.5px;color:#5A6879">Logotype uniquement</span>
+      <span style="font-family:'Archivo',sans-serif;font-weight:800;font-size:46px;line-height:1;color:#154A8A">Archivo</span>
+      <span style="font-size:15px;line-height:1.6;color:#4A5A6E">ExtraBold 800. Réservée au sigle ; ne pas l'utiliser pour du texte.</span>
+    </div>
+    <div style="border:1px solid #E1E6EC;border-radius:12px;padding:26px;display:flex;flex-direction:column;gap:10px">
+      <span style="font-family:ui-monospace,monospace;font-size:12.5px;color:#5A6879">Titres</span>
+      <span style="font-family:'Source Serif 4',serif;font-weight:700;font-size:46px;line-height:1;color:#154A8A">Source Serif 4</span>
+      <span style="font-size:15px;line-height:1.6;color:#4A5A6E">SemiBold 600 et Bold 700. Titres de pages, rapports, courriers.</span>
+    </div>
+    <div style="border:1px solid #E1E6EC;border-radius:12px;padding:26px;display:flex;flex-direction:column;gap:10px">
+      <span style="font-family:ui-monospace,monospace;font-size:12.5px;color:#5A6879">Textes et nom développé</span>
+      <span style="font-family:'Source Sans 3',sans-serif;font-weight:600;font-size:46px;line-height:1;color:#154A8A">Source Sans 3</span>
+      <span style="font-size:15px;line-height:1.6;color:#4A5A6E">Regular 400, SemiBold 600, Bold 700. Textes courants, interfaces, signature.</span>
+    </div>
+  </div>
+  <p style="margin:0;font-size:14.5px;color:#5A6879">Polices libres de droits (Google Fonts). Polices de remplacement en bureautique : Georgia pour les titres, Arial pour les textes.</p>
+</section>
+
+<section data-screen-label="06 Règles d'usage" style="background:#fff;border-radius:18px;border:1px solid #E1E6EC;padding:56px;display:flex;flex-direction:column;gap:32px">
+  <div>
+    <span style="font-size:13px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#16834A">05 — Règles d'usage</span>
+    <h2 style="margin:10px 0 0;font-family:'Source Serif 4',serif;font-weight:600;font-size:34px;color:#154A8A">Protection, tailles et fonds</h2>
+  </div>
+  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:28px">
+    <div style="display:flex;flex-direction:column;gap:14px">
+      <div style="background:#F4F6F8;border-radius:12px;padding:36px;display:grid;place-items:center">
+        <div style="position:relative;padding:34px 40px;outline:1.5px dashed #2F7BD6;background:#fff;width:100%;max-width:400px">
+          <sc-if value="{{ ready }}" hint-placeholder-val="{{ false }}"><img src="{{ L.main }}" alt="" style="width:100%;height:auto;display:block"></sc-if>
+          <span style="position:absolute;top:8px;left:50%;transform:translateX(-50%);font-family:ui-monospace,monospace;font-size:12px;color:#2F7BD6">x</span>
+          <span style="position:absolute;left:14px;top:50%;transform:translateY(-50%);font-family:ui-monospace,monospace;font-size:12px;color:#2F7BD6">x</span>
+        </div>
+      </div>
+      <p style="margin:0;font-size:15.5px;line-height:1.6"><strong style="color:#154A8A">Zone de protection :</strong> x = hauteur du casque du I, laissée vide autour du logotype.</p>
+    </div>
+    <ul style="margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:0;align-self:start">
+      <sc-for list="{{ sizes }}" as="s" hint-placeholder-count="4">
+        <li style="display:flex;justify-content:space-between;gap:16px;padding:14px 0;border-bottom:1px solid #E1E6EC;font-size:15.5px"><span style="font-weight:600;color:#154A8A">{{ s.k }}</span><span style="font-family:ui-monospace,monospace;font-size:14px;color:#3A4A5E;text-align:right">{{ s.v }}</span></li>
+      </sc-for>
+    </ul>
+  </div>
+  <div>
+    <h3 style="margin:0 0 14px;font-size:20px;color:#154A8A">Fonds autorisés</h3>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px">
+      <sc-for list="{{ grounds }}" as="g" hint-placeholder-count="4">
+        <div style="border-radius:10px;overflow:hidden;border:1px solid #E1E6EC">
+          <div style="height:120px;padding:22px;display:grid;place-items:center;background:{{ g.bg }};background-size:cover;background-position:center"><sc-if value="{{ ready }}" hint-placeholder-val="{{ false }}"><img src="{{ g.src }}" alt="" style="width:100%;max-width:190px;height:auto;display:block"></sc-if></div>
+          <div style="padding:10px 14px;font-size:14px;font-weight:600">{{ g.label }}</div>
+        </div>
+      </sc-for>
+    </div>
+  </div>
+  <div>
+    <h3 style="margin:0 0 14px;font-size:20px;color:#154A8A">Usages interdits</h3>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px">
+      <sc-for list="{{ donts }}" as="d" hint-placeholder-count="6">
+        <div style="border-radius:10px;overflow:hidden;border:1px solid #E1E6EC">
+          <div style="height:120px;padding:22px;display:grid;place-items:center;background:{{ d.bg }};position:relative;overflow:hidden">
+            <sc-if value="{{ ready }}" hint-placeholder-val="{{ false }}"><img src="{{ d.src }}" alt="" style="width:100%;max-width:160px;height:auto;display:block;transform:{{ d.tf }};filter:{{ d.fx }}"></sc-if>
+            <span aria-hidden="true" style="position:absolute;top:8px;right:8px;width:22px;height:22px;border-radius:50%;background:#C23B3B;color:#fff;display:grid;place-items:center;font-size:13px;font-weight:700">×</span>
+          </div>
+          <div style="padding:10px 14px;font-size:14px;font-weight:600">{{ d.label }}</div>
+        </div>
+      </sc-for>
+    </div>
+  </div>
+</section>
+
+<section data-screen-label="07 Applications" style="background:#fff;border-radius:18px;border:1px solid #E1E6EC;padding:56px;display:flex;flex-direction:column;gap:28px">
+  <div>
+    <span style="font-size:13px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#16834A">06 — Applications</span>
+    <h2 style="margin:10px 0 0;font-family:'Source Serif 4',serif;font-weight:600;font-size:34px;color:#154A8A">Le logotype en situation</h2>
+  </div>
+  <div style="border:1px solid #E1E6EC;border-radius:12px;overflow:hidden">
+    <div style="background:#154A8A;height:26px;display:flex;align-items:center;padding:0 18px;gap:8px"><span style="display:flex;height:9px;width:18px"><span style="flex:1;background:#CE1126"></span><span style="flex:1;background:#F2B544"></span><span style="flex:1;background:#16834A"></span></span><span style="font-size:11.5px;color:#fff;font-weight:600">République de Guinée</span></div>
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:16px;padding:16px 22px;border-bottom:1px solid #E1E6EC">
+      <sc-if value="{{ ready }}" hint-placeholder-val="{{ false }}"><img src="{{ L.horiz }}" alt="" style="height:46px;width:auto;display:block"></sc-if>
+      <span style="display:flex;gap:18px;font-size:14px;font-weight:600;color:#3A4A5E"><span>Accueil</span><span>Le SNIESM</span><span>Projets</span><span style="background:#2F7BD6;color:#fff;padding:6px 12px;border-radius:5px">Contact</span></span>
+    </div>
+    <div style="padding:10px 22px;font-size:13px;color:#5A6879">En-tête du site web</div>
+  </div>
+  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:20px">
+    <div style="display:flex;flex-direction:column;gap:10px">
+      <div style="aspect-ratio:85/55;border-radius:10px;background:#fff;box-shadow:0 10px 28px rgba(18,52,90,.14);border:1px solid #E1E6EC;padding:24px;display:flex;flex-direction:column;justify-content:space-between;position:relative;overflow:hidden">
+        <sc-if value="{{ ready }}" hint-placeholder-val="{{ false }}"><img src="{{ L.logoOnly }}" alt="" style="width:46%;height:auto;display:block"></sc-if>
+        <div><div style="font-weight:700;font-size:15px;color:#154A8A">[Prénom NOM]</div><div style="font-size:12.5px;color:#5A6879">Fonction · [contact à compléter]</div></div>
+        <span style="position:absolute;right:0;top:0;bottom:0;width:8px;background:#154A8A"></span>
+      </div>
+      <span style="font-size:13px;color:#5A6879">Carte de visite (85 × 55 mm)</span>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:10px">
+      <div style="aspect-ratio:85/55;border-radius:10px;background:#154A8A;padding:22px;display:flex;flex-direction:column;justify-content:space-between;box-shadow:0 10px 28px rgba(18,52,90,.18)">
+        <sc-if value="{{ ready }}" hint-placeholder-val="{{ false }}"><img src="{{ L.white }}" alt="" style="width:62%;height:auto;display:block"></sc-if>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px 14px;font-size:12px;color:#C9D5E3"><span>Projet : [intitulé]</span><span>Région : [à renseigner]</span><span>Démarrage : [date]</span><span>Fin prévue : [date]</span></div>
+        <div style="height:6px;background:#16834A;border-radius:2px"></div>
+      </div>
+      <span style="font-size:13px;color:#5A6879">Panneau de chantier</span>
+    </div>
+  </div>
+</section>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script>
+class Component extends DCLogic {
+  state = { L: null, status: 'Préparation du logotype…' };
+  componentDidMount() { this._build(); }
+  async _font(slug, w) {
+    const r = await fetch('https://cdn.jsdelivr.net/fontsource/fonts/' + slug + '@latest/latin-' + w + '-normal.woff');
+    return window.opentype.parse(await r.arrayBuffer());
+  }
+  _txt(font, str, size, track) {
+    let x = 0, d = '', x1 = Infinity, y1 = Infinity, x2 = -Infinity, y2 = -Infinity;
+    const gs = font.stringToGlyphs(str), sc = size / font.unitsPerEm;
+    gs.forEach((g, i) => {
+      const p = g.getPath(x, 0, size); d += p.toPathData(2); const b = p.getBoundingBox();
+      if (isFinite(b.x1) && b.x2 > b.x1) { x1 = Math.min(x1, b.x1); y1 = Math.min(y1, b.y1); x2 = Math.max(x2, b.x2); y2 = Math.max(y2, b.y2); }
+      x += g.advanceWidth * sc;
+      if (i < gs.length - 1) x += font.getKerningValue(g, gs[i + 1]) * sc + track * size;
+    });
+    return { d, x1, y1, x2, y2, w: x2 - x1 };
+  }
+  _sigle(c, uid) {
+    const f = this._f, size = 100, track = 0.01, gap = 4.5;
+    const Z = [[5, -.1, 0, 1.1, .34, 'b'], [2, 0, 0, 1, .27, 'g']];
+    let x = 0; const gs = f.stringToGlyphs('SNIESM'), sc = size / f.unitsPerEm, G = [];
+    gs.forEach((g, i) => { const p = g.getPath(x, 0, size); G.push({ d: p.toPathData(2), b: p.getBoundingBox() }); x += g.advanceWidth * sc; if (i < gs.length - 1) x += f.getKerningValue(g, gs[i + 1]) * sc + track * size; });
+    const X1 = Math.min(...G.map(g => g.b.x1)), X2 = Math.max(...G.map(g => g.b.x2)), Y1 = Math.min(...G.map(g => g.b.y1)), Y2 = Math.max(...G.map(g => g.b.y2));
+    const rp = (x, y, w, h) => `M${x.toFixed(2)} ${y.toFixed(2)}h${w.toFixed(2)}v${h.toFixed(2)}h${(-w).toFixed(2)}Z`;
+    let defs = '', body = '';
+    G.forEach((g, i) => {
+      const zs = Z.filter(z => z[0] === i);
+      if (!zs.length) { body += `<path d="${g.d}" fill="${c.n}"/>`; return; }
+      const b = g.b, bw = b.x2 - b.x1, bh = b.y2 - b.y1;
+      let m = rp(b.x1 - 20, b.y1 - 20, bw + 40, bh + 40);
+      zs.forEach((z, k) => {
+        const r = { x: b.x1 + z[1] * bw, y: b.y1 + z[2] * bh, w: (z[3] - z[1]) * bw, h: (z[4] - z[2]) * bh };
+        m += rp(r.x - gap, r.y - gap, r.w + gap * 2, r.h + gap * 2);
+        defs += `<clipPath id="${uid}c${i}${k}"><path d="${rp(r.x, r.y, r.w, r.h)}"/></clipPath>`;
+        body += `<path d="${g.d}" fill="${c[z[5]]}" clip-path="url(#${uid}c${i}${k})"/>`;
+      });
+      defs += `<clipPath id="${uid}m${i}"><path d="${m}" clip-rule="evenodd"/></clipPath>`;
+      body += `<path d="${g.d}" fill="${c.n}" clip-path="url(#${uid}m${i})"/>`;
+    });
+    return { defs, body, X1, X2, Y1, Y2, W: X2 - X1 };
+  }
+  _wrap(defs, body, vx, vy, vw, vh, bg) {
+    return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${vx.toFixed(1)} ${vy.toFixed(1)} ${vw.toFixed(1)} ${vh.toFixed(1)}"><defs>${defs}</defs>${bg ? `<rect x="${vx}" y="${vy}" width="${vw}" height="${vh}" fill="${bg}"/>` : ''}${body}</svg>`;
+  }
+  _main(c, uid, withName = true) {
+    const S = this._sigle(c, uid); let body = S.body, bottom = S.Y2;
+    if (withName) {
+      const L = this._txt(this._ss, 'Service National des Infrastructures, Equipements Scolaires et Maintenance', 10, 0.005);
+      const k = S.W / L.w, ty = S.Y2 + 6 + (-L.y1) * k;
+      body += `<path transform="translate(${(S.X1 - L.x1 * k).toFixed(2)} ${ty.toFixed(2)}) scale(${k.toFixed(4)})" d="${L.d}" fill="${c.t}"/>`;
+      bottom = ty + L.y2 * k;
+    }
+    const p = 16; return this._wrap(S.defs, body, S.X1 - p, S.Y1 - p, S.W + p * 2, bottom - S.Y1 + p * 2);
+  }
+  _horiz(c, uid) {
+    const S = this._sigle(c, uid), h = S.Y2 - S.Y1, dx = S.X2 + 16;
+    let body = S.body + `<rect x="${dx.toFixed(2)}" y="${S.Y1.toFixed(2)}" width="1.6" height="${h.toFixed(2)}" fill="${c.t}" fill-opacity=".35"/>`;
+    const lines = ['Service National', 'des Infrastructures,', 'Equipements Scolaires', 'et Maintenance'].map(s => this._txt(this._ss2, s, 10, 0));
+    const capH = -lines[0].y1, k = (h / 4.2) / capH * 0.78, lh = h / 4 + 0.6; let maxW = 0;
+    lines.forEach((l, i) => { const ty = S.Y1 + lh * i + capH * k + 1; body += `<path transform="translate(${(dx + 16 - l.x1 * k).toFixed(2)} ${ty.toFixed(2)}) scale(${k.toFixed(4)})" d="${l.d}" fill="${c.t}"/>`; maxW = Math.max(maxW, l.w * k); });
+    const p = 14, right = dx + 16 + maxW; return this._wrap(S.defs, body, S.X1 - p, S.Y1 - p, right - S.X1 + p * 2, h + p * 2);
+  }
+  _square(c, uid, bg) {
+    const S = this._sigle(c, uid), side = S.W * 1.5, cx = S.X1 + S.W / 2;
+    const L = ['Service National des Infrastructures,', 'Equipements Scolaires et Maintenance'].map(s => this._txt(this._ss2, s, 10, 0));
+    const k = (S.W * 0.92) / Math.max(L[0].w, L[1].w), capH = -L[0].y1 * k;
+    const blockH = (S.Y2 - S.Y1) + 16 + capH * 2 + capH * 0.9;
+    const top = -side / 2 + (side - blockH) / 2, dy = top - S.Y1;
+    let body = `<g transform="translate(0 ${dy.toFixed(2)})">${S.body}`;
+    L.forEach((l, i) => { const ty = S.Y2 + 16 + capH + i * capH * 1.9; body += `<path transform="translate(${(cx - l.w * k / 2 - l.x1 * k).toFixed(2)} ${ty.toFixed(2)}) scale(${k.toFixed(4)})" d="${l.d}" fill="${c.t}"/>`; });
+    body += '</g>';
+    return this._wrap(S.defs, body, cx - side / 2, -side / 2, side, side, bg);
+  }
+  async _build() {
+    const keys = ['main', 'horiz', 'square', 'white', 'monoB', 'monoW', 'logoOnly', 'bad', 'swap', 'onBlue'];
+    try { const L = {}; await Promise.all(keys.map(async k => { L[k] = await (await fetch('./assets/logo-5d/SNIESM-' + k + '.svg')).text(); })); this.setState({ L }); }
+    catch (e) { this.setState({ status: 'Logo introuvable' }); }
+  }
+  _dl(str, name) {
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(new Blob(['<?xml version="1.0" encoding="UTF-8"?>\n' + str], { type: 'image/svg+xml' }));
+    a.download = name; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+  }
+  _raster(str, w, type) {
+    return new Promise((res, rej) => {
+      const img = new Image();
+      img.onload = () => {
+        const h = Math.round(w * img.height / img.width), c = document.createElement('canvas'); c.width = w; c.height = h;
+        const x = c.getContext('2d'); if (type === 'image/jpeg') { x.fillStyle = this._bgFor || '#FFFFFF'; x.fillRect(0, 0, w, h); }
+        x.drawImage(img, 0, 0, w, h); c.toBlob(b => b ? res(b) : rej(), type, .95);
+      };
+      img.onerror = rej;
+      const vb = str.match(/viewBox="([^"]+)"/)[1].split(' ').map(Number);
+      img.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(str.replace('<svg ', '<svg width="' + w + '" height="' + Math.round(w * vb[3] / vb[2]) + '" '));
+    });
+  }
+  _save(blob, name) { const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = name; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 1500); }
+  async _img(k, type, bg) { this._bgFor = bg; const b = await this._raster(this.state.L[k], 2048, type); this._save(b, 'SNIESM-' + k + (type === 'image/png' ? '-2048.png' : '-2048.jpg')); }
+  async _zip() {
+    if (!this.state.L || !window.JSZip || this.state.zipping) return;
+    this.setState({ zipping: true });
+    try {
+      const z = new window.JSZip(), R = this.state.L;
+      for (const [k, , , bg] of this._V) {
+        const f = z.folder(k); f.file('SNIESM-' + k + '.svg', '<?xml version="1.0" encoding="UTF-8"?>\n' + R[k]);
+        for (const w of [512, 1024, 2048, 4096]) f.file('SNIESM-' + k + '-' + w + '.png', await this._raster(R[k], w, 'image/png'));
+        this._bgFor = bg; f.file('SNIESM-' + k + '-2048.jpg', await this._raster(R[k], 2048, 'image/jpeg'));
+      }
+      z.file('Couleurs-SNIESM.txt', 'CHARTE SNIESM — COULEURS\n\nBleu institutionnel  #154A8A  RVB 21, 74, 138\nBleu secondaire      #2F7BD6  RVB 47, 123, 214\nVert                 #16834A  RVB 22, 131, 74\nGris texte           #263445  RVB 38, 52, 69\nGris clair           #F4F6F8  RVB 244, 246, 248\nJaune doré (accent)  #F2B544  RVB 242, 181, 68\n\nPolices : Archivo ExtraBold (logo), Source Serif 4 (titres), Source Sans 3 (textes)\nCMJN à confirmer par épreuve chez l\'imprimeur.\n');
+      this._save(await z.generateAsync({ type: 'blob' }), 'SNIESM-Logo-Pack.zip');
+    } catch (e) { console.warn(e); }
+    this.setState({ zipping: false });
+  }
+  renderVals() {
+    const R = this.state.L, U = s => s ? 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(s) : '';
+    const L = {}; if (R) Object.keys(R).forEach(k => L[k] = U(R[k]));
+    const cmyk = h => { const [r, g, b] = [1, 3, 5].map(i => parseInt(h.substr(i, 2), 16) / 255); const k = 1 - Math.max(r, g, b); if (k === 1) return '0 · 0 · 0 · 100'; return [r, g, b].map(v => Math.round((1 - v - k) / (1 - k) * 100)).concat(Math.round(k * 100)).join(' · '); };
+    const rgb = h => [1, 3, 5].map(i => parseInt(h.substr(i, 2), 16)).join(', ');
+    const V = this._V = [
+      ['main', 'Version principale', 'Usage par défaut', '#FFFFFF', '300px'],
+      ['horiz', 'Version horizontale', 'En-têtes, site web, courriers', '#FFFFFF', '300px'],
+      ['square', 'Version carrée', 'Réseaux sociaux, couvertures', '#F4F6F8', '170px'],
+      ['white', 'Sur fond bleu', 'Fonds bleu institutionnel', '#154A8A', '300px'],
+      ['monoB', 'Monochrome bleu', 'Impression une couleur, tampons', '#FFFFFF', '300px'],
+      ['monoW', 'Monochrome blanc', 'Photos, gravure, marquage', '#3A4A5E', '300px']
+    ];
+    return {
+      ready: !!R, loading: !R, status: this.state.status, L,
+      variants: V.map(([k, name, use, bg, max]) => ({ name, use, bg, max, ready: !!R, src: L[k], dl: () => R && this._dl(R[k], 'SNIESM-' + k + '.svg'), dlPng: () => R && this._img(k, 'image/png'), dlJpg: () => R && this._img(k, 'image/jpeg', bg) })),
+      dlZip: () => this._zip(), zipLabel: this.state.zipping ? 'Préparation…' : 'Télécharger le pack (ZIP)',
+      primary: [['Bleu institutionnel', '#154A8A', '#FFFFFF'], ['Bleu secondaire', '#2F7BD6', '#FFFFFF'], ['Vert', '#16834A', '#FFFFFF']].map(([name, hex, fg]) => ({ name, hex, fg, rgb: rgb(hex), cmyk: cmyk(hex) })),
+      secondary: [['Gris texte', '#263445', 'Textes, nom développé'], ['Gris clair', '#F4F6F8', 'Fonds secondaires'], ['Blanc', '#FFFFFF', 'Fond principal'], ['Jaune doré', '#F2B544', 'Accents ponctuels (hors logo)']].map(([name, hex, use]) => ({ name, hex, use, rgb: rgb(hex) })),
+      sizes: [['Version principale', '40 mm · 160 px'], ['Version horizontale', '50 mm · 200 px'], ['Version carrée', '25 mm · 120 px'], ['Sigle seul (sans nom)', '15 mm · 64 px']].map(([k, v]) => ({ k, v })),
+      grounds: [
+        { label: 'Blanc', bg: '#FFFFFF', src: L.main },
+        { label: 'Gris clair', bg: '#F4F6F8', src: L.main },
+        { label: 'Bleu institutionnel', bg: '#154A8A', src: L.white },
+        { label: 'Photo assombrie', bg: 'linear-gradient(rgba(15,44,77,.72),rgba(15,44,77,.72)),url(https://images.unsplash.com/photo-1497375638960-ca368c7231e4?w=500&q=70&auto=format&fit=crop)', src: L.monoW }
+      ],
+      donts: [
+        { label: 'Déformer', bg: '#fff', src: L.main, tf: 'scaleX(1.35)', fx: 'none' },
+        { label: 'Changer les couleurs', bg: '#fff', src: L.bad, tf: 'none', fx: 'none' },
+        { label: 'Inverser les accents', bg: '#fff', src: L.swap, tf: 'none', fx: 'none' },
+        { label: 'Pivoter', bg: '#fff', src: L.main, tf: 'rotate(-12deg)', fx: 'none' },
+        { label: 'Ajouter une ombre', bg: '#fff', src: L.main, tf: 'none', fx: 'drop-shadow(3px 4px 2px rgba(0,0,0,.5))' },
+        { label: 'Couleurs sur fond bleu', bg: '#2F7BD6', src: L.onBlue, tf: 'none', fx: 'none' }
+      ]
+    };
+  }
+}
+</script>
+</body>
+</html>

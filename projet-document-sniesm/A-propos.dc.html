@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<title>À propos — SNIESM</title>
+<link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,500;8..60,600;8..60,700&display=swap" rel="stylesheet">
+<style>body{margin:0;font-family:'Source Sans 3',system-ui,sans-serif;color:#263445;background:#fff}a{color:#1E5AA8}a:hover{color:#12345A}*{box-sizing:border-box}:focus-visible{outline:3px solid #F2B544;outline-offset:2px}</style>
+</helmet>
+<dc-import name="SiteHeader" current="apropos" hint-size="100%,124px"></dc-import>
+<main style="font-family:'Source Sans 3',system-ui,sans-serif;overflow-x:hidden">
+<dc-import name="PageHero" eyebrow="Le SNIESM" title="À propos du SNIESM" intro="Le Service National des Infrastructures, Équipements Scolaires et Maintenance conduit la politique de l'État en matière de bâtiments et d'équipements scolaires." trail="{{ trail }}" hint-size="100%,300px"></dc-import>
+
+<section style="max-width:1280px;margin:0 auto;padding:clamp(56px,7vw,96px) 24px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,400px),1fr));gap:clamp(32px,6vw,72px)">
+  <div>
+    <h2 style="margin:0;font-family:'Source Serif 4',serif;font-weight:600;font-size:clamp(26px,3vw,36px);color:#12345A">Présentation générale</h2>
+    <p style="margin:18px 0 0;font-size:17.5px;line-height:1.75;color:#3A4A5E">Le SNIESM est une direction technique relevant du Ministère de l'Éducation Nationale, de l'Enseignement Technique, de la Formation Professionnelle et de l'Alphabétisation. Il intervient sur la planification, la construction, la réhabilitation, l'équipement et la maintenance des établissements scolaires publics.</p>
+    <h3 style="margin:36px 0 0;font-size:20px;color:#12345A">Historique et contexte de création</h3>
+    <p style="margin:12px 0 0;font-size:17px;line-height:1.75;color:#3A4A5E">Le service a été institué afin de doter le système éducatif d'une structure dédiée au patrimoine scolaire, capable de coordonner les interventions de l'État et des partenaires.</p>
+    <p style="margin:10px 0 0;font-family:ui-monospace,monospace;font-size:12.5px;color:#7A5A12;background:#FDF3DE;padding:8px 12px;border-radius:6px">[Date et texte de création à confirmer — référence du décret à insérer]</p>
+  </div>
+  <div role="img" aria-label="Photo : bâtiment administratif du SNIESM" style="position:relative;overflow:hidden;min-height:360px;border-radius:12px;background:#DCE3EB;display:flex;align-items:flex-end;padding:16px"><img src="https://images.unsplash.com/photo-1613896527026-f195d5c818ed?w=1200&q=80&auto=format&fit=crop" alt="" loading="lazy" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block"></div>
+</section>
+
+<section style="background:#12345A;color:#fff">
+  <div style="max-width:1280px;margin:0 auto;padding:clamp(56px,7vw,96px) 24px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:40px">
+    <div><span style="font-size:13px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:#F2B544">Vision</span><p style="margin:14px 0 0;font-family:'Source Serif 4',serif;font-size:clamp(21px,2.2vw,26px);line-height:1.45">Des infrastructures scolaires sûres, accessibles et durables sur l'ensemble du territoire national.</p></div>
+    <div><span style="font-size:13px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:#F2B544">Mission générale</span><p style="margin:14px 0 0;font-size:17.5px;line-height:1.7;color:#DCE5F0">Concevoir, réaliser, équiper et entretenir les établissements d'enseignement, et assurer le suivi technique et la gestion du patrimoine scolaire de l'État.</p></div>
+  </div>
+</section>
+
+<section style="max-width:1280px;margin:0 auto;padding:clamp(56px,7vw,96px) 24px">
+  <h2 style="margin:0;font-family:'Source Serif 4',serif;font-weight:600;font-size:clamp(26px,3vw,36px);color:#12345A">Objectifs stratégiques</h2>
+  <ol style="list-style:none;margin:32px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:20px">
+    <sc-for list="{{ goals }}" as="g" hint-placeholder-count="4">
+      <li style="display:flex;gap:16px;padding:24px;border:1px solid #E1E6EC;border-radius:12px"><span style="font-family:'Source Serif 4',serif;font-weight:700;font-size:28px;color:#F2B544;line-height:1">{{ g.n }}</span><span style="font-size:16.5px;line-height:1.6;color:#263445">{{ g.t }}</span></li>
+    </sc-for>
+  </ol>
+</section>
+
+<section style="background:#F4F6F8">
+  <div style="max-width:1280px;margin:0 auto;padding:clamp(56px,7vw,96px) 24px">
+    <h2 style="margin:0;font-family:'Source Serif 4',serif;font-weight:600;font-size:clamp(26px,3vw,36px);color:#12345A">Valeurs institutionnelles</h2>
+    <div style="margin-top:32px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:16px">
+      <sc-for list="{{ values }}" as="v" hint-placeholder-count="5">
+        <div style="background:#fff;border-radius:12px;padding:24px;border-top:4px solid {{ v.c }}"><h3 style="margin:0;font-size:18px;color:#12345A">{{ v.t }}</h3><p style="margin:10px 0 0;font-size:15.5px;line-height:1.6;color:#4A5A6E">{{ v.d }}</p></div>
+      </sc-for>
+    </div>
+  </div>
+</section>
+
+<section style="max-width:1280px;margin:0 auto;padding:clamp(56px,7vw,96px) 24px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,360px),1fr));gap:40px;align-items:start">
+  <div>
+    <h2 style="margin:0;font-family:'Source Serif 4',serif;font-weight:600;font-size:clamp(26px,3vw,36px);color:#12345A">Ancrage institutionnel</h2>
+    <p style="margin:16px 0 0;font-size:17px;line-height:1.7;color:#3A4A5E">Le SNIESM est rattaché au ministère en charge de l'éducation. Il travaille avec les directions centrales, les inspections régionales et préfectorales, les collectivités et les partenaires techniques et financiers.</p>
+  </div>
+  <div style="display:flex;flex-direction:column;align-items:stretch;gap:0">
+    <div style="padding:16px 20px;border-radius:10px;background:#12345A;color:#fff;font-weight:600;text-align:center">Ministère de l'Éducation Nationale, de l'ETFP et de l'Alphabétisation</div>
+    <span style="width:2px;height:24px;background:#C4CDD8;align-self:center"></span>
+    <div style="padding:16px 20px;border-radius:10px;background:#1E5AA8;color:#fff;font-weight:700;text-align:center">SNIESM — Direction nationale</div>
+    <span style="width:2px;height:24px;background:#C4CDD8;align-self:center"></span>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px">
+      <div style="padding:12px;border:1px solid #D3DAE2;border-radius:8px;text-align:center;font-size:15px">Services techniques</div>
+      <div style="padding:12px;border:1px solid #D3DAE2;border-radius:8px;text-align:center;font-size:15px">Services administratifs</div>
+      <div style="padding:12px;border:1px solid #D3DAE2;border-radius:8px;text-align:center;font-size:15px">Services opérationnels</div>
+    </div>
+    <a href="Organisation.dc.html" style="margin-top:20px;align-self:flex-start;color:#1E5AA8;font-weight:700;text-decoration:none;padding:8px 0" style-hover="text-decoration:underline">Voir l'organigramme complet →</a>
+  </div>
+</section>
+
+<section style="background:#F4F6F8">
+  <div style="max-width:1000px;margin:0 auto;padding:clamp(56px,7vw,96px) 24px;display:flex;flex-wrap:wrap;gap:32px;align-items:center">
+    <div role="img" aria-label="Portrait du Directeur national" style="position:relative;overflow:hidden;width:180px;aspect-ratio:1;border-radius:50%;flex:none;background:#DCE3EB;display:grid;place-items:center;border:4px solid #F2B544"><img src="https://images.unsplash.com/photo-1507679799987-c73779587ccf?w=500&q=80&auto=format&fit=crop" alt="" loading="lazy" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block"></div>
+    <div style="flex:1;min-width:260px">
+      <h2 style="margin:0;font-size:13px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:#16834A">Message du Directeur</h2>
+      <p style="margin:14px 0 0;font-family:'Source Serif 4',serif;font-size:clamp(19px,2vw,23px);line-height:1.55;color:#12345A">« Notre ambition est simple : que chaque établissement dispose de locaux et d'équipements à la hauteur des besoins des élèves et des enseignants. »</p>
+      <p style="margin:12px 0 0;font-family:ui-monospace,monospace;font-size:12.5px;color:#7A5A12">[Texte indicatif — à valider]</p>
+      <p style="margin:16px 0 0;font-weight:700">[Prénom NOM] <span style="font-weight:400;color:#5A6879">— Directeur national</span></p>
+    </div>
+  </div>
+</section>
+</main>
+<dc-import name="SiteFooter" hint-size="100%,560px"></dc-import>
+</x-dc>
+<script type="text/x-dc" data-dc-script>
+class Component extends DCLogic {
+  renderVals() {
+    return {
+      trail: [{ label: 'Le SNIESM' }, { label: 'À propos' }],
+      goals: ['Améliorer l\u2019accès à des infrastructures scolaires de qualité','Équiper durablement les établissements d\u2019enseignement','Instaurer une culture de la maintenance préventive','Renforcer le suivi, le contrôle et la transparence des travaux'].map((t,i) => ({ t, n: String(i+1).padStart(2,'0') })),
+      values: [['Intégrité','Gestion rigoureuse et transparente des ressources publiques.','#1E5AA8'],['Qualité','Exigence technique sur chaque ouvrage et équipement.','#F2B544'],['Durabilité','Des choix pensés pour le long terme.','#16834A'],['Équité','Une attention portée à toutes les régions.','#1E5AA8'],['Redevabilité','Rendre compte aux citoyens et aux partenaires.','#F2B544']].map(([t,d,c]) => ({ t, d, c }))
+    };
+  }
+}
+</script>
+</body>
+</html>

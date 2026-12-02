@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<title>Galerie multimédia — SNIESM</title>
+<link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,500;8..60,600;8..60,700&display=swap" rel="stylesheet">
+<style>body{margin:0;font-family:'Source Sans 3',system-ui,sans-serif;color:#263445;background:#fff}a{color:#1E5AA8}a:hover{color:#12345A}*{box-sizing:border-box}:focus-visible{outline:3px solid #F2B544;outline-offset:2px}</style>
+</helmet>
+<dc-import name="SiteHeader" current="galerie" hint-size="100%,124px"></dc-import>
+<main style="font-family:'Source Sans 3',system-ui,sans-serif;overflow-x:hidden">
+<dc-import name="PageHero" eyebrow="Ressources" title="Galerie multimédia" intro="Photos et vidéos des infrastructures, des équipements, des missions de terrain et des cérémonies officielles." trail="{{ trail }}" hint-size="100%,300px"></dc-import>
+<section style="max-width:1280px;margin:0 auto;padding:clamp(36px,5vw,56px) 24px clamp(64px,8vw,104px)">
+  <div role="group" aria-label="Filtrer la galerie" style="display:flex;flex-wrap:wrap;gap:8px">
+    <sc-for list="{{ cats }}" as="c" hint-placeholder-count="8">
+      <button type="button" onClick="{{ c.pick }}" aria-pressed="{{ c.on }}" style="font:inherit;font-size:15px;font-weight:600;cursor:pointer;padding:9px 16px;border-radius:999px;border:1px solid {{ c.bd }};background:{{ c.bg }};color:{{ c.fg }}" style-hover="border-color:#12345A">{{ c.label }}</button>
+    </sc-for>
+  </div>
+  <div style="margin-top:28px;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,240px),1fr));gap:14px">
+    <sc-for list="{{ items }}" as="m" hint-placeholder-count="12">
+      <button type="button" onClick="{{ m.open }}" aria-label="Agrandir : {{ m.title }}" style="font:inherit;padding:0;border:0;cursor:zoom-in;position:relative;aspect-ratio:4/3;border-radius:10px;overflow:hidden;background:#DCE3EB;text-align:left;transition:transform .2s" style-hover="transform:scale(1.015)"><img src="{{ m.img }}" alt="" loading="lazy" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block">
+        <sc-if value="{{ m.isVideo }}" hint-placeholder-val="{{ false }}"><span aria-hidden="true" style="position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:56px;height:56px;border-radius:50%;background:rgba(18,52,90,.85);color:#fff;display:grid;place-items:center;font-size:18px">▶</span></sc-if>
+        <span style="position:absolute;left:0;right:0;bottom:0;padding:24px 12px 10px;background:linear-gradient(transparent,rgba(15,44,77,.85));color:#fff;font-size:14px;font-weight:600;line-height:1.3">{{ m.title }}<span style="display:block;font-weight:400;font-size:12.5px;color:#DCE5F0">{{ m.cat }}</span></span>
+      </button>
+    </sc-for>
+  </div>
+</section>
+<sc-if value="{{ lb }}" hint-placeholder-val="{{ false }}">
+  <div role="dialog" aria-modal="true" aria-label="Visionneuse" style="position:fixed;inset:0;z-index:200;background:rgba(8,20,36,.94);display:flex;flex-direction:column;padding:16px">
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;color:#fff">
+      <span style="font-size:14px;color:#B4C2D3">{{ cur.pos }}</span>
+      <button type="button" onClick="{{ close }}" aria-label="Fermer la visionneuse" style="width:48px;height:48px;border-radius:50%;border:1px solid #5B7699;background:transparent;color:#fff;font-size:24px;cursor:pointer" style-hover="background:#1E5AA8">×</button>
+    </div>
+    <div style="flex:1;display:flex;align-items:center;justify-content:center;gap:12px;min-height:0">
+      <button type="button" onClick="{{ prev }}" aria-label="Précédent" style="flex:none;width:48px;height:48px;border-radius:50%;border:1px solid #5B7699;background:transparent;color:#fff;font-size:22px;cursor:pointer" style-hover="background:#1E5AA8">‹</button>
+      <div role="img" aria-label="{{ cur.title }}" style="position:relative;overflow:hidden;flex:1;max-width:1100px;max-height:100%;aspect-ratio:16/10;border-radius:8px;background:#DCE3EB;display:grid;place-items:center"><img src="{{ cur.img }}" alt="" loading="lazy" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block"></div>
+      <button type="button" onClick="{{ next }}" aria-label="Suivant" style="flex:none;width:48px;height:48px;border-radius:50%;border:1px solid #5B7699;background:transparent;color:#fff;font-size:22px;cursor:pointer" style-hover="background:#1E5AA8">›</button>
+    </div>
+    <p style="margin:12px 0 0;text-align:center;color:#fff;font-size:16px;font-weight:600">{{ cur.title }} <span style="font-weight:400;color:#B4C2D3">· {{ cur.cat }}</span></p>
+  </div>
+</sc-if>
+</main>
+<dc-import name="SiteFooter" hint-size="100%,560px"></dc-import>
+</x-dc>
+<script type="text/x-dc" data-dc-script>
+class Component extends DCLogic {
+  renderVals() {
+    const U=(id,w)=>'https://images.unsplash.com/photo-'+id+'?w='+(w||900)+'&q=80&auto=format&fit=crop';
+    const P={constr:['1504307651254-35680f356dfd','1541888946425-d81bb19240f5','1503387762-592deb58ef4e','1581092160562-40aa08e78837'],classe:['1497375638960-ca368c7231e4','1509062522246-3755977927d7','1542810634-71277d95dcbb','1529390079861-591de354faf5','1580582932707-520aed937b7b','1577896851231-70ef18881754'],equip:['1580582932707-520aed937b7b','1517694712202-14dd9538aa97','1531482615713-2afd69097998','1532094349884-543bc11b234d'],maint:['1621905252507-b35492cc74b4','1621905251189-08b45d6a269e','1504148455328-c376907d081c','1581244277943-fe4a9c777189','1558618666-fcd25c85cd64'],events:['1517048676732-d65bc937f952','1600880292203-757bb62b4baf','1521791136064-7986c2920216','1544531585-9847b68c8c86','1509099836639-18ba1795216d','1488521787991-ed7bbaae773c','1497486751825-1233686d5d80'],building:['1613896527026-f195d5c818ed','1524178232363-1fb2b075b655']};
+    const H=(s,pool)=>{let n=0;for(const c of String(s))n=(n*31+c.charCodeAt(0))>>>0;return U(pool[n%pool.length]);};
+    const v=this._rv(); const M=(v,U,P,H)=>{const C={'Infrastructures':P.building.concat(['1584622650111-993a426fbf0a']),'Équipements':P.equip,'Missions de terrain':P.constr,'Visites officielles':P.events,'Cérémonies':P.events,'Travaux':P.constr,'Vidéos':P.classe};v.items=v.items.map(x=>({...x,img:H(x.title,C[x.cat]||P.classe)}));const c=v.items.find(x=>x.title===v.cur.title);v.cur={...v.cur,img:c?c.img.replace('w=900','w=1800'):''};}; M(v,U,P,H); return v;
+  }
+  state = { cat: 'Tout', i: null };
+  componentDidMount() {
+    this._k = e => {
+      if (this.state.i === null) return;
+      if (e.key === 'Escape') this.setState({ i: null });
+      if (e.key === 'ArrowRight') this._step(1);
+      if (e.key === 'ArrowLeft') this._step(-1);
+    };
+    window.addEventListener('keydown', this._k);
+  }
+  componentWillUnmount() { window.removeEventListener('keydown', this._k); }
+  _list() {
+    const M = [['Façade d\u2019une école réhabilitée','Infrastructures'],['Nouvelles tables-bancs','Équipements'],['Inspection de chantier','Missions de terrain'],['Visite d\u2019un centre de formation','Visites officielles'],['Remise d\u2019équipements','Cérémonies'],['Coulage de dalle','Travaux'],['Présentation du SNIESM','Vidéos'],['Bloc sanitaire achevé','Infrastructures'],['Salle informatique équipée','Équipements'],['Réfection de toiture','Travaux'],['Réception d\u2019ouvrage','Cérémonies'],['Reportage maintenance','Vidéos']];
+    return M.map(([title,cat]) => ({ title, cat, isVideo: cat === 'Vidéos' })).filter(m => this.state.cat === 'Tout' || m.cat === this.state.cat);
+  }
+  _step(d) { const n = this._list().length; this.setState(s => ({ i: (s.i + d + n) % n })); }
+  _rv() {
+    const CATS = ['Tout','Infrastructures','Équipements','Missions de terrain','Visites officielles','Cérémonies','Travaux','Vidéos'];
+    const list = this._list(), i = this.state.i, c = i !== null ? list[i] : null;
+    return {
+      trail: [{ label: 'Ressources' }, { label: 'Galerie multimédia' }],
+      cats: CATS.map(label => { const on = this.state.cat === label; return { label, on, pick: () => this.setState({ cat: label, i: null }), bg: on ? '#12345A' : '#fff', fg: on ? '#fff' : '#12345A', bd: on ? '#12345A' : '#D3DAE2' }; }),
+      items: list.map((m, k) => ({ ...m, open: () => this.setState({ i: k }) })),
+      lb: !!c,
+      cur: c ? { title: c.title, cat: c.cat, kind: c.isVideo ? 'lecteur vidéo' : 'photo', pos: (i + 1) + ' / ' + list.length } : { title: '', cat: '', kind: '', pos: '' },
+      close: () => this.setState({ i: null }), prev: () => this._step(-1), next: () => this._step(1)
+    };
+  }
+}
+</script>
+</body>
+</html>

@@ -18,12 +18,14 @@ import com.lowagie.text.pdf.PdfPTable;
 import com.lowagie.text.pdf.PdfWriter;
 import gn.departement.sigep.businesscards.application.port.out.BusinessCardRenderer;
 import gn.departement.sigep.businesscards.application.port.out.BusinessCardView;
+import gn.departement.sigep.common.pdf.QrCodeGenerator;
 import org.springframework.stereotype.Component;
 
 import java.awt.Color;
 import java.io.ByteArrayOutputStream;
 import java.io.IOException;
 import java.io.InputStream;
+import java.util.Arrays;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
@@ -57,6 +59,11 @@ public class BusinessCardPdfGenerator implements BusinessCardRenderer {
     private static final Color GRAY_BORDER = new Color(0xC9, 0xD3, 0xDF);
 
     private final Map<String, Image> imageCache = new HashMap<>();
+    private final QrCodeGenerator qrCodeGenerator;
+
+    public BusinessCardPdfGenerator(QrCodeGenerator qrCodeGenerator) {
+        this.qrCodeGenerator = qrCodeGenerator;
+    }
 
     @Override
     public byte[] renderSingle(BusinessCardView card) {
@@ -67,7 +74,7 @@ public class BusinessCardPdfGenerator implements BusinessCardRenderer {
             document.open();
             PdfContentByte canvas = writer.getDirectContent();
 
-            drawRecto(canvas, 0f, CARD_HEIGHT);
+            drawRecto(canvas, 0f, CARD_HEIGHT, card);
             writer.setPageEmpty(false);
             document.newPage();
             drawVerso(canvas, 0f, CARD_HEIGHT, card);
@@ -100,7 +107,7 @@ public class BusinessCardPdfGenerator implements BusinessCardRenderer {
                     document.newPage();
                 }
                 float[] origin = cardOrigin(positionOnPage, pageHeight, rowsPerPage);
-                drawRecto(canvas, origin[0], origin[1]);
+                drawRecto(canvas, origin[0], origin[1], cards.get(i));
                 writer.setPageEmpty(false);
             }
 
@@ -133,7 +140,7 @@ public class BusinessCardPdfGenerator implements BusinessCardRenderer {
 
     // ───────────────────────── Recto ─────────────────────────
 
-    private void drawRecto(PdfContentByte canvas, float cardX, float cardTopY) throws IOException {
+    private void drawRecto(PdfContentByte canvas, float cardX, float cardTopY, BusinessCardView card) throws IOException {
         float paddingTop = 5f * MM;
         float paddingSide = 5.5f * MM;
         float footerHeight = 3.2f * MM;
@@ -143,11 +150,27 @@ public class BusinessCardPdfGenerator implements BusinessCardRenderer {
         PdfPTable grid = new PdfPTable(2);
         grid.setTotalWidth(contentWidth);
         grid.setLockedWidth(true);
-        grid.setWidths(new float[]{19f, contentWidth / MM - 19f});
+        grid.setWidths(new float[]{21f, contentWidth / MM - 21f});
 
-        PdfPCell logoCell = new PdfPCell(image("logo-mena-etfp.png", 19f), false);
+        PdfPCell logoCell = new PdfPCell();
         logoCell.setBorder(Rectangle.NO_BORDER);
         logoCell.setVerticalAlignment(Element.ALIGN_TOP);
+        // Marge avant la ligne de séparation — sans ça le QR touche le filet, trop collé.
+        logoCell.setPaddingRight(2f * MM);
+
+        Image qrImage = qrCodeGenerator.generatePdfImage(buildVCard(card), 300);
+        qrImage.scaleAbsolute(19f * MM, 19f * MM);
+        qrImage.setAlignment(Image.ALIGN_CENTER);
+        logoCell.addElement(qrImage);
+
+        Font contactFont = FontFactory.getFont(FontFactory.HELVETICA_BOLD, 4.2f, GRAY_MUTED);
+        Chunk contactChunk = new Chunk("CONTACT", contactFont);
+        contactChunk.setCharacterSpacing(0.14f * 4.2f);
+        Paragraph contactLabel = new Paragraph(contactChunk);
+        contactLabel.setAlignment(Element.ALIGN_CENTER);
+        contactLabel.setSpacingBefore(0.8f * MM);
+        logoCell.addElement(contactLabel);
+
         grid.addCell(logoCell);
 
         Font ministryFont = FontFactory.getFont(FontFactory.HELVETICA, 5.4f, GRAY_TEXT);
@@ -162,11 +185,13 @@ public class BusinessCardPdfGenerator implements BusinessCardRenderer {
         Paragraph ministry = new Paragraph(
                 "Ministère de l'Éducation Nationale, de l'Alphabétisation, de l'Enseignement Technique et de la Formation Professionnelle",
                 ministryFont);
+        ministry.setAlignment(Element.ALIGN_JUSTIFIED);
         ministry.setLeading(5.4f * 1.35f);
         ministry.setSpacingAfter(2f * MM);
         textCell.addElement(ministry);
 
         Image sigle = image("sniesm-sigle.png", 27f);
+        sigle.setAlignment(Image.ALIGN_CENTER);
         textCell.addElement(sigle);
         grid.addCell(textCell);
 
@@ -183,14 +208,14 @@ public class BusinessCardPdfGenerator implements BusinessCardRenderer {
     // ───────────────────────── Verso ─────────────────────────
 
     private void drawVerso(PdfContentByte canvas, float cardX, float cardTopY, BusinessCardView card) throws IOException {
-        // Filigrane du sigle, centré (left:50%,top:52%,transform:translate(-50%,-50%)) — dessiné en
-        // premier pour rester SOUS le texte, opacité 7% comme le design.
-        float watermarkWidth = 66f;
-        float watermarkHeight = watermarkWidth * imageRatio("sniesm-sigle.png");
-        placeImage(canvas, "sniesm-sigle.png", cardX, cardTopY,
-                42.5f - watermarkWidth / 2f, 28.6f - watermarkHeight / 2f, watermarkWidth, 0.07f);
+        // Filigrane du logo ministère, centré (left:50%,top:54%,transform:translate(-50%,-50%)) —
+        // dessiné en premier pour rester SOUS le texte, 36mm, opacité 14% (plus visible qu'avant).
+        float watermarkWidth = 36f;
+        float watermarkHeight = watermarkWidth * imageRatio("logo-mena-etfp.png");
+        placeImage(canvas, "logo-mena-etfp.png", cardX, cardTopY,
+                42.5f - watermarkWidth / 2f, 29.7f - watermarkHeight / 2f, watermarkWidth, 0.14f);
 
-        placeImage(canvas, "armoiries-guinee.jpg", cardX, cardTopY, 3.4f, 3f, 10.5f, null);
+        placeImage(canvas, "armoiries-guinee.png", cardX, cardTopY, 3.4f, 3f, 10.5f, null);
         placeImage(canvas, "embleme-guinee.png", cardX, cardTopY,
                 85f - 3.4f - 11.5f, 3.6f, 11.5f, null);
 
@@ -246,9 +271,46 @@ public class BusinessCardPdfGenerator implements BusinessCardRenderer {
         contact.writeSelectedRows(0, -1, cardX + paddingSide, cardTopY - topSpacer - centerHeight - 1f * MM, canvas);
         canvas.restoreState();
 
-        placeImage(canvas, "simandou-2040.png", cardX, cardTopY, 85f - 3.6f - 14f, 55f - 4f - 14f, 14f, null);
+        // Ancré par le bas (pas par une hauteur supposée) : le logo Simandou n'est plus un carré
+        // depuis la mise à jour des assets, un calcul figé sur l'ancienne hauteur le faisait
+        // remonter jusque sous le nom de l'employé et en masquait la dernière lettre.
+        float simandouWidth = 14f;
+        float simandouHeight = simandouWidth * imageRatio("simandou-2040.png");
+        float simandouBottomMargin = 4f;
+        placeImage(canvas, "simandou-2040.png", cardX, cardTopY,
+                85f - 3.6f - simandouWidth, 55f - simandouBottomMargin - simandouHeight, simandouWidth, null);
 
         drawBottomBar(canvas, cardX, cardTopY - CARD_HEIGHT, footerHeight);
+    }
+
+    /** vCard 3.0 encodée dans le QR du recto — même structure que le modèle fourni par le client. */
+    private String buildVCard(BusinessCardView card) {
+        String fullName = card.fullName() != null ? card.fullName().trim() : "";
+        String[] parts = fullName.isEmpty() ? new String[0] : fullName.split("\\s+");
+        String family = parts.length > 0 ? parts[parts.length - 1] : "";
+        String given = parts.length > 1 ? String.join(" ", Arrays.copyOf(parts, parts.length - 1)) : "";
+
+        StringBuilder sb = new StringBuilder();
+        sb.append("BEGIN:VCARD\r\n").append("VERSION:3.0\r\n");
+        sb.append("N:").append(family).append(";").append(given).append(";;;\r\n");
+        sb.append("FN:").append(fullName).append("\r\n");
+        if (card.serviceName() != null && !card.serviceName().isBlank()) {
+            sb.append("ORG:").append(card.serviceName()).append("\r\n");
+        }
+        if (card.positionTitle() != null && !card.positionTitle().isBlank()) {
+            sb.append("TITLE:").append(card.positionTitle()).append("\r\n");
+        }
+        if (card.phone() != null && !card.phone().isBlank()) {
+            sb.append("TEL;TYPE=CELL:").append(card.phone().replaceAll("\\s", "")).append("\r\n");
+        }
+        if (card.phone2() != null && !card.phone2().isBlank()) {
+            sb.append("TEL;TYPE=WORK:").append(card.phone2().replaceAll("\\s", "")).append("\r\n");
+        }
+        if (card.email() != null && !card.email().isBlank()) {
+            sb.append("EMAIL:").append(card.email()).append("\r\n");
+        }
+        sb.append("END:VCARD");
+        return sb.toString();
     }
 
     private static final String DEFAULT_MINISTRY =

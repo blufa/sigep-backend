@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<title>Documentation — SNIESM</title>
+<link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,500;8..60,600;8..60,700&display=swap" rel="stylesheet">
+<style>body{margin:0;font-family:'Source Sans 3',system-ui,sans-serif;color:#263445;background:#fff}a{color:#1E5AA8}a:hover{color:#12345A}*{box-sizing:border-box}:focus-visible{outline:3px solid #F2B544;outline-offset:2px}</style>
+</helmet>
+<dc-import name="SiteHeader" current="documentation" hint-size="100%,124px"></dc-import>
+<main style="font-family:'Source Sans 3',system-ui,sans-serif;overflow-x:hidden">
+<dc-import name="PageHero" eyebrow="Ressources" title="Documentation et publications" intro="Rapports, documents institutionnels, guides techniques et communiqués officiels du SNIESM, disponibles au téléchargement." trail="{{ trail }}" hint-size="100%,300px"></dc-import>
+<section style="max-width:1280px;margin:0 auto;padding:clamp(36px,5vw,56px) 24px clamp(64px,8vw,104px);display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:32px;align-items:start">
+  <aside aria-label="Catégories de documents" style="display:flex;flex-direction:column;gap:4px">
+    <h2 style="margin:0 0 10px;font-size:13px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:#5A6879">Catégories</h2>
+    <sc-for list="{{ cats }}" as="c" hint-placeholder-count="8">
+      <button type="button" onClick="{{ c.pick }}" aria-pressed="{{ c.on }}" style="font:inherit;text-align:left;font-size:15.5px;font-weight:600;padding:11px 14px;border-radius:8px;border:0;cursor:pointer;display:flex;justify-content:space-between;gap:8px;background:{{ c.bg }};color:{{ c.fg }}" style-hover="background:#EAF1FA">{{ c.label }}<span style="font-weight:400;opacity:.8">{{ c.n }}</span></button>
+    </sc-for>
+  </aside>
+  <div style="grid-column:span 3;min-width:0">
+    <label style="display:block">
+      <span style="display:block;font-size:14px;font-weight:600;margin-bottom:6px">Rechercher un document</span>
+      <input type="search" value="{{ q }}" onInput="{{ setQ }}" placeholder="Titre, mot-clé, année…" style="font:inherit;font-size:16px;width:100%;padding:13px 14px;border:1px solid #C4CDD8;border-radius:8px;color:#263445" style-focus="border-color:#1E5AA8;outline:3px solid #CFE0F5;outline-offset:0">
+    </label>
+    <p style="margin:16px 0 0;font-family:ui-monospace,monospace;font-size:12.5px;color:#7A5A12;background:#FDF3DE;padding:10px 14px;border-radius:6px">Documents fictifs de démonstration — aucun fichier officiel n'est publié.</p>
+    <p aria-live="polite" style="margin:16px 0 0;font-size:15px;color:#5A6879">{{ countLabel }}</p>
+    <ul style="margin:10px 0 0;padding:0;list-style:none;display:flex;flex-direction:column;gap:12px">
+      <sc-for list="{{ docs }}" as="d" hint-placeholder-count="6">
+        <li style="display:flex;flex-wrap:wrap;align-items:center;gap:16px;padding:18px 20px;border:1px solid #E1E6EC;border-radius:10px;background:#fff;transition:border-color .2s" style-hover="border-color:#1E5AA8">
+          <span aria-hidden="true" style="flex:none;width:44px;height:52px;border-radius:4px;background:#FBE9E9;color:#A12626;display:grid;place-items:center;font-size:11px;font-weight:700;letter-spacing:.04em">PDF</span>
+          <div style="flex:1;min-width:200px">
+            <div style="font-weight:700;font-size:17px;color:#12345A;line-height:1.35">{{ d.title }}</div>
+            <div style="margin-top:4px;font-size:14px;color:#5A6879">{{ d.cat }} · {{ d.year }} · {{ d.size }}</div>
+          </div>
+          <button type="button" onClick="{{ d.dl }}" style="font:inherit;font-weight:600;font-size:15px;padding:10px 16px;border-radius:6px;border:1px solid #1E5AA8;background:#fff;color:#1E5AA8;cursor:pointer" style-hover="background:#1E5AA8;color:#fff">{{ d.btn }}</button>
+        </li>
+      </sc-for>
+    </ul>
+    <sc-if value="{{ empty }}" hint-placeholder-val="{{ false }}"><div style="margin-top:12px;padding:40px;text-align:center;border:1px dashed #C4CDD8;border-radius:12px;font-size:17px;color:#4A5A6E">Aucun document trouvé.</div></sc-if>
+  </div>
+</section>
+</main>
+<dc-import name="SiteFooter" hint-size="100%,560px"></dc-import>
+</x-dc>
+<script type="text/x-dc" data-dc-script>
+class Component extends DCLogic {
+  state = { cat: 'Tous', q: '', got: {} };
+  renderVals() {
+    const CATS = ['Rapports d\u2019activités','Rapports annuels','Documents institutionnels','Guides techniques','Documents de référence','Publications','Communiqués officiels'];
+    const D = [
+      ['Rapport d\u2019activités — 1er semestre',0,'[AAAA]'],['Rapport d\u2019activités — 2e semestre',0,'[AAAA]'],['Rapport annuel',1,'[AAAA]'],
+      ['Présentation institutionnelle du SNIESM',2,'[AAAA]'],['Guide d\u2019entretien des bâtiments scolaires',3,'[AAAA]'],['Spécifications du mobilier scolaire',3,'[AAAA]'],
+      ['Normes de construction des salles de classe',4,'[AAAA]'],['Bulletin d\u2019information',5,'[AAAA]'],['Communiqué — calendrier des inspections',6,'[AAAA]']
+    ];
+    const s = this.state, q = s.q.trim().toLowerCase();
+    const all = D.map(([title,c,year],i) => ({ title, cat: CATS[c], year, size: (0.4 + i * 0.3).toFixed(1).replace('.', ',') + ' Mo (démo)' }));
+    const list = all.filter(d => (s.cat === 'Tous' || d.cat === s.cat) && (!q || (d.title + d.cat).toLowerCase().includes(q)));
+    return {
+      trail: [{ label: 'Ressources' }, { label: 'Documentation' }],
+      cats: ['Tous', ...CATS].map(label => { const on = s.cat === label; return { label, on, n: label === 'Tous' ? all.length : all.filter(d => d.cat === label).length, pick: () => this.setState({ cat: label }), bg: on ? '#12345A' : 'transparent', fg: on ? '#fff' : '#263445' }; }),
+      q: s.q, setQ: e => this.setState({ q: e.target.value }),
+      docs: list.map(d => ({ ...d, btn: s.got[d.title] ? 'Fichier à publier' : 'Télécharger', dl: () => this.setState(x => ({ got: { ...x.got, [d.title]: true } })) })),
+      empty: !list.length, countLabel: list.length + ' document' + (list.length > 1 ? 's' : '')
+    };
+  }
+}
+</script>
+</body>
+</html>

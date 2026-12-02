@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600;8..60,700&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#e9e7e1;font-family:'IBM Plex Sans',sans-serif;color:#1b2430}
+a{color:#1f3a5f}a:hover{color:#0f2440}
+*{box-sizing:border-box}
+@media print{
+  @page{size:A4;margin:0}
+  body{background:#fff}
+  body *{visibility:hidden}
+  [data-pv-sheet],[data-pv-sheet] *{visibility:visible}
+  [data-pv-sheet]{position:absolute;left:0;top:0;box-shadow:none!important;margin:0!important}
+}
+</style>
+</helmet>
+
+<div style="display:flex;flex-wrap:wrap;gap:24px;padding:24px;align-items:flex-start;max-width:1400px;margin:0 auto">
+
+  <!-- FORMULAIRE -->
+  <div style="flex:1 1 340px;max-width:440px;display:flex;flex-direction:column;gap:16px">
+    <div style="display:flex;flex-direction:column;gap:4px">
+      <div style="font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:#6b7280">SNIESM · Direction Générale Adjointe</div>
+      <div style="font-size:20px;font-weight:600">Procès-verbal de réunion</div>
+    </div>
+
+    <div style="background:#fff;border:1px solid #d9d6ce;border-radius:8px;padding:16px;display:flex;flex-direction:column;gap:12px">
+      <div style="font-size:13px;font-weight:600">Informations</div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
+        <label style="display:flex;flex-direction:column;gap:4px;font-size:12px;color:#4b5563">N° du PV<input name="numero" value="{{ m.numero }}" onChange="{{ onMeta }}" style="font:inherit;font-size:14px;color:#1b2430;padding:8px 10px;border:1px solid #cfccc3;border-radius:6px"></label>
+        <label style="display:flex;flex-direction:column;gap:4px;font-size:12px;color:#4b5563">Date<input type="date" name="date" value="{{ m.date }}" onChange="{{ onMeta }}" style="font:inherit;font-size:14px;color:#1b2430;padding:8px 10px;border:1px solid #cfccc3;border-radius:6px"></label>
+        <label style="display:flex;flex-direction:column;gap:4px;font-size:12px;color:#4b5563">Heure de début<input type="time" name="debut" value="{{ m.debut }}" onChange="{{ onMeta }}" style="font:inherit;font-size:14px;color:#1b2430;padding:8px 10px;border:1px solid #cfccc3;border-radius:6px"></label>
+        <label style="display:flex;flex-direction:column;gap:4px;font-size:12px;color:#4b5563">Heure de fin<input type="time" name="fin" value="{{ m.fin }}" onChange="{{ onMeta }}" style="font:inherit;font-size:14px;color:#1b2430;padding:8px 10px;border:1px solid #cfccc3;border-radius:6px"></label>
+      </div>
+      <label style="display:flex;flex-direction:column;gap:4px;font-size:12px;color:#4b5563">Objet de la réunion<input name="objet" value="{{ m.objet }}" onChange="{{ onMeta }}" style="font:inherit;font-size:14px;color:#1b2430;padding:8px 10px;border:1px solid #cfccc3;border-radius:6px"></label>
+      <label style="display:flex;flex-direction:column;gap:4px;font-size:12px;color:#4b5563">Lieu<input name="lieu" value="{{ m.lieu }}" onChange="{{ onMeta }}" style="font:inherit;font-size:14px;color:#1b2430;padding:8px 10px;border:1px solid #cfccc3;border-radius:6px"></label>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
+        <label style="display:flex;flex-direction:column;gap:4px;font-size:12px;color:#4b5563">Président de séance<input name="president" value="{{ m.president }}" onChange="{{ onMeta }}" style="font:inherit;font-size:14px;color:#1b2430;padding:8px 10px;border:1px solid #cfccc3;border-radius:6px"></label>
+        <label style="display:flex;flex-direction:column;gap:4px;font-size:12px;color:#4b5563">Secrétaire de séance<input name="secretaire" value="{{ m.secretaire }}" onChange="{{ onMeta }}" style="font:inherit;font-size:14px;color:#1b2430;padding:8px 10px;border:1px solid #cfccc3;border-radius:6px"></label>
+      </div>
+    </div>
+
+    <div style="background:#fff;border:1px solid #d9d6ce;border-radius:8px;padding:16px;display:flex;flex-direction:column;gap:12px">
+      <div style="font-size:13px;font-weight:600">Participants <span style="font-weight:400;color:#6b7280">— un nom par ligne</span></div>
+      <label style="display:flex;flex-direction:column;gap:4px;font-size:12px;color:#4b5563">Présents<textarea name="presents" rows="4" value="{{ m.presents }}" onChange="{{ onMeta }}" style="font:inherit;font-size:14px;color:#1b2430;padding:8px 10px;border:1px solid #cfccc3;border-radius:6px;resize:vertical"></textarea></label>
+      <label style="display:flex;flex-direction:column;gap:4px;font-size:12px;color:#4b5563">Absents / excusés<textarea name="absents" rows="2" value="{{ m.absents }}" onChange="{{ onMeta }}" style="font:inherit;font-size:14px;color:#1b2430;padding:8px 10px;border:1px solid #cfccc3;border-radius:6px;resize:vertical"></textarea></label>
+    </div>
+
+    <div style="background:#fff;border:1px solid #d9d6ce;border-radius:8px;padding:16px;display:flex;flex-direction:column;gap:12px">
+      <div style="display:flex;justify-content:space-between;align-items:center">
+        <div style="font-size:13px;font-weight:600">Ordre du jour</div>
+        <button onClick="{{ addPoint }}" style="font:inherit;font-size:13px;font-weight:500;padding:6px 12px;border:1px solid #1f3a5f;color:#1f3a5f;background:#fff;border-radius:6px;cursor:pointer">+ Ajouter un point</button>
+      </div>
+      <sc-for list="{{ points }}" as="p" hint-placeholder-count="2">
+        <div style="border:1px solid #e4e1d9;border-radius:6px;padding:12px;display:flex;flex-direction:column;gap:8px;background:#faf9f6">
+          <div style="display:flex;gap:8px;align-items:center">
+            <div style="font-size:13px;font-weight:600;color:#1f3a5f;min-width:22px">{{ p.num }}.</div>
+            <input name="titre" data-i="{{ p.i }}" value="{{ p.titre }}" onChange="{{ onPoint }}" placeholder="Intitulé du point" style="flex:1;font:inherit;font-size:14px;font-weight:500;color:#1b2430;padding:7px 10px;border:1px solid #cfccc3;border-radius:6px;background:#fff">
+            <button onClick="{{ p.remove }}" title="Supprimer" style="font:inherit;font-size:16px;line-height:1;width:30px;height:30px;border:1px solid #cfccc3;background:#fff;border-radius:6px;cursor:pointer;color:#8a3b2e">×</button>
+          </div>
+          <textarea name="discussion" data-i="{{ p.i }}" rows="3" value="{{ p.discussion }}" onChange="{{ onPoint }}" placeholder="Synthèse des échanges" style="font:inherit;font-size:13px;color:#1b2430;padding:7px 10px;border:1px solid #cfccc3;border-radius:6px;resize:vertical;background:#fff"></textarea>
+          <textarea name="decision" data-i="{{ p.i }}" rows="2" value="{{ p.decision }}" onChange="{{ onPoint }}" placeholder="Décision(s) / recommandation(s)" style="font:inherit;font-size:13px;color:#1b2430;padding:7px 10px;border:1px solid #cfccc3;border-radius:6px;resize:vertical;background:#fff"></textarea>
+        </div>
+      </sc-for>
+      <label style="display:flex;flex-direction:column;gap:4px;font-size:12px;color:#4b5563">Divers<textarea name="divers" rows="2" value="{{ m.divers }}" onChange="{{ onMeta }}" style="font:inherit;font-size:14px;color:#1b2430;padding:8px 10px;border:1px solid #cfccc3;border-radius:6px;resize:vertical"></textarea></label>
+    </div>
+
+    <div style="background:#fff;border:1px solid #d9d6ce;border-radius:8px;padding:16px;display:flex;flex-direction:column;gap:12px">
+      <div style="font-size:13px;font-weight:600">Signatures <span style="font-weight:400;color:#6b7280">— signer dans le cadre</span></div>
+      <div style="display:flex;flex-direction:column;gap:4px">
+        <div style="display:flex;justify-content:space-between;font-size:12px;color:#4b5563"><span>Secrétaire de séance</span><button onClick="{{ clearSec }}" style="font:inherit;font-size:12px;border:none;background:none;color:#1f3a5f;cursor:pointer;padding:0">Effacer</button></div>
+        <canvas ref="{{ refSec }}" style="width:100%;height:110px;border:1px dashed #a9a596;border-radius:6px;background:#fdfcf9;touch-action:none;cursor:crosshair"></canvas>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:4px">
+        <div style="display:flex;justify-content:space-between;font-size:12px;color:#4b5563"><span>Président de séance (DGA)</span><button onClick="{{ clearPres }}" style="font:inherit;font-size:12px;border:none;background:none;color:#1f3a5f;cursor:pointer;padding:0">Effacer</button></div>
+        <canvas ref="{{ refPres }}" style="width:100%;height:110px;border:1px dashed #a9a596;border-radius:6px;background:#fdfcf9;touch-action:none;cursor:crosshair"></canvas>
+      </div>
+    </div>
+
+    <button onClick="{{ generate }}" style="font:inherit;font-size:15px;font-weight:600;padding:12px 16px;border:none;background:#1f3a5f;color:#fff;border-radius:8px;cursor:pointer" style-hover="background:#16304f">Générer le PV (PDF)</button>
+  </div>
+
+  <!-- DOCUMENT -->
+  <div style="flex:999 1 640px;display:flex;justify-content:center;min-width:0">
+    <div data-pv-sheet="1" style="width:210mm;max-width:100%;min-height:297mm;background:#fff;box-shadow:0 1px 2px rgba(0,0,0,.08),0 8px 30px rgba(0,0,0,.08);padding:18mm 18mm 20mm;font-family:'Source Serif 4',Georgia,serif;color:#141a22;font-size:11pt;line-height:1.55;display:flex;flex-direction:column">
+
+      <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:16px;padding-bottom:12px;border-bottom:2px solid #1f3a5f">
+        <div style="display:flex;gap:12px;align-items:center">
+          <div style="width:56px;height:56px;border:1px solid #c9c5b9;display:flex;align-items:center;justify-content:center;font-family:'IBM Plex Sans',sans-serif;font-size:9px;color:#8a8677;text-align:center">LOGO</div>
+          <div style="display:flex;flex-direction:column">
+            <div style="font-weight:700;font-size:13pt;letter-spacing:.04em;color:#1f3a5f">SNIESM</div>
+            <div style="font-size:9.5pt;color:#4b5563">Direction Générale Adjointe</div>
+          </div>
+        </div>
+        <div style="text-align:right;font-family:'IBM Plex Sans',sans-serif;font-size:9pt;color:#4b5563;display:flex;flex-direction:column;gap:2px">
+          <div>PV n° <strong style="color:#141a22">{{ m.numero }}</strong></div>
+          <div>{{ dateLong }}</div>
+        </div>
+      </div>
+
+      <h1 style="margin:22px 0 4px;text-align:center;font-size:18pt;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#141a22">Procès-verbal de réunion</h1>
+      <div style="text-align:center;font-size:12pt;font-style:italic;color:#374151;margin-bottom:20px;text-wrap:pretty">{{ m.objet }}</div>
+
+      <div style="display:grid;grid-template-columns:max-content minmax(0,1fr) max-content minmax(0,1fr);gap:6px 14px;overflow-wrap:anywhere;font-size:10.5pt;border:1px solid #d6d2c6;padding:10px 14px;margin-bottom:18px">
+        <div style="color:#6b7280">Date</div><div>{{ dateLong }}</div>
+        <div style="color:#6b7280">Horaire</div><div>{{ m.debut }} – {{ m.fin }}</div>
+        <div style="color:#6b7280">Lieu</div><div>{{ m.lieu }}</div>
+        <div style="color:#6b7280">Présidence</div><div>{{ m.president }}</div>
+        <div style="color:#6b7280">Secrétariat</div><div>{{ m.secretaire }}</div>
+        <div style="color:#6b7280">Participants</div><div>{{ nbPresents }} présent(s)</div>
+      </div>
+
+      <h2 style="font-size:11pt;font-weight:700;text-transform:uppercase;letter-spacing:.05em;color:#1f3a5f;margin:6px 0 6px">Présents</h2>
+      <div style="display:flex;flex-wrap:wrap;gap:2px 18px;margin-bottom:8px">
+        <sc-for list="{{ presentsList }}" as="n" hint-placeholder-count="3"><span>{{ n }}</span></sc-for>
+      </div>
+      <sc-if value="{{ hasAbsents }}" hint-placeholder-val="{{ true }}">
+        <h2 style="font-size:11pt;font-weight:700;text-transform:uppercase;letter-spacing:.05em;color:#1f3a5f;margin:10px 0 6px">Absents / excusés</h2>
+        <div style="display:flex;flex-wrap:wrap;gap:2px 18px;margin-bottom:8px">
+          <sc-for list="{{ absentsList }}" as="n" hint-placeholder-count="1"><span>{{ n }}</span></sc-for>
+        </div>
+      </sc-if>
+
+      <p style="margin:12px 0 0;text-wrap:pretty">La séance est ouverte à {{ m.debut }} sous la présidence de {{ m.president }}. L'ordre du jour est le suivant :</p>
+      <ol style="margin:6px 0 16px;padding-left:22px">
+        <sc-for list="{{ points }}" as="p" hint-placeholder-count="2"><li>{{ p.titre }}</li></sc-for>
+      </ol>
+
+      <sc-for list="{{ points }}" as="p" hint-placeholder-count="2">
+        <div style="margin-bottom:14px;break-inside:avoid">
+          <h2 style="font-size:11.5pt;font-weight:700;margin:0 0 4px;color:#141a22">{{ p.num }}. {{ p.titre }}</h2>
+          <p style="margin:0 0 6px;white-space:pre-wrap;text-wrap:pretty">{{ p.discussion }}</p>
+          <sc-if value="{{ p.hasDecision }}" hint-placeholder-val="{{ true }}">
+            <div style="background:#f3f1ea;padding:8px 12px;font-size:10.5pt"><strong style="color:#1f3a5f">Décision : </strong><span style="white-space:pre-wrap">{{ p.decision }}</span></div>
+          </sc-if>
+        </div>
+      </sc-for>
+
+      <sc-if value="{{ hasDivers }}" hint-placeholder-val="{{ false }}">
+        <h2 style="font-size:11.5pt;font-weight:700;margin:4px 0 4px">Divers</h2>
+        <p style="margin:0 0 14px;white-space:pre-wrap">{{ m.divers }}</p>
+      </sc-if>
+
+      <p style="margin:8px 0 0;text-wrap:pretty">L'ordre du jour étant épuisé, la séance est levée à {{ m.fin }}.</p>
+
+      <div style="margin-top:auto;padding-top:28px;display:grid;grid-template-columns:1fr 1fr;gap:28px;break-inside:avoid">
+        <div style="display:flex;flex-direction:column;gap:4px">
+          <div style="font-size:10pt;font-weight:600">Le Secrétaire de séance</div>
+          <div style="font-size:10pt">{{ m.secretaire }}</div>
+          <div style="height:70px;border-bottom:1px solid #9a9686;display:flex;align-items:flex-end">
+            {{ sigSecImg }}
+          </div>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:4px">
+          <div style="font-size:10pt;font-weight:600">Le Président de séance</div>
+          <div style="font-size:10pt">{{ m.president }}</div>
+          <div style="height:70px;border-bottom:1px solid #9a9686;display:flex;align-items:flex-end">
+            {{ sigPresImg }}
+          </div>
+        </div>
+      </div>
+      <div style="margin-top:14px;font-family:'IBM Plex Sans',sans-serif;font-size:8pt;color:#8a8677;text-align:center">Fait à {{ m.lieu }}, le {{ dateLong }} · PV n° {{ m.numero }}</div>
+    </div>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script>
+class Component extends DCLogic {
+  state = {
+    m: {
+      numero: '2026/012', date: '2026-12-01', debut: '10:00', fin: '12:30',
+      objet: 'Réunion de coordination du bureau', lieu: 'Siège du SNIESM',
+      president: 'M. le Directeur Général Adjoint', secretaire: 'Mme la Secrétaire de séance',
+      presents: 'Directeur Général Adjoint\nChef du service administratif\nChef du service financier\nResponsable communication',
+      absents: 'Chef du service juridique (excusé)',
+      divers: ''
+    },
+    points: [
+      { titre: 'Approbation du PV de la réunion précédente', discussion: 'Le PV de la réunion précédente a été lu et commenté par les membres présents.', decision: 'PV approuvé à l\'unanimité.' },
+      { titre: 'Suivi des dossiers en cours', discussion: 'Point de situation présenté par chaque service.', decision: '' }
+    ],
+    sigSec: null, sigPres: null
+  };
+  refSec = React.createRef();
+  refPres = React.createRef();
+
+  componentDidMount() {
+    this.pad(this.refSec.current, 'sigSec');
+    this.pad(this.refPres.current, 'sigPres');
+  }
+  pad(c, key) {
+    if (!c) return;
+    const r = c.getBoundingClientRect(), dpr = window.devicePixelRatio || 1;
+    c.width = r.width * dpr; c.height = r.height * dpr;
+    const ctx = c.getContext('2d');
+    ctx.scale(dpr, dpr); ctx.lineWidth = 2; ctx.lineCap = 'round'; ctx.lineJoin = 'round'; ctx.strokeStyle = '#13233d';
+    let drawing = false;
+    const pos = e => { const b = c.getBoundingClientRect(); return [e.clientX - b.left, e.clientY - b.top]; };
+    c.addEventListener('pointerdown', e => { drawing = true; c.setPointerCapture(e.pointerId); const [x, y] = pos(e); ctx.beginPath(); ctx.moveTo(x, y); });
+    c.addEventListener('pointermove', e => { if (!drawing) return; const [x, y] = pos(e); ctx.lineTo(x, y); ctx.stroke(); });
+    const end = () => { if (!drawing) return; drawing = false; this.setState({ [key]: c.toDataURL('image/png') }); };
+    c.addEventListener('pointerup', end); c.addEventListener('pointerleave', end);
+  }
+  clear(ref, key) {
+    const c = ref.current; if (!c) return;
+    c.getContext('2d').clearRect(0, 0, c.width, c.height);
+    this.setState({ [key]: null });
+  }
+  lines(s) { return (s || '').split('\n').map(x => x.trim()).filter(Boolean); }
+
+  renderVals() {
+    const { m, points } = this.state;
+    const d = m.date ? new Date(m.date + 'T12:00:00') : null;
+    const dateLong = d ? d.toLocaleDateString('fr-FR', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' }) : '';
+    const presentsList = this.lines(m.presents), absentsList = this.lines(m.absents);
+    return {
+      m, dateLong, presentsList, absentsList,
+      nbPresents: presentsList.length,
+      hasAbsents: absentsList.length > 0,
+      hasDivers: !!m.divers.trim(),
+      sigSecImg: this.state.sigSec ? React.createElement('img', { src: this.state.sigSec, alt: '', style: { maxHeight: 68, maxWidth: '100%' } }) : null,
+      sigPresImg: this.state.sigPres ? React.createElement('img', { src: this.state.sigPres, alt: '', style: { maxHeight: 68, maxWidth: '100%' } }) : null,
+      refSec: this.refSec, refPres: this.refPres,
+      points: points.map((p, i) => ({
+        ...p, i, num: i + 1, hasDecision: !!p.decision.trim(),
+        remove: () => this.setState(s => ({ points: s.points.filter((_, j) => j !== i) }))
+      })),
+      onMeta: e => { const { name, value } = e.target; this.setState(s => ({ m: { ...s.m, [name]: value } })); },
+      onPoint: e => {
+        const { name, value } = e.target, i = +e.target.dataset.i;
+        this.setState(s => ({ points: s.points.map((p, j) => j === i ? { ...p, [name]: value } : p) }));
+      },
+      addPoint: () => this.setState(s => ({ points: [...s.points, { titre: '', discussion: '', decision: '' }] })),
+      clearSec: () => this.clear(this.refSec, 'sigSec'),
+      clearPres: () => this.clear(this.refPres, 'sigPres'),
+      generate: () => {
+        if (this.props.onGenerate) this.props.onGenerate({ ...this.state });
+        window.print();
+      }
+    };
+  }
+}
+</script>
+</body>
+</html>

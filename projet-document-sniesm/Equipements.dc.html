@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<title>Équipements scolaires — SNIESM</title>
+<link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,500;8..60,600;8..60,700&display=swap" rel="stylesheet">
+<style>body{margin:0;font-family:'Source Sans 3',system-ui,sans-serif;color:#263445;background:#fff}a{color:#1E5AA8}a:hover{color:#12345A}*{box-sizing:border-box}:focus-visible{outline:3px solid #F2B544;outline-offset:2px}</style>
+</helmet>
+<dc-import name="SiteHeader" current="equipements" hint-size="100%,124px"></dc-import>
+<main style="font-family:'Source Sans 3',system-ui,sans-serif;overflow-x:hidden">
+<dc-import name="PageHero" eyebrow="Nos domaines" title="Équipements scolaires" intro="Mobilier, matériel pédagogique, informatique et technique : des équipements adaptés à chaque niveau d'enseignement, choisis pour leur robustesse." trail="{{ trail }}" hint-size="100%,300px"></dc-import>
+<section style="max-width:1280px;margin:0 auto;padding:clamp(40px,5vw,64px) 24px clamp(64px,8vw,104px);display:flex;flex-direction:column;gap:56px">
+  <sc-for list="{{ groups }}" as="g" hint-placeholder-count="3">
+    <div>
+      <div style="display:flex;align-items:center;gap:12px;padding-bottom:14px;border-bottom:1px solid #E1E6EC">
+        <span aria-hidden="true" style="width:12px;height:12px;border-radius:3px;background:{{ g.c }}"></span>
+        <h2 style="margin:0;font-family:'Source Serif 4',serif;font-weight:600;font-size:clamp(24px,2.6vw,30px);color:#12345A">{{ g.name }}</h2>
+      </div>
+      <div style="margin-top:24px;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr));gap:20px">
+        <sc-for list="{{ g.items }}" as="e" hint-placeholder-count="3">
+          <article style="border:1px solid #E1E6EC;border-radius:12px;overflow:hidden;background:#fff;transition:all .2s" style-hover="box-shadow:0 10px 26px rgba(18,52,90,.10);transform:translateY(-2px)">
+            <div role="img" aria-label="{{ e.alt }}" style="position:relative;overflow:hidden;aspect-ratio:4/3;background:#DCE3EB;display:flex;align-items:flex-end;padding:10px"><img src="{{ e.img }}" alt="" loading="lazy" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block"></div>
+            <div style="padding:18px 20px 22px">
+              <h3 style="margin:0;font-size:18px;color:#12345A">{{ e.name }}</h3>
+              <p style="margin:8px 0 0;font-size:15px;line-height:1.6;color:#4A5A6E">{{ e.desc }}</p>
+              <p style="margin:12px 0 0;font-size:13.5px;color:#5A6879">Destination : <span style="font-weight:600;color:#263445">{{ e.for }}</span></p>
+            </div>
+          </article>
+        </sc-for>
+      </div>
+    </div>
+  </sc-for>
+  <div style="padding:28px;border-radius:12px;background:#F4F6F8;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:16px">
+    <p style="margin:0;font-size:17px;max-width:640px;line-height:1.6">Spécifications techniques et normes de mobilier scolaire disponibles dans l'espace documentaire.</p>
+    <a href="Documentation.dc.html" style="background:#12345A;color:#fff;text-decoration:none;font-weight:600;padding:13px 22px;border-radius:6px" style-hover="background:#1E5AA8;color:#fff">Consulter les guides techniques</a>
+  </div>
+</section>
+</main>
+<dc-import name="SiteFooter" hint-size="100%,560px"></dc-import>
+</x-dc>
+<script type="text/x-dc" data-dc-script>
+class Component extends DCLogic {
+  renderVals() {
+    const U=(id,w)=>'https://images.unsplash.com/photo-'+id+'?w='+(w||900)+'&q=80&auto=format&fit=crop';
+    const P={constr:['1504307651254-35680f356dfd','1541888946425-d81bb19240f5','1503387762-592deb58ef4e','1581092160562-40aa08e78837'],classe:['1497375638960-ca368c7231e4','1509062522246-3755977927d7','1542810634-71277d95dcbb','1529390079861-591de354faf5','1580582932707-520aed937b7b','1577896851231-70ef18881754'],equip:['1580582932707-520aed937b7b','1517694712202-14dd9538aa97','1531482615713-2afd69097998','1532094349884-543bc11b234d'],maint:['1621905252507-b35492cc74b4','1621905251189-08b45d6a269e','1504148455328-c376907d081c','1581244277943-fe4a9c777189','1558618666-fcd25c85cd64'],events:['1517048676732-d65bc937f952','1600880292203-757bb62b4baf','1521791136064-7986c2920216','1544531585-9847b68c8c86','1509099836639-18ba1795216d','1488521787991-ed7bbaae773c','1497486751825-1233686d5d80'],building:['1613896527026-f195d5c818ed','1524178232363-1fb2b075b655']};
+    const H=(s,pool)=>{let n=0;for(const c of String(s))n=(n*31+c.charCodeAt(0))>>>0;return U(pool[n%pool.length]);};
+    const v=this._rv(); const M=(v,U)=>{const E=['1497375638960-ca368c7231e4','1580582932707-520aed937b7b','1577896851231-70ef18881754','1611095973763-414019e72400','1427504494785-3a9ca7044f45','1517694712202-14dd9538aa97','1532094349884-543bc11b234d','1558618666-fcd25c85cd64'];let k=0;v.groups=v.groups.map(g=>({...g,items:g.items.map(x=>({...x,img:U(E[k++])}))}));}; M(v,U,P,H); return v;
+  }
+  _rv() {
+    const G = [
+      ['Mobilier scolaire','#1E5AA8',[
+        ['Tables-bancs','Mobilier biplace robuste pour les salles de classe du primaire et du secondaire.','Écoles, collèges, lycées'],
+        ['Tables et chaises','Mobilier individuel pour salles spécialisées et bibliothèques.','Collèges, lycées, centres'],
+        ['Tableaux','Tableaux muraux pour l\u2019enseignement en classe.','Tous établissements']]],
+      ['Mobilier administratif','#F2B544',[
+        ['Bureaux administratifs','Postes de travail pour les directions et secrétariats.','Blocs administratifs'],
+        ['Armoires','Rangement sécurisé des archives, registres et matériels.','Tous établissements']]],
+      ['Équipements pédagogiques et techniques','#16834A',[
+        ['Matériels informatiques','Ordinateurs, imprimantes et équipements réseau pour salles informatiques et administrations.','Lycées, centres, directions'],
+        ['Équipements de laboratoire','Matériel de sciences physiques, chimie et sciences de la vie.','Collèges, lycées'],
+        ['Équipements techniques et professionnels','Outillage et machines pour les ateliers des filières techniques.','Établissements techniques, centres de formation']]]
+    ];
+    return {
+      trail: [{ label: 'Nos domaines' }, { label: 'Équipements scolaires' }],
+      groups: G.map(([name,c,items]) => ({ name, c, items: items.map(([n,desc,f]) => ({ name: n, desc, for: f, ph: n.toLowerCase(), alt: 'Photo : ' + n })) }))
+    };
+  }
+}
+</script>
+</body>
+</html>

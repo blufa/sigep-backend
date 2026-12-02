@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<title>Design system — SNIESM</title>
+<link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,500;8..60,600;8..60,700&display=swap" rel="stylesheet">
+<style>body{margin:0;font-family:'Source Sans 3',system-ui,sans-serif;color:#263445;background:#fff}a{color:#1E5AA8}a:hover{color:#12345A}*{box-sizing:border-box}:focus-visible{outline:3px solid #F2B544;outline-offset:2px}</style>
+</helmet>
+<dc-import name="SiteHeader" current="accueil" hint-size="100%,124px"></dc-import>
+<main style="font-family:'Source Sans 3',system-ui,sans-serif;overflow-x:hidden">
+<dc-import name="PageHero" eyebrow="Référence" title="Design system SNIESM" intro="Couleurs, typographie, composants et architecture du site. Référence pour l'intégration technique." trail="{{ trail }}" hint-size="100%,300px"></dc-import>
+<div style="max-width:1280px;margin:0 auto;padding:clamp(40px,5vw,64px) 24px clamp(64px,8vw,104px);display:flex;flex-direction:column;gap:64px">
+
+<section>
+  <h2 style="margin:0 0 20px;font-family:'Source Serif 4',serif;font-weight:600;font-size:30px;color:#12345A">Architecture du site</h2>
+  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:14px">
+    <sc-for list="{{ sitemap }}" as="g" hint-placeholder-count="5">
+      <div style="border:1px solid #E1E6EC;border-radius:10px;overflow:hidden">
+        <div style="padding:12px 16px;background:#12345A;color:#fff;font-weight:700">{{ g.name }}</div>
+        <ul style="margin:0;padding:10px 8px;list-style:none;display:flex;flex-direction:column;gap:2px">
+          <sc-for list="{{ g.pages }}" as="p" hint-placeholder-count="2"><li><a href="{{ p.href }}" style="display:block;padding:8px 10px;border-radius:6px;text-decoration:none;font-size:15px;color:#1E5AA8" style-hover="background:#F4F6F8;text-decoration:underline">{{ p.label }}</a></li></sc-for>
+        </ul>
+      </div>
+    </sc-for>
+  </div>
+</section>
+
+<section>
+  <h2 style="margin:0 0 20px;font-family:'Source Serif 4',serif;font-weight:600;font-size:30px;color:#12345A">Couleurs</h2>
+  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px">
+    <sc-for list="{{ colors }}" as="c" hint-placeholder-count="7">
+      <div style="border:1px solid #E1E6EC;border-radius:10px;overflow:hidden"><div style="height:88px;background:{{ c.hex }}"></div><div style="padding:12px 14px"><div style="font-weight:700;font-size:15px">{{ c.name }}</div><div style="font-family:ui-monospace,monospace;font-size:13px;color:#5A6879;margin-top:2px">{{ c.hex }}</div><div style="font-size:13px;color:#5A6879;margin-top:4px">{{ c.use }}</div></div></div>
+    </sc-for>
+  </div>
+  <p style="margin:14px 0 0;font-size:15px;color:#4A5A6E">Le bleu domine (structure, titres, actions). Le jaune et le vert restent des accents : filets, étiquettes, focus, statuts.</p>
+</section>
+
+<section>
+  <h2 style="margin:0 0 20px;font-family:'Source Serif 4',serif;font-weight:600;font-size:30px;color:#12345A">Typographie</h2>
+  <div style="display:flex;flex-direction:column;gap:18px;border:1px solid #E1E6EC;border-radius:12px;padding:28px">
+    <div style="display:flex;flex-wrap:wrap;gap:8px 24px;align-items:baseline"><span style="width:160px;font-family:ui-monospace,monospace;font-size:12.5px;color:#5A6879">H1 · Serif 600 · 34–64</span><span style="font-family:'Source Serif 4',serif;font-weight:600;font-size:clamp(32px,4vw,52px);color:#12345A;line-height:1.1">Infrastructures scolaires</span></div>
+    <div style="display:flex;flex-wrap:wrap;gap:8px 24px;align-items:baseline"><span style="width:160px;font-family:ui-monospace,monospace;font-size:12.5px;color:#5A6879">H2 · Serif 600 · 28–42</span><span style="font-family:'Source Serif 4',serif;font-weight:600;font-size:clamp(26px,3vw,36px);color:#12345A">Nos missions</span></div>
+    <div style="display:flex;flex-wrap:wrap;gap:8px 24px;align-items:baseline"><span style="width:160px;font-family:ui-monospace,monospace;font-size:12.5px;color:#5A6879">H3 · Sans 700 · 18–20</span><span style="font-weight:700;font-size:19px;color:#12345A">Maintenance préventive</span></div>
+    <div style="display:flex;flex-wrap:wrap;gap:8px 24px;align-items:baseline"><span style="width:160px;font-family:ui-monospace,monospace;font-size:12.5px;color:#5A6879">Sur-titre · 13 · 700</span><span style="font-size:13px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:#16834A">Le SNIESM</span></div>
+    <div style="display:flex;flex-wrap:wrap;gap:8px 24px;align-items:baseline"><span style="width:160px;font-family:ui-monospace,monospace;font-size:12.5px;color:#5A6879">Corps · Sans 400 · 17</span><span style="flex:1;min-width:240px;font-size:17px;line-height:1.7;color:#3A4A5E">Source Sans 3 pour le texte courant, Source Serif 4 pour les titres. Interlignage 1,6 à 1,75.</span></div>
+  </div>
+</section>
+
+<section>
+  <h2 style="margin:0 0 20px;font-family:'Source Serif 4',serif;font-weight:600;font-size:30px;color:#12345A">Boutons et états</h2>
+  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:16px">
+    <div style="border:1px solid #E1E6EC;border-radius:12px;padding:24px;display:flex;flex-direction:column;gap:12px;align-items:flex-start">
+      <span style="font-family:ui-monospace,monospace;font-size:12.5px;color:#5A6879">Primaire — normal / survol / focus</span>
+      <button type="button" style="font:inherit;font-weight:600;padding:12px 20px;border-radius:6px;border:0;background:#1E5AA8;color:#fff;cursor:pointer" style-hover="background:#12345A">Nous contacter</button>
+      <button type="button" style="font:inherit;font-weight:600;padding:12px 20px;border-radius:6px;border:0;background:#12345A;color:#fff">Survol</button>
+      <button type="button" style="font:inherit;font-weight:600;padding:12px 20px;border-radius:6px;border:0;background:#1E5AA8;color:#fff;outline:3px solid #F2B544;outline-offset:2px">Focus clavier</button>
+    </div>
+    <div style="border:1px solid #E1E6EC;border-radius:12px;padding:24px;display:flex;flex-direction:column;gap:12px;align-items:flex-start;background:#12345A">
+      <span style="font-family:ui-monospace,monospace;font-size:12.5px;color:#B4C2D3">Sur fond sombre</span>
+      <button type="button" style="font:inherit;font-weight:700;padding:12px 20px;border-radius:6px;border:0;background:#F2B544;color:#12345A;cursor:pointer" style-hover="background:#FFC85E">Découvrir nos missions</button>
+      <button type="button" style="font:inherit;font-weight:600;padding:11px 19px;border-radius:6px;border:1.5px solid rgba(255,255,255,.7);background:transparent;color:#fff;cursor:pointer" style-hover="background:rgba(255,255,255,.12)">Nos réalisations</button>
+    </div>
+    <div style="border:1px solid #E1E6EC;border-radius:12px;padding:24px;display:flex;flex-direction:column;gap:12px;align-items:flex-start">
+      <span style="font-family:ui-monospace,monospace;font-size:12.5px;color:#5A6879">Secondaire, lien, filtres</span>
+      <button type="button" style="font:inherit;font-weight:600;padding:10px 16px;border-radius:6px;border:1px solid #1E5AA8;background:#fff;color:#1E5AA8;cursor:pointer" style-hover="background:#1E5AA8;color:#fff">Télécharger</button>
+      <a href="Missions.dc.html" style="font-weight:700;color:#1E5AA8;text-decoration:none" style-hover="text-decoration:underline">En savoir plus →</a>
+      <div style="display:flex;gap:8px;flex-wrap:wrap"><span style="font-size:15px;font-weight:600;padding:9px 16px;border-radius:999px;background:#12345A;color:#fff">Actif</span><span style="font-size:15px;font-weight:600;padding:9px 16px;border-radius:999px;border:1px solid #D3DAE2;color:#12345A">Inactif</span></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <h2 style="margin:0 0 20px;font-family:'Source Serif 4',serif;font-weight:600;font-size:30px;color:#12345A">Statuts, étiquettes et champs</h2>
+  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:16px">
+    <div style="border:1px solid #E1E6EC;border-radius:12px;padding:24px;display:flex;flex-wrap:wrap;gap:10px;align-content:flex-start">
+      <span style="font-size:12.5px;font-weight:700;padding:5px 10px;border-radius:4px;background:#E3F3EA;color:#0F6638">Achevé</span>
+      <span style="font-size:12.5px;font-weight:700;padding:5px 10px;border-radius:4px;background:#FDF3DE;color:#7A5A12">En cours</span>
+      <span style="font-size:12.5px;font-weight:700;padding:5px 10px;border-radius:4px;background:#EAF1FA;color:#1E5AA8">Programmé</span>
+      <span style="font-family:ui-monospace,monospace;font-size:12.5px;color:#7A5A12;background:#FDF3DE;padding:5px 10px;border-radius:4px">[Contenu à compléter]</span>
+      <span style="font-family:ui-monospace,monospace;font-size:12.5px;color:#7A5A12;background:#FDF3DE;padding:5px 10px;border-radius:4px">Données de démonstration</span>
+    </div>
+    <div style="border:1px solid #E1E6EC;border-radius:12px;padding:24px;display:flex;flex-direction:column;gap:14px">
+      <label style="display:flex;flex-direction:column;gap:6px;font-size:15px;font-weight:600">Champ normal<input type="text" placeholder="Nom et prénom" style="font:inherit;font-weight:400;padding:12px;border-radius:6px;border:1.5px solid #C4CDD8" style-focus="outline:3px solid #CFE0F5;outline-offset:0;border-color:#1E5AA8"></label>
+      <label style="display:flex;flex-direction:column;gap:6px;font-size:15px;font-weight:600">Champ en erreur<input type="text" value="contact@" readOnly="{{ true }}" aria-invalid="true" style="font:inherit;font-weight:400;padding:12px;border-radius:6px;border:1.5px solid #C23B3B"><span style="font-weight:400;font-size:14px;color:#A12626">Saisissez une adresse e-mail valide.</span></label>
+    </div>
+  </div>
+</section>
+
+<section>
+  <h2 style="margin:0 0 20px;font-family:'Source Serif 4',serif;font-weight:600;font-size:30px;color:#12345A">Règles de mise en page</h2>
+  <ul style="margin:0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:12px">
+    <sc-for list="{{ rules }}" as="r" hint-placeholder-count="6"><li style="padding:16px 18px;border-radius:10px;background:#F4F6F8;font-size:15.5px;line-height:1.55"><strong style="color:#12345A">{{ r.k }}</strong> — {{ r.v }}</li></sc-for>
+  </ul>
+</section>
+</div>
+</main>
+<dc-import name="SiteFooter" hint-size="100%,560px"></dc-import>
+</x-dc>
+<script type="text/x-dc" data-dc-script>
+class Component extends DCLogic {
+  renderVals() {
+    const L = (label, f) => ({ label, href: f + '.dc.html' });
+    return {
+      trail: [{ label: 'Design system' }],
+      sitemap: [
+        { name: 'Accueil', pages: [L('Accueil','Accueil')] },
+        { name: 'Le SNIESM', pages: [L('À propos','A-propos'), L('Missions','Missions'), L('Organisation','Organisation')] },
+        { name: 'Nos domaines', pages: [L('Infrastructures','Infrastructures'), L('Équipements','Equipements'), L('Maintenance','Maintenance')] },
+        { name: 'Projets et actualités', pages: [L('Projets','Projets'), L('Détail projet','Projet-detail'), L('Actualités','Actualites'), L('Article','Article')] },
+        { name: 'Ressources et contact', pages: [L('Documentation','Documentation'), L('Galerie','Galerie'), L('Contact','Contact')] }
+      ],
+      colors: [['Bleu institutionnel','#12345A','Fonds, titres, header'],['Bleu secondaire','#1E5AA8','Actions, liens'],['Jaune doré','#F2B544','Accents, focus'],['Vert','#16834A','Sur-titres, statuts'],['Blanc','#FFFFFF','Fond principal'],['Gris clair','#F4F6F8','Sections alternées'],['Gris texte','#263445','Texte courant']].map(([name,hex,use]) => ({ name, hex, use })),
+      rules: [['Grille','conteneur 1280 px, marges 24 px'],['Espacement vertical','64 à 112 px entre sections'],['Rayons','6 px boutons, 10–12 px cartes'],['Ombres','très légères, au survol uniquement'],['Points de rupture','1440 · 1280 · 768 · 390 · 320 px ; menu mobile sous 1100 px'],['Cibles tactiles','44 px minimum, focus jaune visible']].map(([k,v]) => ({ k, v }))
+    };
+  }
+}
+</script>
+</body>
+</html>
