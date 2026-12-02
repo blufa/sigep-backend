@@ -1,0 +1,521 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<title>Logo SNIESM — logotype et charte</title>
+<meta name="design_doc_mode" content="canvas">
+<link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,500;8..60,600;8..60,700&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/opentype.js@1.3.4/dist/opentype.min.js"></script>
+<style>body{margin:0;font-family:'Source Sans 3',system-ui,sans-serif;color:#263445;background:#F4F6F8}a{color:#1E5AA8}a:hover{color:#12345A}*{box-sizing:border-box}</style>
+</helmet>
+<div style="max-width:1320px;margin:0 auto;padding:56px 32px 96px;display:flex;flex-direction:column;gap:72px">
+
+<header style="display:flex;flex-direction:column;gap:10px">
+  <div style="display:flex;align-items:center;gap:10px"><span style="width:28px;height:3px;background:#16834A"></span><span style="font-size:13px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:#16834A">Identité visuelle</span></div>
+  <h1 style="margin:0;font-family:'Source Serif 4',serif;font-weight:600;font-size:48px;line-height:1.1;color:#12345A">Logotype SNIESM</h1>
+  <p style="margin:0;font-size:18px;line-height:1.6;color:#3A4A5E;max-width:760px">Un logo purement typographique : le sigle SNIESM en bleu institutionnel, associé au vert par un élément discret. Trois façons d'associer le vert, puis les déclinaisons de la proposition recommandée (<a href="#2a">2a</a>) et la mini-charte.</p>
+</header>
+
+<section id="tour5" style="display:flex;flex-direction:column;gap:20px">
+  <div>
+    <h2 style="margin:0;font-family:'Source Serif 4',serif;font-weight:600;font-size:30px;color:#12345A">Archivo validé : bleu ravivé, casque de chantier, filets</h2>
+    <p style="margin:8px 0 0;font-size:16.5px;line-height:1.6;color:#3A4A5E;max-width:860px">Le bleu passe de #12345A à #154A8A, plus lumineux tout en restant institutionnel ; le toit du M passe à #2F7BD6. Le bloc vert du I devient un casque de chantier. Quatre façons d'encadrer le sigle par des filets horizontaux, pour choisir le nombre de lignes.</p>
+  </div>
+  <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(400px,1fr));gap:24px">
+    <sc-for list="{{ v5 }}" as="v" hint-placeholder-count="4">
+      <div id="{{ v.id }}" style="background:#fff;border-radius:14px;border:1px solid #E1E6EC;overflow:hidden;display:flex;flex-direction:column">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;padding:14px 20px;border-bottom:1px solid #E1E6EC">
+          <span style="display:flex;align-items:center;gap:10px"><span style="font-family:ui-monospace,monospace;font-size:13px;font-weight:700;padding:3px 8px;border-radius:4px;background:#154A8A;color:#fff">{{ v.id }}</span><span style="font-weight:700;color:#154A8A">{{ v.note }}</span></span>
+        </div>
+        <div style="padding:44px 36px;display:grid;place-items:center;min-height:270px">
+          <sc-if value="{{ v.ready }}" hint-placeholder-val="{{ false }}"><img src="{{ v.color }}" alt="Logotype SNIESM — {{ v.id }}" style="width:100%;max-width:360px;height:auto;display:block"></sc-if>
+          <sc-if value="{{ v.loading }}" hint-placeholder-val="{{ true }}"><span style="font-size:14px;color:#8A96A5">Vectorisation…</span></sc-if>
+        </div>
+        <div style="background:#154A8A;padding:28px 40px;display:grid;place-items:center;min-height:140px">
+          <sc-if value="{{ v.ready }}" hint-placeholder-val="{{ false }}"><img src="{{ v.white }}" alt="Version sur fond bleu — {{ v.id }}" style="width:100%;max-width:240px;height:auto;display:block"></sc-if>
+        </div>
+        <div style="padding:16px 20px;display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between">
+          <span style="font-size:14.5px;line-height:1.5;color:#4A5A6E;flex:1;min-width:180px">{{ v.desc }}</span>
+          <span style="display:flex;gap:8px">
+            <button type="button" onClick="{{ v.dlC }}" style="font:inherit;font-size:13.5px;font-weight:600;padding:8px 12px;border-radius:6px;border:1px solid #154A8A;background:#fff;color:#154A8A;cursor:pointer" style-hover="background:#154A8A;color:#fff">SVG couleur</button>
+            <button type="button" onClick="{{ v.dlW }}" style="font:inherit;font-size:13.5px;font-weight:600;padding:8px 12px;border-radius:6px;border:1px solid #154A8A;background:#154A8A;color:#fff;cursor:pointer" style-hover="background:#2F7BD6">SVG fond bleu</button>
+          </span>
+        </div>
+      </div>
+    </sc-for>
+  </div>
+</section>
+
+<section id="tour4" style="display:flex;flex-direction:column;gap:20px">
+  <div>
+    <h2 style="margin:0;font-family:'Source Serif 4',serif;font-weight:600;font-size:30px;color:#12345A">Sigle moderne à lettres stylisées</h2>
+    <p style="margin:8px 0 0;font-size:16.5px;line-height:1.6;color:#3A4A5E;max-width:820px">Esprit épuré et affirmé : capitales grasses en bleu institutionnel, une ou deux lettres découpées et colorées. Le I devient un pilier surmonté d'un bloc vert, le E montre des étages, le M un toit, le S un arc d'entrée. Le sigle reste parfaitement lisible.</p>
+  </div>
+  <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(400px,1fr));gap:24px">
+    <sc-for list="{{ v4 }}" as="v" hint-placeholder-count="4">
+      <div id="{{ v.id }}" style="background:#fff;border-radius:14px;border:1px solid #E1E6EC;overflow:hidden;display:flex;flex-direction:column">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;padding:14px 20px;border-bottom:1px solid #E1E6EC">
+          <span style="display:flex;align-items:center;gap:10px"><span style="font-family:ui-monospace,monospace;font-size:13px;font-weight:700;padding:3px 8px;border-radius:4px;background:#12345A;color:#fff">{{ v.id }}</span><span style="font-weight:700;color:#12345A">{{ v.font }}</span></span>
+          <span style="font-size:13px;color:#5A6879">{{ v.note }}</span>
+        </div>
+        <div style="padding:44px 36px;display:grid;place-items:center;min-height:250px">
+          <sc-if value="{{ v.ready }}" hint-placeholder-val="{{ false }}"><img src="{{ v.color }}" alt="Logotype SNIESM — {{ v.id }}" style="width:100%;max-width:360px;height:auto;display:block"></sc-if>
+          <sc-if value="{{ v.loading }}" hint-placeholder-val="{{ true }}"><span style="font-size:14px;color:#8A96A5">Vectorisation…</span></sc-if>
+        </div>
+        <div style="background:#12345A;padding:28px 40px;display:grid;place-items:center;min-height:130px">
+          <sc-if value="{{ v.ready }}" hint-placeholder-val="{{ false }}"><img src="{{ v.white }}" alt="Version sur fond bleu — {{ v.id }}" style="width:100%;max-width:240px;height:auto;display:block"></sc-if>
+        </div>
+        <div style="padding:16px 20px;display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between">
+          <span style="font-size:14.5px;line-height:1.5;color:#4A5A6E;flex:1;min-width:180px">{{ v.desc }}</span>
+          <span style="display:flex;gap:8px">
+            <button type="button" onClick="{{ v.dlC }}" style="font:inherit;font-size:13.5px;font-weight:600;padding:8px 12px;border-radius:6px;border:1px solid #1E5AA8;background:#fff;color:#1E5AA8;cursor:pointer" style-hover="background:#1E5AA8;color:#fff">SVG couleur</button>
+            <button type="button" onClick="{{ v.dlW }}" style="font:inherit;font-size:13.5px;font-weight:600;padding:8px 12px;border-radius:6px;border:1px solid #12345A;background:#12345A;color:#fff;cursor:pointer" style-hover="background:#1E5AA8">SVG fond bleu</button>
+          </span>
+        </div>
+      </div>
+    </sc-for>
+  </div>
+</section>
+
+<section id="tour3" style="display:flex;flex-direction:column;gap:20px">
+  <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:12px">
+    <div>
+      <h2 style="margin:0;font-family:'Source Serif 4',serif;font-weight:600;font-size:30px;color:#12345A">Typographies du sigle sur filet vert</h2>
+      <p style="margin:8px 0 0;font-size:16.5px;line-height:1.6;color:#3A4A5E;max-width:780px">Six caractères institutionnels, lettres converties en tracés vectoriels (courbes réelles, sans dépendance aux polices). Approche, épaisseur et position du filet ajustées pour chaque dessin de lettre.</p>
+    </div>
+    <span style="font-size:14px;color:#5A6879">{{ status }}</span>
+  </div>
+  <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(400px,1fr));gap:24px">
+    <sc-for list="{{ v3 }}" as="v" hint-placeholder-count="6">
+      <div id="{{ v.id }}" style="background:#fff;border-radius:14px;border:1px solid #E1E6EC;overflow:hidden;display:flex;flex-direction:column">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;padding:14px 20px;border-bottom:1px solid #E1E6EC">
+          <span style="display:flex;align-items:center;gap:10px"><span style="font-family:ui-monospace,monospace;font-size:13px;font-weight:700;padding:3px 8px;border-radius:4px;background:#12345A;color:#fff">{{ v.id }}</span><span style="font-weight:700;color:#12345A">{{ v.font }}</span></span>
+          <span style="font-size:13px;color:#5A6879">{{ v.note }}</span>
+        </div>
+        <div style="padding:44px 40px;display:grid;place-items:center;min-height:250px">
+          <sc-if value="{{ v.ready }}" hint-placeholder-val="{{ false }}"><img src="{{ v.color }}" alt="Logotype SNIESM — {{ v.font }}" style="width:100%;max-width:330px;height:auto;display:block"></sc-if>
+          <sc-if value="{{ v.loading }}" hint-placeholder-val="{{ true }}"><span style="font-size:14px;color:#8A96A5">Vectorisation…</span></sc-if>
+        </div>
+        <div style="background:#12345A;padding:28px 40px;display:grid;place-items:center;min-height:130px">
+          <sc-if value="{{ v.ready }}" hint-placeholder-val="{{ false }}"><img src="{{ v.white }}" alt="Version blanche — {{ v.font }}" style="width:100%;max-width:220px;height:auto;display:block"></sc-if>
+        </div>
+        <div style="padding:16px 20px;display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between">
+          <span style="font-size:14.5px;line-height:1.5;color:#4A5A6E;flex:1;min-width:180px">{{ v.desc }}</span>
+          <span style="display:flex;gap:8px">
+            <button type="button" onClick="{{ v.dlC }}" style="font:inherit;font-size:13.5px;font-weight:600;padding:8px 12px;border-radius:6px;border:1px solid #1E5AA8;background:#fff;color:#1E5AA8;cursor:pointer" style-hover="background:#1E5AA8;color:#fff">SVG couleur</button>
+            <button type="button" onClick="{{ v.dlW }}" style="font:inherit;font-size:13.5px;font-weight:600;padding:8px 12px;border-radius:6px;border:1px solid #12345A;background:#12345A;color:#fff;cursor:pointer" style-hover="background:#1E5AA8">SVG blanc</button>
+          </span>
+        </div>
+      </div>
+    </sc-for>
+  </div>
+</section>
+
+<section style="display:flex;flex-direction:column;gap:20px">
+  <h2 style="margin:0;font-family:'Source Serif 4',serif;font-weight:600;font-size:30px;color:#12345A">1. Propositions</h2>
+  <div style="display:flex;flex-wrap:wrap;gap:24px">
+
+    <div id="2a" style="flex:1 1 380px;background:#fff;border-radius:14px;border:2px solid #12345A;overflow:hidden;display:flex;flex-direction:column">
+      <div style="display:flex;justify-content:space-between;align-items:center;padding:14px 20px;border-bottom:1px solid #E1E6EC">
+        <span style="display:flex;align-items:center;gap:10px"><span style="font-family:ui-monospace,monospace;font-size:13px;font-weight:700;padding:3px 8px;border-radius:4px;background:#12345A;color:#fff">2a</span><span style="font-weight:700;color:#12345A">Filet vert</span></span>
+        <span style="font-size:12.5px;font-weight:700;padding:4px 10px;border-radius:4px;background:#16834A;color:#fff">Recommandée</span>
+      </div>
+      <div style="padding:56px 24px;display:grid;place-items:center;min-height:240px">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 80" width="300" role="img" aria-label="Proposition 2a">
+          <text x="120" y="50" text-anchor="middle" font-family="'Source Serif 4', Georgia, serif" font-weight="700" font-size="52" letter-spacing="3" fill="#12345A">SNIESM</text>
+          <rect x="22" y="62" width="196" height="5" fill="#16834A"></rect>
+        </svg>
+      </div>
+      <p style="margin:0;padding:0 24px 24px;font-size:15.5px;line-height:1.6;color:#4A5A6E">Le sigle bleu posé sur un filet vert, comme une assise. Sobre, très lisible, reprend le socle vert du badge.</p>
+    </div>
+
+    <div id="2b" style="flex:1 1 380px;background:#fff;border-radius:14px;border:1px solid #E1E6EC;overflow:hidden;display:flex;flex-direction:column">
+      <div style="display:flex;align-items:center;gap:10px;padding:14px 20px;border-bottom:1px solid #E1E6EC"><span style="font-family:ui-monospace,monospace;font-size:13px;font-weight:700;padding:3px 8px;border-radius:4px;background:#12345A;color:#fff">2b</span><span style="font-weight:700;color:#12345A">Barre latérale</span></div>
+      <div style="padding:56px 24px;display:grid;place-items:center;min-height:240px">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 260 80" width="320" role="img" aria-label="Proposition 2b">
+          <rect x="6" y="14" width="7" height="52" fill="#16834A"></rect>
+          <text x="28" y="58" font-family="'Source Serif 4', Georgia, serif" font-weight="700" font-size="52" letter-spacing="3" fill="#12345A">SNIESM</text>
+        </svg>
+      </div>
+      <p style="margin:0;padding:0 24px 24px;font-size:15.5px;line-height:1.6;color:#4A5A6E">Une barre verticale verte devant le sigle, comme un marqueur d'en-tête administratif. S'aligne naturellement à gauche des documents.</p>
+    </div>
+
+    <div id="2c" style="flex:1 1 380px;background:#fff;border-radius:14px;border:1px solid #E1E6EC;overflow:hidden;display:flex;flex-direction:column">
+      <div style="display:flex;align-items:center;gap:10px;padding:14px 20px;border-bottom:1px solid #E1E6EC"><span style="font-family:ui-monospace,monospace;font-size:13px;font-weight:700;padding:3px 8px;border-radius:4px;background:#12345A;color:#fff">2c</span><span style="font-weight:700;color:#12345A">Cartouche bleu</span></div>
+      <div style="padding:56px 24px;display:grid;place-items:center;min-height:240px">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 260 84" width="320" role="img" aria-label="Proposition 2c">
+          <rect x="0" y="0" width="260" height="76" rx="6" fill="#12345A"></rect>
+          <rect x="0" y="70" width="260" height="14" fill="#16834A"></rect>
+          <rect x="0" y="66" width="260" height="6" fill="#12345A"></rect>
+          <text x="130" y="52" text-anchor="middle" font-family="'Source Serif 4', Georgia, serif" font-weight="700" font-size="46" letter-spacing="3" fill="#FFFFFF">SNIESM</text>
+        </svg>
+      </div>
+      <p style="margin:0;padding:0 24px 24px;font-size:15.5px;line-height:1.6;color:#4A5A6E">Le sigle blanc dans un bandeau bleu bordé de vert. Effet « badge », fort impact sur façades, véhicules et panneaux de chantier.</p>
+    </div>
+  </div>
+</section>
+
+<section style="display:flex;flex-direction:column;gap:20px">
+  <h2 style="margin:0;font-family:'Source Serif 4',serif;font-weight:600;font-size:30px;color:#12345A">2. Déclinaisons de la proposition <a href="#2a" style="color:#1E5AA8">2a</a></h2>
+  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(380px,1fr));gap:24px">
+
+    <div style="grid-column:1 / -1;background:#fff;border-radius:14px;border:1px solid #E1E6EC;overflow:hidden">
+      <div style="display:flex;justify-content:space-between;align-items:center;padding:14px 20px;border-bottom:1px solid #E1E6EC"><span style="font-weight:700;color:#12345A">Version horizontale</span><button type="button" onClick="{{ dlH }}" style="font:inherit;font-size:14px;font-weight:600;padding:8px 14px;border-radius:6px;border:1px solid #1E5AA8;background:#fff;color:#1E5AA8;cursor:pointer" style-hover="background:#1E5AA8;color:#fff">Télécharger SVG</button></div>
+      <div style="padding:64px 32px;display:grid;place-items:center">
+        <svg id="logo-h" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 96" width="640" style="max-width:100%;height:auto" role="img" aria-label="SNIESM — logo horizontal">
+          <text x="8" y="58" font-family="'Source Serif 4', Georgia, serif" font-weight="700" font-size="54" letter-spacing="3" fill="#12345A">SNIESM</text>
+          <rect x="8" y="70" width="208" height="5" fill="#16834A"></rect>
+          <rect x="240" y="18" width="1.5" height="60" fill="#C4CDD8"></rect>
+          <text x="262" y="44" font-family="'Source Sans 3', Arial, sans-serif" font-weight="600" font-size="15" fill="#263445">Service National des Infrastructures,</text>
+          <text x="262" y="64" font-family="'Source Sans 3', Arial, sans-serif" font-weight="600" font-size="15" fill="#263445">Équipements Scolaires et Maintenance</text>
+        </svg>
+      </div>
+    </div>
+
+    <div style="background:#fff;border-radius:14px;border:1px solid #E1E6EC;overflow:hidden">
+      <div style="display:flex;justify-content:space-between;align-items:center;padding:14px 20px;border-bottom:1px solid #E1E6EC"><span style="font-weight:700;color:#12345A">Version empilée (carrée)</span><button type="button" onClick="{{ dlV }}" style="font:inherit;font-size:14px;font-weight:600;padding:8px 14px;border-radius:6px;border:1px solid #1E5AA8;background:#fff;color:#1E5AA8;cursor:pointer" style-hover="background:#1E5AA8;color:#fff">Télécharger SVG</button></div>
+      <div style="padding:40px;display:grid;place-items:center">
+        <svg id="logo-v" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" width="300" style="max-width:100%;height:auto" role="img" aria-label="SNIESM — logo empilé">
+          <rect width="240" height="240" fill="#FFFFFF"></rect>
+          <text x="120" y="118" text-anchor="middle" font-family="'Source Serif 4', Georgia, serif" font-weight="700" font-size="50" letter-spacing="3" fill="#12345A">SNIESM</text>
+          <rect x="30" y="132" width="180" height="5" fill="#16834A"></rect>
+          <text x="120" y="164" text-anchor="middle" font-family="'Source Sans 3', Arial, sans-serif" font-weight="600" font-size="11.5" fill="#263445">Service National des Infrastructures,</text>
+          <text x="120" y="180" text-anchor="middle" font-family="'Source Sans 3', Arial, sans-serif" font-weight="600" font-size="11.5" fill="#263445">Équipements Scolaires et Maintenance</text>
+        </svg>
+      </div>
+    </div>
+
+    <div style="background:#12345A;border-radius:14px;overflow:hidden">
+      <div style="display:flex;justify-content:space-between;align-items:center;padding:14px 20px;border-bottom:1px solid #2E5584"><span style="font-weight:700;color:#fff">Version monochrome blanche</span><button type="button" onClick="{{ dlW }}" style="font:inherit;font-size:14px;font-weight:600;padding:8px 14px;border-radius:6px;border:1px solid #fff;background:transparent;color:#fff;cursor:pointer" style-hover="background:#fff;color:#12345A">Télécharger SVG</button></div>
+      <div style="padding:40px;display:grid;place-items:center;min-height:380px">
+        <svg id="logo-w" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 96" width="480" style="max-width:100%;height:auto" role="img" aria-label="SNIESM — logo monochrome blanc">
+          <text x="8" y="58" font-family="'Source Serif 4', Georgia, serif" font-weight="700" font-size="54" letter-spacing="3" fill="#FFFFFF">SNIESM</text>
+          <rect x="8" y="70" width="208" height="5" fill="#FFFFFF"></rect>
+          <rect x="240" y="18" width="1.5" height="60" fill="#FFFFFF" fill-opacity=".5"></rect>
+          <text x="262" y="44" font-family="'Source Sans 3', Arial, sans-serif" font-weight="600" font-size="15" fill="#FFFFFF">Service National des Infrastructures,</text>
+          <text x="262" y="64" font-family="'Source Sans 3', Arial, sans-serif" font-weight="600" font-size="15" fill="#FFFFFF">Équipements Scolaires et Maintenance</text>
+        </svg>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section style="background:#fff;border-radius:16px;border:1px solid #E1E6EC;padding:48px;display:flex;flex-direction:column;gap:48px">
+  <div>
+    <h2 style="margin:0;font-family:'Source Serif 4',serif;font-weight:600;font-size:30px;color:#12345A">3. Mini-charte graphique</h2>
+    <p style="margin:10px 0 0;font-size:17px;line-height:1.6;color:#3A4A5E;max-width:760px">Règles d'usage du logotype du Service National des Infrastructures, Équipements Scolaires et Maintenance. Document soumis à la validation de la Direction nationale.</p>
+  </div>
+
+  <div>
+    <h3 style="margin:0 0 16px;font-size:20px;color:#12345A">Palette de couleurs</h3>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:14px">
+      <sc-for list="{{ colors }}" as="c" hint-placeholder-count="7">
+        <div style="border:1px solid #E1E6EC;border-radius:10px;overflow:hidden">
+          <div style="height:84px;background:{{ c.hex }}"></div>
+          <div style="padding:12px 14px;display:flex;flex-direction:column;gap:3px">
+            <span style="font-weight:700;font-size:15px">{{ c.name }}</span>
+            <span style="font-family:ui-monospace,monospace;font-size:12.5px;color:#3A4A5E">HEX {{ c.hex }}</span>
+            <span style="font-family:ui-monospace,monospace;font-size:12.5px;color:#3A4A5E">RVB {{ c.rgb }}</span>
+            <span style="font-size:13px;color:#5A6879;margin-top:4px">{{ c.use }}</span>
+          </div>
+        </div>
+      </sc-for>
+    </div>
+    <p style="margin:14px 0 0;font-size:15px;line-height:1.6;color:#4A5A6E">Le logotype utilise deux couleurs : bleu institutionnel #12345A pour le sigle, vert #16834A pour le filet. Le jaune doré reste réservé aux accents du site et des supports.</p>
+  </div>
+
+  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(340px,1fr));gap:20px">
+    <div style="border:1px solid #E1E6EC;border-radius:12px;padding:28px">
+      <span style="font-family:ui-monospace,monospace;font-size:12.5px;color:#5A6879">Logotype et titres</span>
+      <div style="margin-top:8px;font-family:'Source Serif 4',serif;font-weight:700;font-size:44px;color:#12345A;line-height:1.1">Source Serif 4</div>
+      <p style="margin:10px 0 0;font-size:15px;line-height:1.6;color:#4A5A6E">Graisse 700, approche +3 pour le sigle SNIESM. Graisse 600 pour les titres.</p>
+    </div>
+    <div style="border:1px solid #E1E6EC;border-radius:12px;padding:28px">
+      <span style="font-family:ui-monospace,monospace;font-size:12.5px;color:#5A6879">Nom développé et textes</span>
+      <div style="margin-top:8px;font-family:'Source Sans 3',sans-serif;font-weight:600;font-size:44px;color:#12345A;line-height:1.1">Source Sans 3</div>
+      <p style="margin:10px 0 0;font-size:15px;line-height:1.6;color:#4A5A6E">Graisses 400, 600 et 700. Polices libres (Google Fonts). À défaut : Georgia et Arial.</p>
+    </div>
+  </div>
+
+  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(340px,1fr));gap:20px">
+    <div>
+      <h3 style="margin:0 0 14px;font-size:20px;color:#12345A">Zone de protection et tailles minimales</h3>
+      <div style="background:#F4F6F8;border-radius:12px;padding:32px;display:grid;place-items:center">
+        <div style="position:relative;padding:30px 34px;border:1.5px dashed #1E5AA8;background:#fff">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 80" width="200" aria-hidden="true"><text x="120" y="50" text-anchor="middle" font-family="'Source Serif 4', Georgia, serif" font-weight="700" font-size="52" letter-spacing="3" fill="#12345A">SNIESM</text><rect x="22" y="62" width="196" height="5" fill="#16834A"></rect></svg>
+          <span style="position:absolute;top:6px;left:50%;transform:translateX(-50%);font-family:ui-monospace,monospace;font-size:12px;color:#1E5AA8">x</span>
+          <span style="position:absolute;left:10px;top:50%;transform:translateY(-50%);font-family:ui-monospace,monospace;font-size:12px;color:#1E5AA8">x</span>
+        </div>
+      </div>
+      <ul style="margin:14px 0 0;padding:0;list-style:none;display:flex;flex-direction:column;gap:8px;font-size:15.5px;line-height:1.55">
+        <li><strong style="color:#12345A">Zone de protection :</strong> x = hauteur de la lettre « S », à laisser vide sur les quatre côtés.</li>
+        <li><strong style="color:#12345A">Horizontale :</strong> 50 mm à l'impression, 200 px à l'écran minimum.</li>
+        <li><strong style="color:#12345A">Empilée :</strong> 30 mm, 140 px minimum.</li>
+        <li><strong style="color:#12345A">Sigle seul :</strong> 15 mm, 64 px minimum ; sous ce seuil, le nom développé est retiré.</li>
+      </ul>
+    </div>
+    <div>
+      <h3 style="margin:0 0 14px;font-size:20px;color:#12345A">Fonds autorisés</h3>
+      <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:10px">
+        <div style="aspect-ratio:1;border-radius:10px;background:#FFFFFF;border:1px solid #E1E6EC;display:grid;place-items:center;padding:12px"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 80" width="100%" aria-hidden="true"><text x="120" y="50" text-anchor="middle" font-family="'Source Serif 4', Georgia, serif" font-weight="700" font-size="52" letter-spacing="3" fill="#12345A">SNIESM</text><rect x="22" y="62" width="196" height="5" fill="#16834A"></rect></svg></div>
+        <div style="aspect-ratio:1;border-radius:10px;background:#F4F6F8;display:grid;place-items:center;padding:12px"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 80" width="100%" aria-hidden="true"><text x="120" y="50" text-anchor="middle" font-family="'Source Serif 4', Georgia, serif" font-weight="700" font-size="52" letter-spacing="3" fill="#12345A">SNIESM</text><rect x="22" y="62" width="196" height="5" fill="#16834A"></rect></svg></div>
+        <div style="aspect-ratio:1;border-radius:10px;background:#12345A;display:grid;place-items:center;padding:12px"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 80" width="100%" aria-hidden="true"><text x="120" y="50" text-anchor="middle" font-family="'Source Serif 4', Georgia, serif" font-weight="700" font-size="52" letter-spacing="3" fill="#FFFFFF">SNIESM</text><rect x="22" y="62" width="196" height="5" fill="#FFFFFF"></rect></svg></div>
+      </div>
+      <p style="margin:12px 0 0;font-size:15px;line-height:1.6;color:#4A5A6E">Couleurs sur blanc ou gris clair ; monochrome blanc sur bleu institutionnel ou sur photo assombrie. Monochrome bleu #12345A pour les impressions à une couleur et les tampons.</p>
+    </div>
+  </div>
+
+  <div>
+    <h3 style="margin:0 0 14px;font-size:20px;color:#12345A">Usages interdits</h3>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px">
+      <sc-for list="{{ donts }}" as="d" hint-placeholder-count="5">
+        <div style="border:1px solid #E1E6EC;border-radius:10px;overflow:hidden">
+          <div style="height:130px;display:grid;place-items:center;background:{{ d.bg }};position:relative;padding:16px">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 80" width="150" aria-hidden="true" style="transform:{{ d.tf }};filter:{{ d.fx }}"><text x="120" y="50" text-anchor="middle" font-family="{{ d.font }}" font-weight="700" font-size="52" letter-spacing="3" fill="{{ d.c1 }}">SNIESM</text><rect x="22" y="62" width="196" height="5" fill="{{ d.c2 }}"></rect></svg>
+            <span aria-hidden="true" style="position:absolute;top:8px;right:10px;width:24px;height:24px;border-radius:50%;background:#C23B3B;color:#fff;display:grid;place-items:center;font-size:14px;font-weight:700">×</span>
+          </div>
+          <div style="padding:12px 14px;font-size:14.5px;font-weight:600;color:#263445">{{ d.label }}</div>
+        </div>
+      </sc-for>
+    </div>
+  </div>
+
+  <p style="margin:0;padding-top:20px;border-top:1px solid #E1E6EC;font-size:14px;line-height:1.6;color:#5A6879">Note technique : avant envoi à l'imprimeur, vectoriser les textes du logo (conversion en tracés) pour garantir le rendu sans les polices installées. Correspondances d'impression (CMJN, Pantone) à établir avec l'imprimeur.</p>
+</section>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script>
+class Component extends DCLogic {
+  state = { built: {}, status: 'Chargement des polices…' };
+  _V3 = [
+    ['3a','Cinzel','cinzel',700,0.06,'solid',0.06,0.17,'Capitales romaines gravées','Inspiration lapidaire, la plus « République ».'],
+    ['3b','Cormorant Garamond','cormorant-garamond',700,0.07,'solid',0.045,0.15,'Garalde élégante','Contrastes fins, ton raffiné et officiel.'],
+    ['3c','Libre Baskerville','libre-baskerville',700,0.035,'double',0.065,0.16,'Filet double vert + bleu','Robuste et très lisible, même en petit.'],
+    ['3d','Marcellus','marcellus',400,0.07,'solid',0.055,0.17,'Capitales à empattements discrets','Classique et aéré, entre serif et linéale.'],
+    ['3e','Playfair Display','playfair-display',700,0.025,'thick',0.11,0.14,'Filet épais','Fort contraste, présence affirmée.'],
+    ['3f','Josefin Sans','josefin-sans',700,0.13,'double',0.055,0.19,'Linéale géométrique','Moderne et technique, lettres larges.']
+  ];
+  componentDidMount() {
+    const go = () => window.opentype ? this._buildAll() : setTimeout(go, 150);
+    go();
+  }
+  async _font(slug, w) {
+    const r = await fetch('https://cdn.jsdelivr.net/fontsource/fonts/' + slug + '@latest/latin-' + w + '-normal.woff');
+    return window.opentype.parse(await r.arrayBuffer());
+  }
+  _txt(font, str, size, track) {
+    let x = 0, d = '', x1 = Infinity, y1 = Infinity, x2 = -Infinity, y2 = -Infinity;
+    const gs = font.stringToGlyphs(str), sc = size / font.unitsPerEm;
+    gs.forEach((g, i) => {
+      const p = g.getPath(x, 0, size); d += p.toPathData(2);
+      const b = p.getBoundingBox();
+      if (isFinite(b.x1) && b.x2 > b.x1) { x1 = Math.min(x1, b.x1); y1 = Math.min(y1, b.y1); x2 = Math.max(x2, b.x2); y2 = Math.max(y2, b.y2); }
+      x += g.advanceWidth * sc;
+      if (i < gs.length - 1) x += font.getKerningValue(g, gs[i + 1]) * sc + track * size;
+    });
+    return { d, x1, y1, x2, y2, w: x2 - x1 };
+  }
+  _svg(f, ss, v, c1, c2, c3) {
+    const [, , , , track, rt, rh, rg] = v;
+    const W = this._txt(f, 'SNIESM', 100, track);
+    const ry = W.y2 + rg * 100, h = rh * 100;
+    let out = `<path d="${W.d}" fill="${c1}"/><rect x="${W.x1.toFixed(2)}" y="${ry.toFixed(2)}" width="${W.w.toFixed(2)}" height="${h.toFixed(2)}" fill="${c2}"/>`;
+    let bottom = ry + h;
+    if (rt === 'double') { const y = bottom + 3.2; out += `<rect x="${W.x1.toFixed(2)}" y="${y.toFixed(2)}" width="${W.w.toFixed(2)}" height="1.8" fill="${c1}"/>`; bottom = y + 1.8; }
+    const L = ['Service National des Infrastructures,', 'Équipements Scolaires et Maintenance'].map(s => this._txt(ss, s, 10, 0.01));
+    const k = Math.min((W.w * 0.97) / Math.max(L[0].w, L[1].w), 2.3);
+    const base = bottom;
+    L.forEach((l, i) => {
+      const ty = base + 17 * k + i * 13.5 * k;
+      const tx = W.x1 + (W.w - l.w * k) / 2 - l.x1 * k;
+      out += `<path transform="translate(${tx.toFixed(2)} ${ty.toFixed(2)}) scale(${k.toFixed(4)})" d="${l.d}" fill="${c3}"/>`;
+      bottom = ty + 3 * k;
+    });
+    const pad = 18, vx = W.x1 - pad, vy = W.y1 - pad, vw = W.w + pad * 2, vh = bottom - W.y1 + pad * 2;
+    return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${vx.toFixed(1)} ${vy.toFixed(1)} ${vw.toFixed(1)} ${vh.toFixed(1)}">${out}</svg>`;
+  }
+  _V4 = [
+    ['4a','Outfit','outfit',[[2,0,0,1,.27,'#16834A'],[3,.34,.39,1.1,.61,'#1E5AA8']],'Pilier I + étage du E','Le I surmonté d\u2019un bloc vert, l\u2019étage central du E en bleu clair.'],
+    ['4b','Archivo','archivo',[[5,-.1,0,1.1,.34,'#1E5AA8'],[2,0,0,1,.27,'#16834A']],'Toit du M + pilier I','Le sommet du M forme un toit, le I un pilier coiffé de vert.'],
+    ['4c','Sora','sora',[[0,-.1,-.1,1.1,.47,'#1E5AA8'],[2,0,0,1,.27,'#16834A']],'Arc du S + pilier I','Le haut du premier S en arc bleu, comme une entrée ; bloc vert sur le I.'],
+    ['4d','Lexend','lexend',[[3,.34,.39,1.1,.61,'#16834A'],[5,-.1,0,1.1,.34,'#1E5AA8']],'Étage du E + toit du M','Deux accents d\u2019architecture : étage vert, toit bleu.']
+  ];
+  _glyphs(font, str, size, track) {
+    let x = 0; const out = [], gs = font.stringToGlyphs(str), sc = size / font.unitsPerEm;
+    gs.forEach((g, i) => {
+      const p = g.getPath(x, 0, size); const b = p.getBoundingBox();
+      out.push({ d: p.toPathData(2), b });
+      x += g.advanceWidth * sc;
+      if (i < gs.length - 1) x += font.getKerningValue(g, gs[i + 1]) * sc + track * size;
+    });
+    return out;
+  }
+  _svg4(f, ss, v, navy, nameC, recolor, uid) {
+    const G = this._glyphs(f, 'SNIESM', 100, 0.01);
+    const X1 = Math.min(...G.map(g => g.b.x1)), X2 = Math.max(...G.map(g => g.b.x2));
+    const Y1 = Math.min(...G.map(g => g.b.y1)), Y2 = Math.max(...G.map(g => g.b.y2));
+    const W = X2 - X1, gap = 4.5;
+    let defs = '', body = '';
+    G.forEach((g, i) => {
+      const zones = v[3].filter(z => z[0] === i);
+      if (!zones.length) { body += `<path d="${g.d}" fill="${navy}"/>`; return; }
+      const b = g.b, bw = b.x2 - b.x1, bh = b.y2 - b.y1;
+      const R = z => ({ x: b.x1 + z[1] * bw, y: b.y1 + z[2] * bh, w: (z[3] - z[1]) * bw, h: (z[4] - z[2]) * bh });
+      const rp = (x, y, w, h) => `M${x.toFixed(2)} ${y.toFixed(2)}h${w.toFixed(2)}v${h.toFixed(2)}h${(-w).toFixed(2)}Z`;
+      let mask = rp(b.x1 - 20, b.y1 - 20, bw + 40, bh + 40);
+      zones.forEach((z, k) => {
+        const r = R(z);
+        mask += rp(r.x - gap, r.y - gap, r.w + gap * 2, r.h + gap * 2);
+        defs += `<clipPath id="${uid}c${i}${k}"><rect x="${r.x.toFixed(2)}" y="${r.y.toFixed(2)}" width="${r.w.toFixed(2)}" height="${r.h.toFixed(2)}"/></clipPath>`;
+        body += `<path d="${g.d}" fill="${recolor(z[5])}" clip-path="url(#${uid}c${i}${k})"/>`;
+      });
+      defs += `<clipPath id="${uid}m${i}"><path d="${mask}" clip-rule="evenodd"/></clipPath>`;
+      body += `<path d="${g.d}" fill="${navy}" clip-path="url(#${uid}m${i})"/>`;
+    });
+    const L = this._txt(ss, 'Service National des Infrastructures, Équipements Scolaires et Maintenance', 10, 0.005);
+    const k = W / L.w, ty = Y2 + 6 + (-L.y1) * k;
+    body += `<path transform="translate(${(X1 - L.x1 * k).toFixed(2)} ${ty.toFixed(2)}) scale(${k.toFixed(4)})" d="${L.d}" fill="${nameC}"/>`;
+    const bottom = ty + L.y2 * k, pad = 16;
+    return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${(X1 - pad).toFixed(1)} ${(Y1 - pad).toFixed(1)} ${(W + pad * 2).toFixed(1)} ${(bottom - Y1 + pad * 2).toFixed(1)}"><defs>${defs}</defs>${body}</svg>`;
+  }
+  _V5 = [
+    ['5a', 'Archivo', 'archivo', { lines: 'single', top: 'blue', bot: 'blue' }, '1 filet dessus, 1 dessous', 'Bleu ravivé, casque de chantier vert sur le I, un filet bleu au-dessus et au-dessous du sigle.'],
+    ['5b', 'Archivo', 'archivo', { lines: 'double', top: 'blue', bot: 'blue' }, '2 filets dessus, 2 dessous', 'Double filet (épais + fin) de chaque côté : plus officiel, esprit sceau.'],
+    ['5c', 'Archivo', 'archivo', { lines: 'single', top: 'sky', bot: 'green' }, 'Filet bleu dessus, vert dessous', 'Les filets reprennent les deux couleurs d\u2019accent : bleu du toit, vert du casque.'],
+    ['5d', 'Archivo', 'archivo', { lines: 'frame', top: 'blue', bot: 'green' }, 'Filets encadrant tout le logo', 'Un filet au-dessus du sigle, un sous le nom complet : le bloc entier est encadré.']
+  ];
+  _svg5(f, ssl, v, c, uid) {
+    const size = 100, track = 0.01, gap = 4.5, cfg = v[3], ip = 6;
+    let x = 0; const gs = f.stringToGlyphs('SNIESM'), sc = size / f.unitsPerEm, G = [];
+    gs.forEach((g, i) => {
+      if (i === 2) x += ip * 2;
+      const p = g.getPath(x, 0, size); G.push({ d: p.toPathData(2), b: p.getBoundingBox() });
+      x += g.advanceWidth * sc; if (i === 2) x += ip;
+      if (i < gs.length - 1) x += f.getKerningValue(g, gs[i + 1]) * sc + track * size;
+    });
+    const X1 = Math.min(...G.map(g => g.b.x1)), X2 = Math.max(...G.map(g => g.b.x2)), Y1 = Math.min(...G.map(g => g.b.y1)), Y2 = Math.max(...G.map(g => g.b.y2)), W = X2 - X1;
+    const rp = (x, y, w, h) => `M${x.toFixed(2)} ${y.toFixed(2)}h${w.toFixed(2)}v${h.toFixed(2)}h${(-w).toFixed(2)}Z`;
+    let defs = '', body = '';
+    G.forEach((g, i) => {
+      const b = g.b, bw = b.x2 - b.x1, bh = b.y2 - b.y1;
+      if (i === 5) {
+        const r = { x: b.x1 - .1 * bw, y: b.y1, w: 1.2 * bw, h: .34 * bh };
+        defs += `<clipPath id="${uid}r"><path d="${rp(r.x, r.y - 5, r.w, r.h + 5)}"/></clipPath><clipPath id="${uid}rm"><path d="${rp(b.x1 - 20, b.y1 - 20, bw + 40, bh + 40) + rp(r.x - gap, r.y - 20, r.w + gap * 2, r.h + 20 + gap)}" clip-rule="evenodd"/></clipPath>`;
+        body += `<path d="${g.d}" fill="${c.b}" clip-path="url(#${uid}r)"/><path d="${g.d}" fill="${c.n}" clip-path="url(#${uid}rm)"/>`;
+      } else if (i === 2) {
+        const F = v => v.toFixed(2), cut = b.y1 + .45 * bh, cx = (b.x1 + b.x2) / 2, top = b.y1 + .02 * bh, brimY = b.y1 + .31 * bh, brimH = .07 * bh, dw = 1.55 * bw, bwid = 2.1 * bw;
+        defs += `<clipPath id="${uid}i"><path d="${rp(b.x1 - 5, cut, bw + 10, b.y2 - cut + 5)}"/></clipPath>`;
+        body += `<path d="${g.d}" fill="${c.n}" clip-path="url(#${uid}i)"/>`;
+        const h = brimY - top, P = (dx, dy) => F(cx + dx * bw) + ' ' + F(top + dy * h);
+        body += `<path d="M${P(-.78, 1)}C${P(-.8, .35)} ${P(-.35, 0)} ${P(.1, 0)}C${P(.62, 0)} ${P(.9, .4)} ${P(.92, 1)}Z" fill="${c.g}"/>`;
+        body += `<path d="M${P(-.15, .02)}C${P(.2, .02)} ${P(.42, .3)} ${P(.46, .98)}" fill="none" stroke="${c.gd}" stroke-width="1.6"/>`;
+        body += `<path d="M${P(-.6, .62)}C${P(-.2, .55)} ${P(.5, .58)} ${P(.9, .7)}" fill="none" stroke="${c.gd}" stroke-width="1.1"/>`;
+        body += `<path d="M${P(-1.45, 1.12)}C${P(-1.2, .9)} ${P(-.95, .86)} ${P(-.7, .86)}L${P(.92, .9)}L${P(1.02, 1.18)}L${P(-.55, 1.12)}Z" fill="${c.g}"/>`;
+        body += `<path d="M${P(-.7, .99)}L${P(.92, 1.03)}" stroke="${c.gd}" stroke-width="1"/>`;
+      } else body += `<path d="${g.d}" fill="${c.n}"/>`;
+    });
+    const line = (y, h, col) => body += `<rect x="${X1.toFixed(2)}" y="${y.toFixed(2)}" width="${W.toFixed(2)}" height="${h}" fill="${c[col]}"/>`;
+    const dbl = cfg.lines === 'double';
+    let topMost;
+    if (dbl) { line(Y1 - 14, 2.4, cfg.top); line(Y1 - 9.2, 1, cfg.top); topMost = Y1 - 14; } else { line(Y1 - 10, 1.8, cfg.top); topMost = Y1 - 10; }
+    let y = Y2;
+    if (cfg.lines !== 'frame') {
+      if (dbl) { line(Y2 + 7, 1, cfg.bot); line(Y2 + 10.4, 2.4, cfg.bot); y = Y2 + 12.8; } else { line(Y2 + 7, 1.8, cfg.bot); y = Y2 + 8.8; }
+    }
+    const L = this._txt(ssl, 'Service National des Infrastructures, Equipements Scolaires et Maintenance', 10, 0.005);
+    const k = W / L.w, ty = y + 6 + (-L.y1) * k;
+    body += `<path transform="translate(${(X1 - L.x1 * k).toFixed(2)} ${ty.toFixed(2)}) scale(${k.toFixed(4)})" d="${L.d}" fill="${c.t}"/>`;
+    let bottom = ty + L.y2 * k;
+    if (cfg.lines === 'frame') { line(bottom + 6, 1.8, cfg.bot); bottom += 7.8; }
+    const pad = 16;
+    return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${(X1 - pad).toFixed(1)} ${(topMost - pad).toFixed(1)} ${(W + pad * 2).toFixed(1)} ${(bottom - topMost + pad * 2).toFixed(1)}"><defs>${defs}</defs>${body}</svg>`;
+  }
+  async _buildAll() {
+    let ss;
+    try { ss = await this._font('source-sans-3', 600); } catch (e) { this.setState({ status: 'Polices indisponibles (connexion requise)' }); return; }
+    try {
+      const ssl = await this._font('source-sans-3', 400);
+      for (const v of this._V4) {
+        try {
+          const f = await this._font(v[2], 800);
+          const color = this._svg4(f, ssl, v, '#12345A', '#263445', c => c, v[0] + 'c');
+          const white = this._svg4(f, ssl, v, '#FFFFFF', '#FFFFFF', c => c === '#1E5AA8' ? '#6FA4E6' : '#3FBF77', v[0] + 'w');
+          this.setState(s => ({ built: { ...s.built, [v[0]]: { color, white } } }));
+        } catch (e) { console.warn('font', v[1], e); }
+      }
+      const fa = await this._font('archivo', 800);
+      for (const v of this._V5) {
+        const color = this._svg5(fa, ssl, v, { n: '#154A8A', b: '#2F7BD6', g: '#16834A', gd: '#0E6A3A', t: '#263445', blue: '#154A8A', green: '#16834A', sky: '#2F7BD6' }, v[0] + 'c');
+        const white = this._svg5(fa, ssl, v, { n: '#FFFFFF', b: '#7DB0EE', g: '#3FBF77', gd: '#2C9A5C', t: '#FFFFFF', blue: '#FFFFFF', green: '#3FBF77', sky: '#7DB0EE' }, v[0] + 'w');
+        this.setState(s => ({ built: { ...s.built, [v[0]]: { color, white } } }));
+      }
+    } catch (e) { console.warn(e); }
+    for (const v of this._V3) {
+      try {
+        const f = await this._font(v[2], v[3]);
+        const color = this._svg(f, ss, v, '#12345A', '#16834A', '#263445');
+        const white = this._svg(f, ss, v, '#FFFFFF', '#FFFFFF', '#FFFFFF');
+        this.setState(s => ({ built: { ...s.built, [v[0]]: { color, white } } }));
+      } catch (e) { console.warn('font', v[1], e); }
+    }
+    this.setState({ status: 'Lettres vectorisées' });
+  }
+  _dlStr(str, name) {
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(new Blob(['<?xml version="1.0" encoding="UTF-8"?>\n' + str], { type: 'image/svg+xml' }));
+    a.download = name; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+  }
+  _v3(list) {
+    const U = s => 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(s);
+    const four = list === this._V4 || list === this._V5;
+    return (list || this._V3).map(v => {
+      if (four) v = [v[0], v[1], v[2], 0, 0, 0, 0, 0, v[4], v[5]];
+      const b = this.state.built[v[0]];
+      return { id: v[0], font: v[1], note: v[8], desc: v[9], ready: !!b, loading: !b,
+        color: b ? U(b.color) : '', white: b ? U(b.white) : '',
+        dlC: () => b && this._dlStr(b.color, 'SNIESM-' + v[0] + '-couleur.svg'),
+        dlW: () => b && this._dlStr(b.white, 'SNIESM-' + v[0] + '-blanc.svg') };
+    });
+  }
+  _dl(id, name) {
+    const el = document.getElementById(id); if (!el) return;
+    const svg = '<?xml version="1.0" encoding="UTF-8"?>\n' + el.outerHTML.replace(/ style="[^"]*"/, '');
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(new Blob([svg], { type: 'image/svg+xml' }));
+    a.download = name; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+  }
+  renderVals() {
+    const serif = "'Source Serif 4', Georgia, serif";
+    return {
+      v3: this._v3(), v4: this._v3(this._V4), v5: this._v3(this._V5), status: this.state.status,
+      dlH: () => this._dl('logo-h', 'SNIESM-logo-horizontal.svg'),
+      dlV: () => this._dl('logo-v', 'SNIESM-logo-empile.svg'),
+      dlW: () => this._dl('logo-w', 'SNIESM-logo-blanc.svg'),
+      colors: [
+        ['Bleu institutionnel','#12345A','18, 52, 90','Sigle SNIESM, couleur principale'],
+        ['Vert','#16834A','22, 131, 74','Filet du logo, accents'],
+        ['Bleu secondaire','#1E5AA8','30, 90, 168','Liens, boutons'],
+        ['Jaune doré','#F2B544','242, 181, 68','Accents ponctuels'],
+        ['Gris foncé','#263445','38, 52, 69','Nom développé, textes'],
+        ['Gris clair','#F4F6F8','244, 246, 248','Fonds secondaires'],
+        ['Blanc','#FFFFFF','255, 255, 255','Fond principal, version négative']
+      ].map(([name,hex,rgb,use]) => ({ name, hex, rgb, use })),
+      donts: [
+        { label: 'Déformer ou étirer', bg: '#fff', tf: 'scaleX(1.4)', fx: 'none', font: serif, c1: '#12345A', c2: '#16834A' },
+        { label: 'Changer les couleurs', bg: '#fff', tf: 'none', fx: 'none', font: serif, c1: '#C2452B', c2: '#F2B544' },
+        { label: 'Changer la police', bg: '#fff', tf: 'none', fx: 'none', font: "'Comic Sans MS', cursive", c1: '#12345A', c2: '#16834A' },
+        { label: 'Ajouter des effets (ombre)', bg: '#fff', tf: 'none', fx: 'drop-shadow(3px 4px 2px rgba(0,0,0,.45))', font: serif, c1: '#12345A', c2: '#16834A' },
+        { label: 'Couleurs sur fond bleu', bg: '#1E5AA8', tf: 'none', fx: 'none', font: serif, c1: '#12345A', c2: '#16834A' }
+      ]
+    };
+  }
+}
+</script>
+</body>
+</html>

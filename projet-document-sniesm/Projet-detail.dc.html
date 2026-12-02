@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<title>Détail du projet — SNIESM</title>
+<link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,500;8..60,600;8..60,700&display=swap" rel="stylesheet">
+<style>body{margin:0;font-family:'Source Sans 3',system-ui,sans-serif;color:#263445;background:#fff}a{color:#1E5AA8}a:hover{color:#12345A}*{box-sizing:border-box}:focus-visible{outline:3px solid #F2B544;outline-offset:2px}</style>
+</helmet>
+<dc-import name="SiteHeader" current="projets" hint-size="100%,124px"></dc-import>
+<main style="font-family:'Source Sans 3',system-ui,sans-serif;overflow-x:hidden">
+<dc-import name="PageHero" eyebrow="Projet fictif de démonstration" title="Réhabilitation d'une école primaire de 6 classes" intro="Remise en état complète des salles de classe, de la toiture, des menuiseries et construction d'un bloc sanitaire." trail="{{ trail }}" hint-size="100%,300px"></dc-import>
+
+<section style="max-width:1280px;margin:0 auto;padding:clamp(40px,5vw,64px) 24px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:40px;align-items:start">
+  <div style="grid-column:span 2;min-width:0;display:flex;flex-direction:column;gap:28px">
+    <div role="img" aria-label="Photo principale du projet" style="position:relative;overflow:hidden;aspect-ratio:16/9;border-radius:12px;background:#DCE3EB;display:flex;align-items:flex-end;padding:14px"><img src="https://images.unsplash.com/photo-1504307651254-35680f356dfd?w=1600&q=80&auto=format&fit=crop" alt="" loading="lazy" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block"></div>
+    <div>
+      <h2 style="margin:0;font-family:'Source Serif 4',serif;font-weight:600;font-size:28px;color:#12345A">Description</h2>
+      <p style="margin:14px 0 0;font-size:17.5px;line-height:1.75;color:#3A4A5E">Le projet vise à rétablir des conditions d'enseignement sûres dans un établissement dont les bâtiments présentaient des dégradations importantes. Les travaux comprennent la réfection de la toiture, la reprise des enduits et peintures, le remplacement des portes et fenêtres, et la construction d'un bloc sanitaire séparé filles/garçons.</p>
+    </div>
+    <div>
+      <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px">
+        <h2 style="margin:0;font-family:'Source Serif 4',serif;font-weight:600;font-size:28px;color:#12345A">Avant / après</h2>
+        <div role="group" aria-label="Choisir la vue" style="display:flex;border:1px solid #C4CDD8;border-radius:8px;overflow:hidden">
+          <button type="button" onClick="{{ showBefore }}" aria-pressed="{{ isBefore }}" style="font:inherit;font-weight:600;font-size:15px;padding:10px 18px;border:0;cursor:pointer;background:{{ bBg }};color:{{ bFg }}">Avant travaux</button>
+          <button type="button" onClick="{{ showAfter }}" aria-pressed="{{ isAfter }}" style="font:inherit;font-weight:600;font-size:15px;padding:10px 18px;border:0;cursor:pointer;background:{{ aBg }};color:{{ aFg }}">Après travaux</button>
+        </div>
+      </div>
+      <div style="margin-top:16px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:12px">
+        <sc-for list="{{ photos }}" as="ph" hint-placeholder-count="3">
+          <div role="img" aria-label="{{ ph.alt }}" style="overflow:hidden;aspect-ratio:4/3;border-radius:10px;background:#DCE3EB;display:flex;align-items:flex-end;padding:10px;position:relative"><img src="{{ ph.img }}" alt="" loading="lazy" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block">
+            <span style="position:absolute;top:10px;left:10px;font-size:12px;font-weight:700;padding:4px 8px;border-radius:4px;background:#fff;color:#12345A">{{ ph.tag }}</span>
+            
+          </div>
+        </sc-for>
+      </div>
+    </div>
+    <div>
+      <h2 style="margin:0;font-family:'Source Serif 4',serif;font-weight:600;font-size:28px;color:#12345A">Informations complémentaires</h2>
+      <ul style="margin:14px 0 0;padding:0;list-style:none;display:flex;flex-direction:column;gap:10px">
+        <li style="display:flex;gap:10px;font-size:16.5px;line-height:1.55"><span aria-hidden="true" style="flex:none;width:8px;height:8px;margin-top:8px;border-radius:2px;background:#16834A"></span>Financement : <span style="font-family:ui-monospace,monospace;font-size:14px">[à renseigner]</span></li>
+        <li style="display:flex;gap:10px;font-size:16.5px;line-height:1.55"><span aria-hidden="true" style="flex:none;width:8px;height:8px;margin-top:8px;border-radius:2px;background:#16834A"></span>Entreprise titulaire : <span style="font-family:ui-monospace,monospace;font-size:14px">[à renseigner]</span></li>
+        <li style="display:flex;gap:10px;font-size:16.5px;line-height:1.55"><span aria-hidden="true" style="flex:none;width:8px;height:8px;margin-top:8px;border-radius:2px;background:#16834A"></span>Bénéficiaires : <span style="font-family:ui-monospace,monospace;font-size:14px">[nombre d'élèves à renseigner]</span></li>
+      </ul>
+    </div>
+  </div>
+  <aside aria-label="Fiche du projet" style="position:sticky;top:150px;border:1px solid #E1E6EC;border-radius:12px;overflow:hidden">
+    <div style="padding:18px 22px;background:#12345A;color:#fff;font-weight:700;font-size:17px">Fiche du projet</div>
+    <dl style="margin:0;padding:8px 22px 20px">
+      <sc-for list="{{ facts }}" as="f" hint-placeholder-count="6">
+        <div style="padding:12px 0;border-bottom:1px solid #EEF1F4;display:flex;flex-direction:column;gap:3px"><dt style="font-size:13px;color:#5A6879">{{ f.k }}</dt><dd style="margin:0;font-weight:600;font-size:16px;color:#263445">{{ f.v }}</dd></div>
+      </sc-for>
+    </dl>
+    <div style="padding:0 22px 22px"><span style="display:inline-block;font-size:13px;font-weight:700;padding:6px 12px;border-radius:4px;background:#FDF3DE;color:#7A5A12">Statut : En cours</span></div>
+  </aside>
+</section>
+<section style="max-width:1280px;margin:0 auto;padding:0 24px clamp(64px,8vw,96px)">
+  <a href="Projets.dc.html" style="display:inline-flex;gap:8px;font-weight:700;text-decoration:none;color:#1E5AA8;padding:10px 0" style-hover="text-decoration:underline">← Retour aux projets</a>
+</section>
+</main>
+<dc-import name="SiteFooter" hint-size="100%,560px"></dc-import>
+</x-dc>
+<script type="text/x-dc" data-dc-script>
+class Component extends DCLogic {
+  renderVals() {
+    const U=(id,w)=>'https://images.unsplash.com/photo-'+id+'?w='+(w||900)+'&q=80&auto=format&fit=crop';
+    const P={constr:['1504307651254-35680f356dfd','1541888946425-d81bb19240f5','1503387762-592deb58ef4e','1581092160562-40aa08e78837'],classe:['1497375638960-ca368c7231e4','1509062522246-3755977927d7','1542810634-71277d95dcbb','1529390079861-591de354faf5','1580582932707-520aed937b7b','1577896851231-70ef18881754'],equip:['1580582932707-520aed937b7b','1517694712202-14dd9538aa97','1531482615713-2afd69097998','1532094349884-543bc11b234d'],maint:['1621905252507-b35492cc74b4','1621905251189-08b45d6a269e','1504148455328-c376907d081c','1581244277943-fe4a9c777189','1558618666-fcd25c85cd64'],events:['1517048676732-d65bc937f952','1600880292203-757bb62b4baf','1521791136064-7986c2920216','1544531585-9847b68c8c86','1509099836639-18ba1795216d','1488521787991-ed7bbaae773c','1497486751825-1233686d5d80'],building:['1613896527026-f195d5c818ed','1524178232363-1fb2b075b655']};
+    const H=(s,pool)=>{let n=0;for(const c of String(s))n=(n*31+c.charCodeAt(0))>>>0;return U(pool[n%pool.length]);};
+    const v=this._rv(); const M=(v,U)=>{const b=['1541888946425-d81bb19240f5','1504307651254-35680f356dfd','1503387762-592deb58ef4e'],a=['1613896527026-f195d5c818ed','1497375638960-ca368c7231e4','1584622650111-993a426fbf0a'];const L=v.isBefore?b:a;v.photos=v.photos.map((x,i)=>({...x,img:U(L[i])}));}; M(v,U,P,H); return v;
+  }
+  state = { v: 'avant' };
+  _rv() {
+    const b = this.state.v === 'avant';
+    const L = b ? ['toiture dégradée','salle de classe avant','sanitaires existants'] : ['toiture refaite','salle de classe rénovée','nouveau bloc sanitaire'];
+    return {
+      trail: [{ label: 'Projets et réalisations', href: 'Projets.dc.html' }, { label: 'Détail du projet' }],
+      isBefore: b, isAfter: !b,
+      showBefore: () => this.setState({ v: 'avant' }), showAfter: () => this.setState({ v: 'apres' }),
+      bBg: b ? '#12345A' : '#fff', bFg: b ? '#fff' : '#12345A', aBg: b ? '#fff' : '#16834A', aFg: b ? '#12345A' : '#fff',
+      photos: L.map(label => ({ label: 'photo ' + label, alt: 'Photo : ' + label, tag: b ? 'Avant' : 'Après', c1: b ? '#E8E3DA' : '#E0EEE6', c2: b ? '#F0ECE5' : '#EAF4EE' })),
+      facts: [['Localisation','[Localité, région — à renseigner]'],['Type de travaux','Réhabilitation'],['Date de démarrage','[JJ/MM/AAAA]'],['Date de fin prévue','[JJ/MM/AAAA]'],['Maître d\u2019ouvrage','SNIESM'],['Avancement','[à renseigner]']].map(([k,v]) => ({ k, v }))
+    };
+  }
+}
+</script>
+</body>
+</html>

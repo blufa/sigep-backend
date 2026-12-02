@@ -209,11 +209,11 @@ public class BusinessCardPdfGenerator implements BusinessCardRenderer {
 
     private void drawVerso(PdfContentByte canvas, float cardX, float cardTopY, BusinessCardView card) throws IOException {
         // Filigrane du logo ministère, centré (left:50%,top:54%,transform:translate(-50%,-50%)) —
-        // dessiné en premier pour rester SOUS le texte, 36mm, opacité 8% comme le design mis à jour.
+        // dessiné en premier pour rester SOUS le texte, 36mm, opacité 14% (plus visible qu'avant).
         float watermarkWidth = 36f;
         float watermarkHeight = watermarkWidth * imageRatio("logo-mena-etfp.png");
         placeImage(canvas, "logo-mena-etfp.png", cardX, cardTopY,
-                42.5f - watermarkWidth / 2f, 29.7f - watermarkHeight / 2f, watermarkWidth, 0.08f);
+                42.5f - watermarkWidth / 2f, 29.7f - watermarkHeight / 2f, watermarkWidth, 0.14f);
 
         placeImage(canvas, "armoiries-guinee.png", cardX, cardTopY, 3.4f, 3f, 10.5f, null);
         placeImage(canvas, "embleme-guinee.png", cardX, cardTopY,
@@ -271,7 +271,14 @@ public class BusinessCardPdfGenerator implements BusinessCardRenderer {
         contact.writeSelectedRows(0, -1, cardX + paddingSide, cardTopY - topSpacer - centerHeight - 1f * MM, canvas);
         canvas.restoreState();
 
-        placeImage(canvas, "simandou-2040.png", cardX, cardTopY, 85f - 3.6f - 14f, 55f - 4f - 14f, 14f, null);
+        // Ancré par le bas (pas par une hauteur supposée) : le logo Simandou n'est plus un carré
+        // depuis la mise à jour des assets, un calcul figé sur l'ancienne hauteur le faisait
+        // remonter jusque sous le nom de l'employé et en masquait la dernière lettre.
+        float simandouWidth = 14f;
+        float simandouHeight = simandouWidth * imageRatio("simandou-2040.png");
+        float simandouBottomMargin = 4f;
+        placeImage(canvas, "simandou-2040.png", cardX, cardTopY,
+                85f - 3.6f - simandouWidth, 55f - simandouBottomMargin - simandouHeight, simandouWidth, null);
 
         drawBottomBar(canvas, cardX, cardTopY - CARD_HEIGHT, footerHeight);
     }

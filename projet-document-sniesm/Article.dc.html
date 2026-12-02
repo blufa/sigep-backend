@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<title>Article — SNIESM</title>
+<link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,500;8..60,600;8..60,700&display=swap" rel="stylesheet">
+<style>body{margin:0;font-family:'Source Sans 3',system-ui,sans-serif;color:#263445;background:#fff}a{color:#1E5AA8}a:hover{color:#12345A}*{box-sizing:border-box}:focus-visible{outline:3px solid #F2B544;outline-offset:2px}</style>
+</helmet>
+<dc-import name="SiteHeader" current="actualites" hint-size="100%,124px"></dc-import>
+<main style="font-family:'Source Sans 3',system-ui,sans-serif;overflow-x:hidden">
+<article style="max-width:820px;margin:0 auto;padding:28px 24px 0">
+  <nav aria-label="Fil d'Ariane" style="font-size:14px;color:#5A6879;display:flex;flex-wrap:wrap;gap:6px">
+    <a href="Accueil.dc.html" style="color:#1E5AA8;text-decoration:none" style-hover="text-decoration:underline">Accueil</a><span aria-hidden="true">/</span>
+    <a href="Actualites.dc.html" style="color:#1E5AA8;text-decoration:none" style-hover="text-decoration:underline">Actualités</a><span aria-hidden="true">/</span>
+    <span aria-current="page">Article</span>
+  </nav>
+  <div style="margin-top:28px;display:flex;flex-wrap:wrap;gap:12px;align-items:center;font-size:14.5px"><span style="font-weight:700;color:#1E5AA8">Événements</span><span style="color:#5A6879">Publié le [JJ mois AAAA]</span><span style="font-family:ui-monospace,monospace;font-size:12px;color:#7A5A12;background:#FDF3DE;padding:3px 8px;border-radius:4px">Article fictif</span></div>
+  <h1 style="margin:14px 0 0;font-family:'Source Serif 4',serif;font-weight:600;font-size:clamp(30px,4.4vw,46px);line-height:1.15;color:#12345A;text-wrap:balance">Lancement de la campagne nationale de maintenance préventive des établissements</h1>
+  <p style="margin:18px 0 0;font-size:clamp(18px,1.8vw,21px);line-height:1.6;color:#3A4A5E">Les équipes techniques du SNIESM débutent une série d'inspections des bâtiments scolaires avant la saison des pluies.</p>
+</article>
+<div style="max-width:1100px;margin:32px auto 0;padding:0 24px">
+  <div role="img" aria-label="Photo principale : équipe technique inspectant une toiture d'école" style="position:relative;overflow:hidden;aspect-ratio:16/8;border-radius:12px;background:#DCE3EB;display:flex;align-items:flex-end;padding:14px"><img src="https://images.unsplash.com/photo-1621905252507-b35492cc74b4?w=1800&q=80&auto=format&fit=crop" alt="" loading="lazy" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block"></div>
+</div>
+<div style="max-width:820px;margin:0 auto;padding:40px 24px 0;font-size:18px;line-height:1.8;color:#263445">
+  <p style="margin:0">La campagne couvre les établissements des huit régions administratives. Elle porte en priorité sur l'état des toitures, des systèmes d'évacuation des eaux pluviales et des installations électriques.</p>
+  <p style="margin:20px 0 0">Chaque visite donne lieu à une fiche d'inspection, transmise au service maintenance pour la programmation des interventions nécessaires.</p>
+  <h2 style="margin:36px 0 0;font-family:'Source Serif 4',serif;font-weight:600;font-size:26px;color:#12345A">Un dispositif coordonné avec les établissements</h2>
+  <p style="margin:14px 0 0">Les chefs d'établissement sont invités à désigner un référent maintenance et à signaler toute dégradation constatée.</p>
+  <h2 style="margin:40px 0 0;font-family:'Source Serif 4',serif;font-weight:600;font-size:26px;color:#12345A">Galerie</h2>
+  <div style="margin-top:16px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));gap:12px">
+    <sc-for list="{{ gallery }}" as="g" hint-placeholder-count="3">
+      <a href="Galerie.dc.html" aria-label="{{ g.alt }} — ouvrir la galerie" style="position:relative;overflow:hidden;display:block;aspect-ratio:4/3;border-radius:10px;background:#DCE3EB;transition:opacity .2s" style-hover="opacity:.8"><img src="{{ g.img }}" alt="" loading="lazy" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block"></a>
+    </sc-for>
+  </div>
+  <div style="margin-top:40px;padding-top:24px;border-top:1px solid #E1E6EC;display:flex;flex-wrap:wrap;align-items:center;gap:10px">
+    <span style="font-weight:700;font-size:15px;margin-right:6px">Partager</span>
+    <sc-for list="{{ shares }}" as="s" hint-placeholder-count="4">
+      <button type="button" onClick="{{ s.act }}" style="font:inherit;font-size:14.5px;font-weight:600;padding:9px 14px;border-radius:6px;border:1px solid #C4CDD8;background:#fff;color:#12345A;cursor:pointer" style-hover="background:#12345A;color:#fff;border-color:#12345A">{{ s.label }}</button>
+    </sc-for>
+    <sc-if value="{{ copied }}" hint-placeholder-val="{{ false }}"><span role="status" style="font-size:14px;color:#0F6638;font-weight:600">Lien copié</span></sc-if>
+  </div>
+</div>
+<section aria-labelledby="sim" style="max-width:1280px;margin:0 auto;padding:clamp(56px,7vw,88px) 24px">
+  <h2 id="sim" style="margin:0;font-family:'Source Serif 4',serif;font-weight:600;font-size:clamp(24px,2.8vw,32px);color:#12345A">Articles similaires</h2>
+  <div style="margin-top:24px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:28px">
+    <sc-for list="{{ related }}" as="a" hint-placeholder-count="3">
+      <a href="Article.dc.html" style="display:flex;flex-direction:column;gap:12px;text-decoration:none;color:#263445" style-hover="color:#263445">
+        <div role="img" aria-label="{{ a.alt }}" style="position:relative;overflow:hidden;aspect-ratio:3/2;border-radius:10px;background:#DCE3EB"><img src="{{ a.img }}" alt="" loading="lazy" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block"></div>
+        <span style="font-size:13.5px;font-weight:700;color:#1E5AA8">{{ a.cat }}</span>
+        <span style="font-weight:700;font-size:18px;line-height:1.35;color:#12345A">{{ a.title }}</span>
+      </a>
+    </sc-for>
+  </div>
+  <a href="Actualites.dc.html" style="display:inline-block;margin-top:28px;font-weight:700;text-decoration:none;color:#1E5AA8;padding:10px 0" style-hover="text-decoration:underline">← Toutes les actualités</a>
+</section>
+</main>
+<dc-import name="SiteFooter" hint-size="100%,560px"></dc-import>
+</x-dc>
+<script type="text/x-dc" data-dc-script>
+class Component extends DCLogic {
+  renderVals() {
+    const U=(id,w)=>'https://images.unsplash.com/photo-'+id+'?w='+(w||900)+'&q=80&auto=format&fit=crop';
+    const P={constr:['1504307651254-35680f356dfd','1541888946425-d81bb19240f5','1503387762-592deb58ef4e','1581092160562-40aa08e78837'],classe:['1497375638960-ca368c7231e4','1509062522246-3755977927d7','1542810634-71277d95dcbb','1529390079861-591de354faf5','1580582932707-520aed937b7b','1577896851231-70ef18881754'],equip:['1580582932707-520aed937b7b','1517694712202-14dd9538aa97','1531482615713-2afd69097998','1532094349884-543bc11b234d'],maint:['1621905252507-b35492cc74b4','1621905251189-08b45d6a269e','1504148455328-c376907d081c','1581244277943-fe4a9c777189','1558618666-fcd25c85cd64'],events:['1517048676732-d65bc937f952','1600880292203-757bb62b4baf','1521791136064-7986c2920216','1544531585-9847b68c8c86','1509099836639-18ba1795216d','1488521787991-ed7bbaae773c','1497486751825-1233686d5d80'],building:['1613896527026-f195d5c818ed','1524178232363-1fb2b075b655']};
+    const H=(s,pool)=>{let n=0;for(const c of String(s))n=(n*31+c.charCodeAt(0))>>>0;return U(pool[n%pool.length]);};
+    const v=this._rv(); const M=(v,U,P,H)=>{const g=['1621905252507-b35492cc74b4','1503387762-592deb58ef4e','1517048676732-d65bc937f952'];v.gallery=v.gallery.map((x,i)=>({...x,img:U(g[i])}));v.related=v.related.map(x=>({...x,img:H(x.title,P.events)}));}; M(v,U,P,H); return v;
+  }
+  state = { copied: false };
+  _rv() {
+    const url = encodeURIComponent(location.href), t = encodeURIComponent(document.title);
+    const open = u => () => window.open(u, '_blank', 'noopener');
+    return {
+      gallery: ['inspection de toiture','fiche d\u2019inspection','réunion avec la direction de l\u2019école'].map(x => ({ alt: 'Photo : ' + x })),
+      shares: [
+        { label: 'Facebook', act: open('https://www.facebook.com/sharer/sharer.php?u=' + url) },
+        { label: 'X', act: open('https://twitter.com/intent/tweet?url=' + url + '&text=' + t) },
+        { label: 'WhatsApp', act: open('https://wa.me/?text=' + t + '%20' + url) },
+        { label: 'Copier le lien', act: () => { navigator.clipboard && navigator.clipboard.writeText(location.href); this.setState({ copied: true }); setTimeout(() => this.setState({ copied: false }), 2000); } }
+      ],
+      copied: this.state.copied,
+      related: [['Atelier sur la maintenance préventive des bâtiments','Événements'],['Communiqué relatif au calendrier des inspections','Communiqués'],['Mission de suivi des chantiers de réhabilitation','Missions de terrain']].map(([title,cat]) => ({ title, cat, alt: 'Photo : ' + title }))
+    };
+  }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<meta name="design_doc_mode" content="canvas">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<style>body{margin:0;font-family:'IBM Plex Sans',sans-serif;background:#E9EDF2}a{color:inherit;text-decoration:none}a:hover{text-decoration:underline}</style>
+</helmet>
+<div style="padding:56px;display:flex;flex-direction:column;gap:48px">
+  <div>
+    <h1 style="margin:0;font-size:30px;font-weight:700;color:#12345A">Cartes de visite SNIESM</h1>
+    <p style="margin:6px 0 0;font-size:16px;color:#4A5A6E">Format 85 × 55 mm, recto commun, verso personnalisé. Affichage agrandi.</p>
+  </div>
+  <sc-for list="{{ people }}" as="p" hint-placeholder-count="3">
+    <div id="{{ p.id }}" style="display:flex;flex-direction:column;gap:14px">
+      <div style="display:flex;align-items:center;gap:10px"><span style="font-family:ui-monospace,monospace;font-size:13px;font-weight:700;padding:3px 8px;border-radius:4px;background:#12345A;color:#fff">{{ p.id }}</span><span style="font-size:17px;font-weight:600;color:#12345A">{{ p.nom }}</span></div>
+      <div style="display:flex;flex-wrap:wrap;gap:36px">
+        <div style="zoom:2.6;width:85mm;height:55mm;box-sizing:border-box;background:#fff;color:#263445;padding:5mm 5.5mm 0;display:flex;flex-direction:column;overflow:hidden;box-shadow:0 1mm 3mm rgba(18,52,90,.18)">
+          <div style="flex:1;display:grid;grid-template-columns:19mm 1fr;gap:3.5mm;align-items:center">
+            <img src="./assets/logo-mena-etfp.png" alt="Logo du MENA-ETFP" style="width:19mm;height:19mm;display:block">
+            <div style="display:flex;flex-direction:column;gap:2mm;padding-left:3.5mm;border-left:0.25mm solid #C9D3DF">
+              <div style="font-size:5.4pt;line-height:1.35;font-weight:500;color:#263445;text-wrap:pretty">Ministère de l'Éducation Nationale, de l'Alphabétisation, de l'Enseignement Technique et de la Formation Professionnelle</div>
+              <img src="./assets/sniesm-sigle.svg" alt="SNIESM" style="width:27mm;height:auto;display:block">
+              <div style="font-size:5.6pt;line-height:1.35;font-weight:600;color:#12345A;text-wrap:pretty">Service National des Infrastructures, Equipements Scolaires et Maintenance</div>
+            </div>
+          </div>
+          <div style="margin:0 -5.5mm;height:3.2mm;display:flex"><span style="flex:1;background:#12345A"></span><span style="width:14mm;background:#16834A"></span></div>
+        </div>
+        <div style="zoom:2.6;width:85mm;height:55mm;box-sizing:border-box;background:#12345A;color:#fff;padding:6mm 6.5mm;display:flex;flex-direction:column;justify-content:space-between;position:relative;overflow:hidden;box-shadow:0 1mm 3mm rgba(18,52,90,.25)">
+          <span style="position:absolute;left:0;top:0;bottom:0;width:1.4mm;background:#16834A"></span>
+          <div>
+            <div style="font-size:13pt;font-weight:700;line-height:1.1">{{ p.nom }}</div>
+            <sc-if value="{{ p.hasProf }}" hint-placeholder-val="{{ true }}"><div style="font-size:6.5pt;font-weight:600;letter-spacing:0.26em;text-transform:uppercase;color:#C9D5E3;margin-top:1.4mm">{{ p.profession }}</div></sc-if>
+            <div style="font-size:7pt;font-weight:500;line-height:1.3;color:#fff;margin-top:1.8mm;padding-top:1.8mm;border-top:0.25mm solid #3A5A80">{{ p.fonction }}</div>
+          </div>
+          <div style="display:grid;grid-template-columns:auto 1fr;gap:1.3mm 3mm;font-size:7pt;line-height:1.3;align-items:baseline">
+            <span style="font-size:5.2pt;font-weight:600;letter-spacing:0.16em;text-transform:uppercase;color:#8FB3DE">Tél.</span><span>{{ p.telephone }}</span>
+            <sc-if value="{{ p.hasEmail }}" hint-placeholder-val="{{ true }}"><span style="font-size:5.2pt;font-weight:600;letter-spacing:0.16em;text-transform:uppercase;color:#8FB3DE">E-mail</span><a href="{{ p.mailto }}">{{ p.email }}</a></sc-if>
+            <span style="font-size:5.2pt;font-weight:600;letter-spacing:0.16em;text-transform:uppercase;color:#8FB3DE">Adresse</span><span>{{ p.adresse }}</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </sc-for>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script>
+class Component extends DCLogic {
+  renderVals() {
+    const P = [
+      { id: 'A', nom: 'Mamoudou Aminata Camara', profession: '', fonction: 'Directeur Général', telephone: '+224 622 78 43 22', email: '' },
+      { id: 'B', nom: 'Mamadou Alpha Doumbouya', profession: '', fonction: 'Directeur Général Adjoint', telephone: '+224 622 62 86 79', email: '' },
+      { id: 'C', nom: 'Cheick Mohamed Camara', profession: 'Architecte', fonction: 'Chef de département Planification et Opérations', telephone: '+224 622 12 91 56', email: 'cheickmohamed88@gmail.com' }
+    ];
+    return { people: P.map(p => ({ ...p, adresse: 'Conakry, Guinée', hasProf: !!p.profession, hasEmail: !!p.email, mailto: 'mailto:' + p.email })) };
+  }
+}
+</script>
+</body>
+</html>

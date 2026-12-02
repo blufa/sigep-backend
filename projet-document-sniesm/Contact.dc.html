@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<title>Contact — SNIESM</title>
+<link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,500;8..60,600;8..60,700&display=swap" rel="stylesheet">
+<style>body{margin:0;font-family:'Source Sans 3',system-ui,sans-serif;color:#263445;background:#fff}a{color:#1E5AA8}a:hover{color:#12345A}*{box-sizing:border-box}:focus-visible{outline:3px solid #F2B544;outline-offset:2px}</style>
+</helmet>
+<dc-import name="SiteHeader" current="contact" hint-size="100%,124px"></dc-import>
+<main style="font-family:'Source Sans 3',system-ui,sans-serif;overflow-x:hidden">
+<dc-import name="PageHero" eyebrow="Contact" title="Contacter le SNIESM" intro="Pour toute demande d'information, signalement de besoin ou proposition de partenariat, utilisez le formulaire ci-dessous." trail="{{ trail }}" hint-size="100%,300px"></dc-import>
+<section style="max-width:1280px;margin:0 auto;padding:clamp(40px,5vw,64px) 24px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:40px;align-items:start">
+  <div style="display:flex;flex-direction:column;gap:16px">
+    <h2 style="margin:0;font-family:'Source Serif 4',serif;font-weight:600;font-size:28px;color:#12345A">Coordonnées</h2>
+    <sc-for list="{{ coords }}" as="c" hint-placeholder-count="4">
+      <div style="padding:18px 20px;border:1px solid #E1E6EC;border-radius:10px"><div style="font-size:13px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#16834A">{{ c.k }}</div><div style="margin-top:6px;font-family:ui-monospace,monospace;font-size:14px;color:#263445">{{ c.v }}</div></div>
+    </sc-for>
+    <div role="img" aria-label="Carte de localisation — à intégrer" style="aspect-ratio:4/3;border-radius:10px;background:repeating-linear-gradient(135deg,#E4E9EF 0 12px,#EDF1F5 12px 24px);display:grid;place-items:center;text-align:center;padding:16px"><span style="font-family:ui-monospace,monospace;font-size:12.5px;color:#5A6879">[carte de localisation — à intégrer<br>lorsque l'adresse officielle sera disponible]</span></div>
+  </div>
+  <div style="grid-column:span 2;min-width:0;border:1px solid #E1E6EC;border-radius:14px;padding:clamp(24px,4vw,40px);background:#fff">
+    <sc-if value="{{ sent }}" hint-placeholder-val="{{ false }}">
+      <div role="status" style="padding:28px;border-radius:10px;background:#E3F3EA;color:#0F4F2C">
+        <h2 style="margin:0;font-size:22px">Message envoyé</h2>
+        <p style="margin:8px 0 0;font-size:16.5px;line-height:1.6">Merci, votre message a bien été transmis (démonstration). Une réponse vous sera adressée à l'adresse indiquée.</p>
+        <button type="button" onClick="{{ again }}" style="margin-top:16px;font:inherit;font-weight:600;padding:11px 18px;border-radius:6px;border:1px solid #16834A;background:#fff;color:#0F6638;cursor:pointer" style-hover="background:#16834A;color:#fff">Envoyer un autre message</button>
+      </div>
+    </sc-if>
+    <sc-if value="{{ showForm }}" hint-placeholder-val="{{ true }}">
+      <form onSubmit="{{ submit }}" noValidate="{{ true }}" style="display:flex;flex-direction:column;gap:20px">
+        <h2 style="margin:0;font-family:'Source Serif 4',serif;font-weight:600;font-size:28px;color:#12345A">Formulaire de contact</h2>
+        <p style="margin:0;font-size:14.5px;color:#5A6879">Les champs marqués * sont obligatoires.</p>
+        <sc-if value="{{ hasErr }}" hint-placeholder-val="{{ false }}"><div role="alert" style="padding:14px 16px;border-radius:8px;background:#FBE9E9;color:#8A1F1F;font-size:15.5px;font-weight:600">Veuillez corriger les champs signalés.</div></sc-if>
+        <label style="display:flex;flex-direction:column;gap:6px;font-size:15px;font-weight:600">Sujet du message *
+          <select value="{{ v.sujet }}" onChange="{{ on.sujet }}" aria-invalid="{{ e.sujetB }}" style="font:inherit;font-weight:400;font-size:16px;padding:13px 12px;border-radius:6px;background:#fff;color:#263445;border:1.5px solid {{ e.sujetC }}">
+            <sc-for list="{{ subjects }}" as="o" hint-placeholder-count="5"><option value="{{ o.v }}">{{ o.l }}</option></sc-for>
+          </select>
+          <span style="font-weight:400;font-size:14px;color:#A12626">{{ e.sujet }}</span>
+        </label>
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:20px">
+          <label style="display:flex;flex-direction:column;gap:6px;font-size:15px;font-weight:600">Nom et prénom *
+            <input type="text" autoComplete="name" value="{{ v.nom }}" onInput="{{ on.nom }}" aria-invalid="{{ e.nomB }}" style="font:inherit;font-weight:400;font-size:16px;padding:13px 12px;border-radius:6px;color:#263445;border:1.5px solid {{ e.nomC }}" style-focus="outline:3px solid #CFE0F5;outline-offset:0">
+            <span style="font-weight:400;font-size:14px;color:#A12626">{{ e.nom }}</span>
+          </label>
+          <label style="display:flex;flex-direction:column;gap:6px;font-size:15px;font-weight:600">Adresse e-mail *
+            <input type="email" autoComplete="email" value="{{ v.email }}" onInput="{{ on.email }}" aria-invalid="{{ e.emailB }}" style="font:inherit;font-weight:400;font-size:16px;padding:13px 12px;border-radius:6px;color:#263445;border:1.5px solid {{ e.emailC }}" style-focus="outline:3px solid #CFE0F5;outline-offset:0">
+            <span style="font-weight:400;font-size:14px;color:#A12626">{{ e.email }}</span>
+          </label>
+        </div>
+        <label style="display:flex;flex-direction:column;gap:6px;font-size:15px;font-weight:600">Téléphone
+          <input type="tel" autoComplete="tel" value="{{ v.tel }}" onInput="{{ on.tel }}" placeholder="+224 …" style="font:inherit;font-weight:400;font-size:16px;padding:13px 12px;border-radius:6px;color:#263445;border:1.5px solid #C4CDD8;max-width:320px" style-focus="outline:3px solid #CFE0F5;outline-offset:0">
+        </label>
+        <label style="display:flex;flex-direction:column;gap:6px;font-size:15px;font-weight:600">Message *
+          <textarea rows="6" value="{{ v.msg }}" onInput="{{ on.msg }}" aria-invalid="{{ e.msgB }}" style="font:inherit;font-weight:400;font-size:16px;padding:13px 12px;border-radius:6px;color:#263445;resize:vertical;border:1.5px solid {{ e.msgC }}" style-focus="outline:3px solid #CFE0F5;outline-offset:0"></textarea>
+          <span style="font-weight:400;font-size:14px;color:#A12626">{{ e.msg }}</span>
+        </label>
+        <button type="submit" style="align-self:flex-start;font:inherit;font-weight:700;font-size:16px;padding:15px 30px;border-radius:6px;border:0;background:#1E5AA8;color:#fff;cursor:pointer;transition:background .2s" style-hover="background:#12345A">Envoyer le message</button>
+      </form>
+    </sc-if>
+  </div>
+</section>
+<section style="background:#F4F6F8">
+  <div style="max-width:1280px;margin:0 auto;padding:clamp(40px,5vw,64px) 24px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:24px">
+    <div id="mentions" style="scroll-margin-top:140px"><h2 style="margin:0;font-size:19px;color:#12345A">Mentions légales</h2><p style="margin:8px 0 0;font-size:15.5px;line-height:1.6;color:#4A5A6E">Éditeur, directeur de publication et hébergeur à renseigner.</p></div>
+    <div id="confidentialite" style="scroll-margin-top:140px"><h2 style="margin:0;font-size:19px;color:#12345A">Politique de confidentialité</h2><p style="margin:8px 0 0;font-size:15.5px;line-height:1.6;color:#4A5A6E">Les données du formulaire servent uniquement au traitement de votre demande. Texte complet à valider.</p></div>
+    <div id="conditions" style="scroll-margin-top:140px"><h2 style="margin:0;font-size:19px;color:#12345A">Conditions d'utilisation</h2><p style="margin:8px 0 0;font-size:15.5px;line-height:1.6;color:#4A5A6E">Conditions d'utilisation du site à rédiger et valider par le service juridique.</p></div>
+  </div>
+</section>
+</main>
+<dc-import name="SiteFooter" hint-size="100%,560px"></dc-import>
+</x-dc>
+<script type="text/x-dc" data-dc-script>
+class Component extends DCLogic {
+  state = { v: { sujet: '', nom: '', email: '', tel: '', msg: '' }, tried: false, sent: false };
+  _errs(v) {
+    const e = {};
+    if (!v.sujet) e.sujet = 'Choisissez un sujet.';
+    if (v.nom.trim().length < 2) e.nom = 'Indiquez votre nom et prénom.';
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v.email.trim())) e.email = 'Saisissez une adresse e-mail valide.';
+    if (v.msg.trim().length < 10) e.msg = 'Votre message doit contenir au moins 10 caractères.';
+    return e;
+  }
+  renderVals() {
+    const v = this.state.v, raw = this.state.tried ? this._errs(v) : {};
+    const e = {};
+    ['sujet','nom','email','msg'].forEach(k => { e[k] = raw[k] || ''; e[k + 'B'] = !!raw[k]; e[k + 'C'] = raw[k] ? '#C23B3B' : '#C4CDD8'; });
+    const on = {};
+    Object.keys(v).forEach(k => { on[k] = ev => { const val = ev.target.value; this.setState(s => ({ v: { ...s.v, [k]: val } })); }; });
+    return {
+      trail: [{ label: 'Contact' }],
+      coords: [['Adresse','[Adresse physique à compléter]'],['Téléphone','[Numéro officiel à compléter]'],['E-mail','[Adresse e-mail officielle à compléter]'],['Horaires','[Horaires d\u2019ouverture à compléter]']].map(([k,val]) => ({ k, v: val })),
+      subjects: [['','Sélectionnez un sujet'],['info','Demande d\u2019information'],['signal','Signalement d\u2019un besoin de maintenance'],['projet','Question sur un projet'],['partenariat','Proposition de partenariat'],['autre','Autre']].map(([val,l]) => ({ v: val, l })),
+      v, on, e, hasErr: Object.keys(raw).length > 0,
+      sent: this.state.sent, showForm: !this.state.sent,
+      submit: ev => { ev.preventDefault(); if (Object.keys(this._errs(v)).length) this.setState({ tried: true }); else this.setState({ sent: true }); },
+      again: () => this.setState({ sent: false, tried: false, v: { sujet: '', nom: '', email: '', tel: '', msg: '' } })
+    };
+  }
+}
+</script>
+</body>
+</html>
