@@ -12,6 +12,7 @@ import gn.departement.sigep.common.PageResponse;
 import gn.departement.sigep.common.TenantContext;
 import gn.departement.sigep.common.exception.BusinessRuleException;
 import gn.departement.sigep.common.exception.NotFoundException;
+import gn.departement.sigep.leaves.application.port.in.LeaveUseCases;
 import gn.departement.sigep.missions.application.port.in.MissionUseCases;
 import gn.departement.sigep.platform.application.port.in.TenantSettingsUseCases;
 import gn.departement.sigep.platform.domain.Tenant;
@@ -57,6 +58,7 @@ public class AttendanceService implements AttendanceUseCases {
     private final TenantSettingsUseCases tenantSettingsUseCases;
     private final MonthlyAttendanceReportRenderer reportRenderer;
     private final MissionUseCases missionUseCases;
+    private final LeaveUseCases leaveUseCases;
 
     public AttendanceService(
             AttendanceRepository attendanceRepository,
@@ -65,7 +67,8 @@ public class AttendanceService implements AttendanceUseCases {
             PositionRepository positionRepository,
             TenantSettingsUseCases tenantSettingsUseCases,
             MonthlyAttendanceReportRenderer reportRenderer,
-            MissionUseCases missionUseCases) {
+            MissionUseCases missionUseCases,
+            LeaveUseCases leaveUseCases) {
         this.attendanceRepository = attendanceRepository;
         this.badgeUseCases = badgeUseCases;
         this.employeeRepository = employeeRepository;
@@ -73,6 +76,7 @@ public class AttendanceService implements AttendanceUseCases {
         this.tenantSettingsUseCases = tenantSettingsUseCases;
         this.reportRenderer = reportRenderer;
         this.missionUseCases = missionUseCases;
+        this.leaveUseCases = leaveUseCases;
     }
 
     @Override
@@ -150,9 +154,16 @@ public class AttendanceService implements AttendanceUseCases {
             Instant firstEntree = null;
             Instant lastSortie = null;
             if (punches == null || punches.isEmpty()) {
-                // Un employé en mission officielle ce jour-là ne doit pas être compté absent (ni
-                // déclencher la notification SMS d'absence, voir AbsenceSmsNotificationScheduler).
-                status = missionUseCases.isOnMission(employeeId, day) ? DailyStatus.EN_MISSION : DailyStatus.ABSENT;
+                // Un employé en mission officielle ou en congé approuvé ce jour-là ne doit pas être
+                // compté absent (ni déclencher la notification SMS d'absence, voir
+                // AbsenceSmsNotificationScheduler).
+                if (leaveUseCases.isOnApprovedLeave(employeeId, day)) {
+                    status = DailyStatus.EN_CONGE;
+                } else if (missionUseCases.isOnMission(employeeId, day)) {
+                    status = DailyStatus.EN_MISSION;
+                } else {
+                    status = DailyStatus.ABSENT;
+                }
             } else {
                 firstEntree = punches.stream()
                         .filter(p -> p.direction() == Direction.ENTREE)
@@ -260,10 +271,15 @@ public class AttendanceService implements AttendanceUseCases {
         long onMissionToday = activeEmployeeIds.stream()
                 .filter(id -> !arrivedToday.contains(id) && missionUseCases.isOnMission(id, today))
                 .count();
-        long absentToday = activeEmployeeIds.size() - arrivedToday.size() - onMissionToday;
+        long onLeaveToday = activeEmployeeIds.stream()
+                .filter(id -> !arrivedToday.contains(id) && !missionUseCases.isOnMission(id, today)
+                        && leaveUseCases.isOnApprovedLeave(id, today))
+                .count();
+        long absentToday = activeEmployeeIds.size() - arrivedToday.size() - onMissionToday - onLeaveToday;
 
         return new AttendanceSummary(
-                presentToday, activeEmployeeIds.size(), onTimeToday, lateToday, absentToday, earlyDepartureToday, onMissionToday);
+                presentToday, activeEmployeeIds.size(), onTimeToday, lateToday, absentToday, earlyDepartureToday,
+                onMissionToday, onLeaveToday);
     }
 
     @Override
@@ -343,13 +359,16 @@ public class AttendanceService implements AttendanceUseCases {
         int lateDays = 0;
         int absentDays = 0;
         int missionDays = 0;
+        int leaveDays = 0;
         int earlyDepartureDays = 0;
         double totalHours = 0;
 
         for (LocalDate day : ctx.workingDays()) {
             List<AttendancePunch> dayPunches = punchesByDay.get(day);
             if (dayPunches == null || dayPunches.isEmpty()) {
-                if (missionUseCases.isOnMission(employee.id(), day)) {
+                if (leaveUseCases.isOnApprovedLeave(employee.id(), day)) {
+                    leaveDays++;
+                } else if (missionUseCases.isOnMission(employee.id(), day)) {
                     missionDays++;
                 } else {
                     absentDays++;
@@ -382,7 +401,7 @@ public class AttendanceService implements AttendanceUseCases {
 
         return new MonthlyAttendanceReportRenderer.MonthlyReportRow(
                 employee.matricule(), fullName(employee), employee.hierarchie(), positionTitle,
-                ctx.workingDays().size(), presentDays, lateDays, absentDays, missionDays, earlyDepartureDays, totalHours);
+                ctx.workingDays().size(), presentDays, lateDays, absentDays, missionDays, leaveDays, earlyDepartureDays, totalHours);
     }
 
     private AttendanceEntry toEntry(AttendancePunch punch, Map<Long, Employee> cache, boolean hasPhoto) {

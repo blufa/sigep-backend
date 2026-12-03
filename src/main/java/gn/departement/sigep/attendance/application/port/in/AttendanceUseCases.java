@@ -49,7 +49,7 @@ public interface AttendanceUseCases {
      * @param statusFilter {@code null} pour ne pas filtrer (tous statuts confondus). */
     PageResponse<DailyStatusEntry> dailyStatus(LocalDate day, DailyStatus statusFilter, Pageable pageable);
 
-    enum DailyStatus { PRESENT, ABSENT, RETARD, EN_MISSION }
+    enum DailyStatus { PRESENT, ABSENT, RETARD, EN_MISSION, EN_CONGE }
 
     record DailyStatusEntry(
             Long employeeId,
@@ -93,7 +93,8 @@ public interface AttendanceUseCases {
             long lateToday,
             long absentToday,
             long earlyDepartureToday,
-            long onMissionToday
+            long onMissionToday,
+            long onLeaveToday
     ) {
     }
 }
