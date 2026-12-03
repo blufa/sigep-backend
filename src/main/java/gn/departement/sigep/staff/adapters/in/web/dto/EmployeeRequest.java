@@ -16,6 +16,7 @@ public record EmployeeRequest(
         String city,
         String email,
         String profession,
-        boolean active
+        boolean active,
+        boolean absenceSmsExcluded
 ) {
 }

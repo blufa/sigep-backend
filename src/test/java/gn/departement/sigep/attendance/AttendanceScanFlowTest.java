@@ -98,7 +98,8 @@ class AttendanceScanFlowTest {
                                 "genre", "HOMME",
                                 "positionId", positionId,
                                 "phone", "620000000",
-                                "active", true))))
+                                "active", true,
+                                "absenceSmsExcluded", false))))
                 .andExpect(status().isOk())
                 .andReturn();
         return objectMapper.readTree(result.getResponse().getContentAsString()).get("id").asLong();

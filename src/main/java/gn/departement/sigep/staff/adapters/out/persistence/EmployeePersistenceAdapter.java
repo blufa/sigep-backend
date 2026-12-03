@@ -42,6 +42,7 @@ class EmployeePersistenceAdapter implements EmployeeRepository {
         entity.setCity(employee.city());
         entity.setEmail(employee.email());
         entity.setProfession(employee.profession());
+        entity.setAbsenceSmsExcluded(employee.absenceSmsExcluded());
         entity.setActive(employee.active());
         entity.setCreatedAt(employee.createdAt());
         entity.setUpdatedAt(employee.updatedAt());

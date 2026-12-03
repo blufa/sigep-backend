@@ -20,6 +20,10 @@ public record Employee(
         /** Titre professionnel/académique (ex. "Architecte", "Ingénieur") — distinct du poste/fonction
          * occupé au service (voir {@code positionId}), affiché sur la carte de visite. */
         String profession,
+        /** {@code true} pour les agents que le DG a choisi d'exclure du SMS automatique d'absence
+         * (ex. agents de terrain régulièrement hors du bureau, pour qui cette notification n'a pas
+         * de sens) — voir {@code AbsenceSmsNotificationScheduler}. */
+        boolean absenceSmsExcluded,
         boolean active,
         Instant createdAt,
         Instant updatedAt

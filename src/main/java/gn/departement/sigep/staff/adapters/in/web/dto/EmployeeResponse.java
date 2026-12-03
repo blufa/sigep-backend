@@ -16,7 +16,8 @@ public record EmployeeResponse(
         String city,
         String email,
         String profession,
-        boolean active
+        boolean active,
+        boolean absenceSmsExcluded
 ) {
 
     public static EmployeeResponse from(Employee employee) {
@@ -33,7 +34,8 @@ public record EmployeeResponse(
                 employee.city(),
                 employee.email(),
                 employee.profession(),
-                employee.active()
+                employee.active(),
+                employee.absenceSmsExcluded()
         );
     }
 }

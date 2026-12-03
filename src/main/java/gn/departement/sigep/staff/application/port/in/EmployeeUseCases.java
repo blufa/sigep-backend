@@ -56,7 +56,10 @@ public interface EmployeeUseCases {
             String city,
             String email,
             String profession,
-            boolean active
+            boolean active,
+            /** {@code true} pour exclure l'employé du SMS automatique d'absence — voir
+             * {@code AbsenceSmsNotificationScheduler} (ex. agent de terrain régulièrement hors bureau). */
+            boolean absenceSmsExcluded
     ) {
     }
 }

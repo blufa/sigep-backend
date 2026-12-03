@@ -60,6 +60,9 @@ class EmployeeJpaEntity {
 
     private String profession;
 
+    @Column(name = "absence_sms_excluded", nullable = false)
+    private Boolean absenceSmsExcluded = false;
+
     @Column(nullable = false)
     private Boolean active = true;
 
