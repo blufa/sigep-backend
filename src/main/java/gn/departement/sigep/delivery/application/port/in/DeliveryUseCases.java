@@ -47,6 +47,10 @@ public interface DeliveryUseCases {
 
     record DeliveryView(
             Long id,
+            /** Numéro affiché sur le bon et les étiquettes, format {@code <code tenant>-<année>-<id>}
+             * (ex. "SNIESM-2026-7") — le code vient de {@code Tenant#code()}, pas figé sur SNIESM :
+             * chaque service garde sa propre numérotation. */
+            String numero,
             Long warehouseId,
             String warehouseName,
             String destinationName,

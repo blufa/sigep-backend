@@ -28,6 +28,7 @@ import org.springframework.stereotype.Service;
 import java.security.SecureRandom;
 import java.time.Instant;
 import java.time.LocalDate;
+import java.time.ZoneId;
 import java.util.Base64;
 import java.util.List;
 import java.util.Map;
@@ -208,12 +209,20 @@ public class DeliveryService implements DeliveryUseCases {
                 .toList();
         Tenant organization = tenantSettingsUseCases.getCurrent();
         return new DeliveryView(
-                delivery.id(), delivery.warehouseId(), warehouse != null ? warehouse.name() : "Entrepôt supprimé",
+                delivery.id(), numero(organization, delivery), delivery.warehouseId(),
+                warehouse != null ? warehouse.name() : "Entrepôt supprimé",
                 delivery.destinationName(), delivery.destinationContact(), delivery.destinationPhone(), delivery.status(),
                 delivery.confirmationToken(), publicFrontendBaseUrl + "/deliveries/confirm/" + delivery.confirmationToken(),
                 delivery.signatureReceptionnaire(), delivery.recipientName(), delivery.discrepancyNote(),
                 delivery.packageCount(), organization.ministryName(), organization.serviceName(),
                 lineViews, delivery.createdAt(), delivery.confirmedAt());
+    }
+
+    /** {@code <code tenant>-<année>-<id sur 4 chiffres>} (ex. "SNIESM-2026-0001") — le code vient de
+     * {@code Tenant#code()}, jamais figé sur "SNIESM" : chaque service garde sa propre numérotation. */
+    private String numero(Tenant organization, Delivery delivery) {
+        int year = java.time.ZonedDateTime.ofInstant(delivery.createdAt(), ZoneId.of("Africa/Conakry")).getYear();
+        return organization.code() + "-" + year + "-" + String.format("%04d", delivery.id());
     }
 
     private String generateToken() {

@@ -169,7 +169,7 @@ public class DeliveryPdfGenerator implements DeliveryPdfRenderer {
         Paragraph title = new Paragraph("BON DE LIVRAISON", FontFactory.getFont(FontFactory.HELVETICA_BOLD, 17f, NAVY));
         title.setAlignment(Element.ALIGN_RIGHT);
         titleCell.addElement(title);
-        Paragraph number = new Paragraph("N° " + view.id(), FontFactory.getFont(FontFactory.HELVETICA_BOLD, 12f, RED));
+        Paragraph number = new Paragraph("N° " + view.numero(), FontFactory.getFont(FontFactory.HELVETICA_BOLD, 12f, RED));
         number.setAlignment(Element.ALIGN_RIGHT);
         titleCell.addElement(number);
         table.addCell(titleCell);
@@ -309,7 +309,7 @@ public class DeliveryPdfGenerator implements DeliveryPdfRenderer {
         PdfPTable line = new PdfPTable(2);
         line.setWidthPercentage(100);
         String serviceLabel = orDefault(view.serviceName(), DEFAULT_SERVICE_NAME);
-        PdfPCell left = new PdfPCell(new Phrase(serviceLabel + " · Bon de livraison N° " + view.id(), FontFactory.getFont(FontFactory.HELVETICA, 8.5f, MUTED)));
+        PdfPCell left = new PdfPCell(new Phrase(serviceLabel + " · Bon de livraison N° " + view.numero(), FontFactory.getFont(FontFactory.HELVETICA, 8.5f, MUTED)));
         left.setBorder(Rectangle.NO_BORDER);
         line.addCell(left);
         PdfPCell right = new PdfPCell(new Phrase("Page 1", FontFactory.getFont(FontFactory.HELVETICA, 8.5f, MUTED)));
@@ -397,7 +397,7 @@ public class DeliveryPdfGenerator implements DeliveryPdfRenderer {
         textCell.setPadding(8f);
         textCell.setVerticalAlignment(Element.ALIGN_MIDDLE);
 
-        textCell.addElement(labeled("BON DE LIVRAISON", "N° " + view.id(), 12f, NAVY));
+        textCell.addElement(labeled("BON DE LIVRAISON", "N° " + view.numero(), 12f, NAVY));
         textCell.addElement(labeled("ARTICLE", articleSummary(view.lines()), 9f, INK));
         textCell.addElement(labeled("DESTINATION", view.destinationName(), 8.5f, INK));
         Paragraph colisLine = new Paragraph();

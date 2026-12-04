@@ -8,6 +8,7 @@ import java.util.List;
 
 public record DeliveryResponse(
         Long id,
+        String numero,
         Long warehouseId,
         String warehouseName,
         String destinationName,
@@ -27,7 +28,7 @@ public record DeliveryResponse(
 
     public static DeliveryResponse from(DeliveryView view) {
         return new DeliveryResponse(
-                view.id(), view.warehouseId(), view.warehouseName(), view.destinationName(), view.destinationContact(),
+                view.id(), view.numero(), view.warehouseId(), view.warehouseName(), view.destinationName(), view.destinationContact(),
                 view.destinationPhone(), view.status(), view.confirmationToken(), view.publicUrl(),
                 view.signatureReceptionnaire(), view.recipientName(), view.discrepancyNote(), view.packageCount(),
                 view.lines().stream().map(DeliveryLineResponse::from).toList(), view.createdAt(), view.confirmedAt());
