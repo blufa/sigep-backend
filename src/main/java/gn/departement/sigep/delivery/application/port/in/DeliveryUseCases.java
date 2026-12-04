@@ -30,7 +30,8 @@ public interface DeliveryUseCases {
 
     record CreateDeliveryCommand(
             Long warehouseId, String destinationName, String destinationContact, String destinationPhone,
-            List<LineCommand> lines) {
+            /** Nombre de colis physiques — {@code null} ou {@code < 1} traité comme 1. */
+            Integer packageCount, List<LineCommand> lines) {
     }
 
     record LineCommand(Long itemId, int quantityShipped) {
@@ -59,6 +60,7 @@ public interface DeliveryUseCases {
             String signatureReceptionnaire,
             String recipientName,
             String discrepancyNote,
+            int packageCount,
             List<LineView> lines,
             Instant createdAt,
             Instant confirmedAt

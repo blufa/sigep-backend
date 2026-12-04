@@ -19,6 +19,7 @@ public record DeliveryResponse(
         String signatureReceptionnaire,
         String recipientName,
         String discrepancyNote,
+        int packageCount,
         List<DeliveryLineResponse> lines,
         Instant createdAt,
         Instant confirmedAt
@@ -28,7 +29,7 @@ public record DeliveryResponse(
         return new DeliveryResponse(
                 view.id(), view.warehouseId(), view.warehouseName(), view.destinationName(), view.destinationContact(),
                 view.destinationPhone(), view.status(), view.confirmationToken(), view.publicUrl(),
-                view.signatureReceptionnaire(), view.recipientName(), view.discrepancyNote(),
+                view.signatureReceptionnaire(), view.recipientName(), view.discrepancyNote(), view.packageCount(),
                 view.lines().stream().map(DeliveryLineResponse::from).toList(), view.createdAt(), view.confirmedAt());
     }
 }

@@ -70,10 +70,11 @@ public class DeliveryService implements DeliveryUseCases {
                 })
                 .toList();
 
+        int packageCount = command.packageCount() != null && command.packageCount() > 0 ? command.packageCount() : 1;
         Delivery delivery = new Delivery(
                 null, TenantContext.get(), command.warehouseId(), command.destinationName(), command.destinationContact(),
-                command.destinationPhone(), DeliveryStatus.EN_TRANSIT, generateToken(), null, null, null, lines,
-                Instant.now(), null);
+                command.destinationPhone(), DeliveryStatus.EN_TRANSIT, generateToken(), null, null, null, packageCount,
+                lines, Instant.now(), null);
         Delivery saved = repository.save(delivery);
 
         LocalDate today = LocalDate.now();
@@ -145,8 +146,8 @@ public class DeliveryService implements DeliveryUseCases {
                     delivery.id(), delivery.tenantId(), delivery.warehouseId(), delivery.destinationName(),
                     delivery.destinationContact(), delivery.destinationPhone(),
                     hasDiscrepancy ? DeliveryStatus.ECART_SIGNALE : DeliveryStatus.CONFIRMEE, delivery.confirmationToken(),
-                    command.signatureReceptionnaire(), command.recipientName(), command.discrepancyNote(), updatedLines,
-                    delivery.createdAt(), Instant.now());
+                    command.signatureReceptionnaire(), command.recipientName(), command.discrepancyNote(),
+                    delivery.packageCount(), updatedLines, delivery.createdAt(), Instant.now());
             return toView(repository.save(updated));
         } finally {
             TenantContext.clear();
@@ -180,8 +181,8 @@ public class DeliveryService implements DeliveryUseCases {
                 delivery.id(), delivery.warehouseId(), warehouse != null ? warehouse.name() : "Entrepôt supprimé",
                 delivery.destinationName(), delivery.destinationContact(), delivery.destinationPhone(), delivery.status(),
                 delivery.confirmationToken(), publicFrontendBaseUrl + "/deliveries/confirm/" + delivery.confirmationToken(),
-                delivery.signatureReceptionnaire(), delivery.recipientName(), delivery.discrepancyNote(), lineViews,
-                delivery.createdAt(), delivery.confirmedAt());
+                delivery.signatureReceptionnaire(), delivery.recipientName(), delivery.discrepancyNote(),
+                delivery.packageCount(), lineViews, delivery.createdAt(), delivery.confirmedAt());
     }
 
     private String generateToken() {

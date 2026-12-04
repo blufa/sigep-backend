@@ -12,6 +12,7 @@ public record DeliveryRequest(
         @NotBlank(message = "La destination est requise") String destinationName,
         String destinationContact,
         String destinationPhone,
+        Integer packageCount,
         @NotEmpty(message = "Au moins une ligne est requise") @Valid List<DeliveryLineRequest> lines
 ) {
 }

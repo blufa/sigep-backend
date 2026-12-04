@@ -50,7 +50,7 @@ public class DeliveryController {
                 .toList();
         return DeliveryResponse.from(useCases.create(new DeliveryUseCases.CreateDeliveryCommand(
                 request.warehouseId(), request.destinationName(), request.destinationContact(),
-                request.destinationPhone(), lines)));
+                request.destinationPhone(), request.packageCount(), lines)));
     }
 
     @GetMapping("/{id}/pdf")

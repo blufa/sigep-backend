@@ -61,6 +61,9 @@ class DeliveryJpaEntity {
     @Column(name = "discrepancy_note", columnDefinition = "TEXT")
     private String discrepancyNote;
 
+    @Column(name = "package_count", nullable = false)
+    private Integer packageCount = 1;
+
     @Column(name = "created_at", nullable = false)
     private Instant createdAt;
 

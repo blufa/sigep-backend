@@ -63,7 +63,7 @@ class DeliveryPersistenceAdapter implements DeliveryRepository {
         return new Delivery(
                 delivery.id(), delivery.tenantId(), delivery.warehouseId(), delivery.destinationName(),
                 delivery.destinationContact(), delivery.destinationPhone(), delivery.status(), delivery.confirmationToken(),
-                delivery.signatureReceptionnaire(), delivery.recipientName(), delivery.discrepancyNote(), lines,
-                delivery.createdAt(), delivery.confirmedAt());
+                delivery.signatureReceptionnaire(), delivery.recipientName(), delivery.discrepancyNote(),
+                delivery.packageCount(), lines, delivery.createdAt(), delivery.confirmedAt());
     }
 }

@@ -19,6 +19,10 @@ public record Delivery(
         String signatureReceptionnaire,
         String recipientName,
         String discrepancyNote,
+        /** Nombre de colis physiques composant l'expédition — une étiquette QR par colis est
+         * imprimée en fin de bon, pour coller sur chaque paquet et permettre de vérifier à l'arrivée
+         * qu'aucun colis n'a disparu en route. */
+        int packageCount,
         List<DeliveryLine> lines,
         Instant createdAt,
         Instant confirmedAt
