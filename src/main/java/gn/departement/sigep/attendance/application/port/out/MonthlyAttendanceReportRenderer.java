@@ -29,6 +29,9 @@ public interface MonthlyAttendanceReportRenderer {
             /** Jours ouvrés du mois couverts par une mission officielle — exclus de {@code absentDays}
              * (voir {@code gn.departement.sigep.missions}). */
             int missionDays,
+            /** Jours ouvrés du mois couverts par un congé approuvé — exclus de {@code absentDays}
+             * (voir {@code gn.departement.sigep.leaves}). */
+            int leaveDays,
             int earlyDepartureDays,
             double totalHours
     ) {

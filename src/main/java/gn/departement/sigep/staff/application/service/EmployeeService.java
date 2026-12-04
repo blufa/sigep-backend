@@ -73,6 +73,7 @@ public class EmployeeService implements EmployeeUseCases {
                 command.city(),
                 command.email(),
                 command.profession(),
+                false,
                 true,
                 now,
                 now
@@ -101,6 +102,7 @@ public class EmployeeService implements EmployeeUseCases {
                 command.city(),
                 command.email(),
                 command.profession(),
+                command.absenceSmsExcluded(),
                 command.active(),
                 existing.createdAt(),
                 Instant.now()

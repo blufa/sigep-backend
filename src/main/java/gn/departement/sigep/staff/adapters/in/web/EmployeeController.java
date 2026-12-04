@@ -63,7 +63,7 @@ public class EmployeeController {
         EmployeeUseCases.UpdateEmployeeCommand command = new EmployeeUseCases.UpdateEmployeeCommand(
                 request.matricule(), request.lastName(), request.firstName(), request.hierarchie(),
                 request.genre(), request.positionId(), request.phone(), request.phone2(), request.city(),
-                request.email(), request.profession(), request.active());
+                request.email(), request.profession(), request.active(), request.absenceSmsExcluded());
         return EmployeeResponse.from(useCases.update(id, command));
     }
 

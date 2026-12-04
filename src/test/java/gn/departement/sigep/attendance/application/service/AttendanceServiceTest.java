@@ -8,6 +8,7 @@ import gn.departement.sigep.badges.domain.EmployeeBadge;
 import gn.departement.sigep.common.TenantContext;
 import gn.departement.sigep.common.exception.BusinessRuleException;
 import gn.departement.sigep.attendance.application.port.out.MonthlyAttendanceReportRenderer;
+import gn.departement.sigep.leaves.application.port.in.LeaveUseCases;
 import gn.departement.sigep.missions.application.port.in.MissionUseCases;
 import gn.departement.sigep.platform.application.port.in.TenantSettingsUseCases;
 import gn.departement.sigep.staff.application.port.out.EmployeeRepository;
@@ -40,9 +41,10 @@ class AttendanceServiceTest {
     private final TenantSettingsUseCases tenantSettingsUseCases = mock(TenantSettingsUseCases.class);
     private final MonthlyAttendanceReportRenderer reportRenderer = mock(MonthlyAttendanceReportRenderer.class);
     private final MissionUseCases missionUseCases = mock(MissionUseCases.class);
+    private final LeaveUseCases leaveUseCases = mock(LeaveUseCases.class);
     private final AttendanceService service = new AttendanceService(
             attendanceRepository, badgeUseCases, employeeRepository, positionRepository,
-            tenantSettingsUseCases, reportRenderer, missionUseCases);
+            tenantSettingsUseCases, reportRenderer, missionUseCases, leaveUseCases);
 
     @BeforeEach
     void setTenant() {
@@ -88,7 +90,7 @@ class AttendanceServiceTest {
 
         Employee inactiveEmployee = new Employee(
                 EMPLOYEE_ID, 1L, "ETAT-00123", "Camara", "Mamadou", null, Genre.HOMME, null, null, null, null, null, null,
-                false, Instant.now(), Instant.now());
+                false, false, Instant.now(), Instant.now());
         when(employeeRepository.findById(EMPLOYEE_ID)).thenReturn(Optional.of(inactiveEmployee));
 
         assertThatThrownBy(() -> service.scan(QR_TOKEN, "QR", null, null))
@@ -102,7 +104,7 @@ class AttendanceServiceTest {
 
         Employee employee = new Employee(
                 EMPLOYEE_ID, 1L, "ETAT-00123", "Camara", "Mamadou", "Agent de maîtrise", Genre.HOMME, null,
-                "620000000", null, "Conakry", null, null, true, Instant.now(), Instant.now());
+                "620000000", null, "Conakry", null, null, false, true, Instant.now(), Instant.now());
         when(employeeRepository.findById(EMPLOYEE_ID)).thenReturn(Optional.of(employee));
     }
 }

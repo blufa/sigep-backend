@@ -283,14 +283,14 @@ public class MonthlyAttendanceReportPdfGenerator implements MonthlyAttendanceRep
     }
 
     private PdfPTable agentTable(List<MonthlyReportRow> rows) {
-        PdfPTable table = new PdfPTable(11);
+        PdfPTable table = new PdfPTable(12);
         table.setWidthPercentage(100);
-        table.setWidths(new float[]{0.5f, 2.6f, 1.4f, 1.8f, 0.8f, 0.8f, 0.8f, 0.8f, 1f, 0.9f, 1.8f});
+        table.setWidths(new float[]{0.5f, 2.6f, 1.4f, 1.8f, 0.8f, 0.8f, 0.8f, 0.7f, 0.8f, 1f, 0.9f, 1.8f});
         table.setSpacingAfter(10f);
 
         Font headFont = FontFactory.getFont(FontFactory.HELVETICA_BOLD, 8f, Color.WHITE);
         for (String label : new String[]{
-                "N°", "Agent", "Matricule", "Poste", "Prés.", "Abs.", "Mission", "Retards", "Dép. anti.", "Heures", "Taux"}) {
+                "N°", "Agent", "Matricule", "Poste", "Prés.", "Abs.", "Mission", "Congé", "Retards", "Dép. anti.", "Heures", "Taux"}) {
             PdfPCell cell = new PdfPCell(new Phrase(label, headFont));
             cell.setBackgroundColor(ACCENT);
             cell.setBorderColor(ACCENT);
@@ -306,7 +306,7 @@ public class MonthlyAttendanceReportPdfGenerator implements MonthlyAttendanceRep
         Font mutedCellFont = FontFactory.getFont(FontFactory.HELVETICA, 8.5f, MUTED);
 
         int rank = 1;
-        int totalPresent = 0, totalAbsent = 0, totalMission = 0, totalLate = 0, totalEarly = 0, totalWorking = 0;
+        int totalPresent = 0, totalAbsent = 0, totalMission = 0, totalLeave = 0, totalLate = 0, totalEarly = 0, totalWorking = 0;
         double totalHours = 0;
         for (MonthlyReportRow row : rows) {
             addCell(table, String.valueOf(rank++), numFont, Element.ALIGN_CENTER);
@@ -325,6 +325,7 @@ public class MonthlyAttendanceReportPdfGenerator implements MonthlyAttendanceRep
             addCell(table, String.valueOf(row.presentDays()), cellFont, Element.ALIGN_CENTER);
             addCell(table, String.valueOf(row.absentDays()), row.absentDays() > 0 ? boldColored(DANGER) : mutedCellFont, Element.ALIGN_CENTER);
             addCell(table, String.valueOf(row.missionDays()), row.missionDays() > 0 ? boldColored(ACCENT) : mutedCellFont, Element.ALIGN_CENTER);
+            addCell(table, String.valueOf(row.leaveDays()), row.leaveDays() > 0 ? boldColored(ACCENT) : mutedCellFont, Element.ALIGN_CENTER);
             addCell(table, String.valueOf(row.lateDays()), row.lateDays() > 0 ? boldColored(WARNING) : mutedCellFont, Element.ALIGN_CENTER);
             addCell(table, String.valueOf(row.earlyDepartureDays()), row.earlyDepartureDays() > 0 ? boldColored(WARNING) : mutedCellFont, Element.ALIGN_CENTER);
             addCell(table, String.format(Locale.FRENCH, "%.1f", row.totalHours()), cellFont, Element.ALIGN_CENTER);
@@ -333,6 +334,7 @@ public class MonthlyAttendanceReportPdfGenerator implements MonthlyAttendanceRep
             totalPresent += row.presentDays();
             totalAbsent += row.absentDays();
             totalMission += row.missionDays();
+            totalLeave += row.leaveDays();
             totalLate += row.lateDays();
             totalEarly += row.earlyDepartureDays();
             totalHours += row.totalHours();
@@ -341,7 +343,7 @@ public class MonthlyAttendanceReportPdfGenerator implements MonthlyAttendanceRep
 
         if (rows.isEmpty()) {
             PdfPCell empty = new PdfPCell(new Phrase("Aucun employé actif.", mutedCellFont));
-            empty.setColspan(11);
+            empty.setColspan(12);
             empty.setBorderColor(BORDER);
             empty.setPadding(10f);
             table.addCell(empty);
@@ -356,6 +358,7 @@ public class MonthlyAttendanceReportPdfGenerator implements MonthlyAttendanceRep
             addCell(table, String.valueOf(totalPresent), totalLabelFont, Element.ALIGN_CENTER, CARD_BG);
             addCell(table, String.valueOf(totalAbsent), totalLabelFont, Element.ALIGN_CENTER, CARD_BG);
             addCell(table, String.valueOf(totalMission), totalLabelFont, Element.ALIGN_CENTER, CARD_BG);
+            addCell(table, String.valueOf(totalLeave), totalLabelFont, Element.ALIGN_CENTER, CARD_BG);
             addCell(table, String.valueOf(totalLate), totalLabelFont, Element.ALIGN_CENTER, CARD_BG);
             addCell(table, String.valueOf(totalEarly), totalLabelFont, Element.ALIGN_CENTER, CARD_BG);
             addCell(table, String.format(Locale.FRENCH, "%.1f", totalHours), totalLabelFont, Element.ALIGN_CENTER, CARD_BG);

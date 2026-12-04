@@ -1,0 +1,3 @@
+ALTER TABLE stock_items ALTER COLUMN category TYPE VARCHAR(100);
+ALTER TABLE stock_items ADD COLUMN IF NOT EXISTS package_label VARCHAR(50);
+ALTER TABLE stock_items ADD COLUMN IF NOT EXISTS package_quantity INT;

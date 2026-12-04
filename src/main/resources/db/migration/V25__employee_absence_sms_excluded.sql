@@ -1,0 +1,1 @@
+ALTER TABLE employees ADD COLUMN absence_sms_excluded BOOLEAN NOT NULL DEFAULT FALSE;
