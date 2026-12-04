@@ -5,20 +5,31 @@ import gn.departement.sigep.common.TenantContext;
 import gn.departement.sigep.common.exception.BusinessRuleException;
 import gn.departement.sigep.common.exception.NotFoundException;
 import gn.departement.sigep.stock.application.port.in.StockItemUseCases;
+import gn.departement.sigep.stock.application.port.out.StockItemLabelRenderer;
+import gn.departement.sigep.stock.application.port.out.StockItemLabelRenderer.StockItemLabelView;
 import gn.departement.sigep.stock.application.port.out.StockItemRepository;
 import gn.departement.sigep.stock.domain.StockItem;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.dao.DataIntegrityViolationException;
 import org.springframework.data.domain.Pageable;
 import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
 
+import java.util.List;
+
 @Service
 public class StockItemService implements StockItemUseCases {
 
     private final StockItemRepository repository;
+    private final StockItemLabelRenderer labelRenderer;
+    private final String frontendBaseUrl;
 
-    public StockItemService(StockItemRepository repository) {
+    public StockItemService(
+            StockItemRepository repository, StockItemLabelRenderer labelRenderer,
+            @Value("${sigep.public-frontend-base-url}") String frontendBaseUrl) {
         this.repository = repository;
+        this.labelRenderer = labelRenderer;
+        this.frontendBaseUrl = frontendBaseUrl;
     }
 
     @Override
@@ -59,5 +70,21 @@ public class StockItemService implements StockItemUseCases {
                             + "Désactivez-le plutôt depuis sa fiche.",
                     HttpStatus.CONFLICT);
         }
+    }
+
+    @Override
+    public byte[] generateLabelPdf(Long id) {
+        return labelRenderer.renderSingle(toLabelView(get(id)));
+    }
+
+    @Override
+    public byte[] generateLabelSheetPdf(List<Long> ids) {
+        List<StockItemLabelView> views = ids.stream().map(id -> toLabelView(get(id))).toList();
+        return labelRenderer.renderSheet(views);
+    }
+
+    private StockItemLabelView toLabelView(StockItem item) {
+        String qrContent = frontendBaseUrl + "/stock?moveItemId=" + item.id();
+        return new StockItemLabelView(item.id(), item.name(), item.category(), item.unit(), qrContent);
     }
 }

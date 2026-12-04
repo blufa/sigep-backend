@@ -4,6 +4,8 @@ import gn.departement.sigep.common.PageResponse;
 import gn.departement.sigep.stock.domain.StockItem;
 import org.springframework.data.domain.Pageable;
 
+import java.util.List;
+
 public interface StockItemUseCases {
 
     StockItem create(CreateStockItemCommand command);
@@ -18,6 +20,13 @@ public interface StockItemUseCases {
      * référencent cet article — désactiver (voir {@link #update} avec {@code active=false}) est
      * alors la bonne alternative pour préserver l'historique. */
     void delete(Long id);
+
+    /** Étiquette QR permanente de l'article (voir {@code StockItemLabelRenderer}), à imprimer et
+     * coller en entrepôt — ouvre le formulaire de mouvement de l'appli pré-rempli avec cet article. */
+    byte[] generateLabelPdf(Long id);
+
+    /** Planche de plusieurs étiquettes, pour imprimer tout un lot d'articles d'un coup. */
+    byte[] generateLabelSheetPdf(List<Long> ids);
 
     record CreateStockItemCommand(String name, String category, String unit, String packageLabel, Integer packageQuantity) {
     }

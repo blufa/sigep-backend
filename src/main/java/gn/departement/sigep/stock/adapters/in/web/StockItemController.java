@@ -1,11 +1,15 @@
 package gn.departement.sigep.stock.adapters.in.web;
 
 import gn.departement.sigep.common.PageResponse;
+import gn.departement.sigep.stock.adapters.in.web.dto.StockItemLabelSheetRequest;
 import gn.departement.sigep.stock.adapters.in.web.dto.StockItemRequest;
 import gn.departement.sigep.stock.adapters.in.web.dto.StockItemResponse;
 import gn.departement.sigep.stock.application.port.in.StockItemUseCases;
 import jakarta.validation.Valid;
 import org.springframework.data.domain.Pageable;
+import org.springframework.http.HttpHeaders;
+import org.springframework.http.MediaType;
+import org.springframework.http.ResponseEntity;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -61,5 +65,24 @@ public class StockItemController {
     @PreAuthorize("hasRole('ADMIN')")
     public void delete(@PathVariable Long id) {
         useCases.delete(id);
+    }
+
+    @GetMapping("/{id}/label")
+    @PreAuthorize("hasRole('ADMIN')")
+    public ResponseEntity<byte[]> label(@PathVariable Long id) {
+        return pdfResponse(useCases.generateLabelPdf(id), "etiquette-article-" + id + ".pdf");
+    }
+
+    @PostMapping("/labels/sheet")
+    @PreAuthorize("hasRole('ADMIN')")
+    public ResponseEntity<byte[]> labelSheet(@Valid @RequestBody StockItemLabelSheetRequest request) {
+        return pdfResponse(useCases.generateLabelSheetPdf(request.itemIds()), "planche-etiquettes-articles.pdf");
+    }
+
+    private ResponseEntity<byte[]> pdfResponse(byte[] pdf, String filename) {
+        return ResponseEntity.ok()
+                .contentType(MediaType.APPLICATION_PDF)
+                .header(HttpHeaders.CONTENT_DISPOSITION, "inline; filename=\"" + filename + "\"")
+                .body(pdf);
     }
 }
