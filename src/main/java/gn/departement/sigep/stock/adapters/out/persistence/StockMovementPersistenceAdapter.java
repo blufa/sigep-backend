@@ -42,4 +42,14 @@ class StockMovementPersistenceAdapter implements StockMovementRepository {
     public int sumQuantity(Long itemId, Long warehouseId, MovementDirection direction) {
         return jpaRepository.sumQuantity(itemId, warehouseId, direction);
     }
+
+    @Override
+    public boolean existsById(Long id) {
+        return jpaRepository.existsById(id);
+    }
+
+    @Override
+    public void deleteById(Long id) {
+        jpaRepository.deleteById(id);
+    }
 }

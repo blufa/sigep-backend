@@ -57,6 +57,14 @@ public class StockMovementService implements StockMovementUseCases {
         return entrees - sorties;
     }
 
+    @Override
+    public void delete(Long id) {
+        if (!repository.existsById(id)) {
+            throw NotFoundException.of("Mouvement", id);
+        }
+        repository.deleteById(id);
+    }
+
     private MovementView toView(StockMovement movement) {
         StockItem item = itemRepository.findById(movement.itemId()).orElse(null);
         Warehouse warehouse = warehouseRepository.findById(movement.warehouseId()).orElse(null);

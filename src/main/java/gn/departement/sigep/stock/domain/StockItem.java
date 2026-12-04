@@ -7,9 +7,20 @@ public record StockItem(
         Long id,
         Long tenantId,
         String name,
-        StockItemCategory category,
-        /** Unité de mesure affichée à côté des quantités (ex. "unité", "carton", "kit"). */
+        /** Texte libre (ex. "Table-banc", "Manuel scolaire", "Kit") — pas une liste fermée : le
+         * client doit pouvoir créer de nouvelles catégories sans modification du code. */
+        String category,
+        /** Unité de compte de base, dans laquelle le stock est exprimé (ex. "unité", "exemplaire",
+         * "table-banc") — une étiquette de comptage, pas une quantité. */
         String unit,
+        /** Conditionnement de livraison, s'il y en a un (ex. "carton") — {@code null} si l'article
+         * se compte toujours à l'unité, sans emballage groupé. */
+        String packageLabel,
+        /** Nombre d'unités de base par {@link #packageLabel} (ex. 20 manuels par carton) —
+         * {@code null} tant qu'inconnu ou sans objet. Permet de saisir un mouvement de stock en
+         * nombre de cartons plutôt qu'en comptant un par un (voir
+         * {@code StockMovementUseCases}, conversion faite côté frontend). */
+        Integer packageQuantity,
         boolean active
 ) {
 }

@@ -7,7 +7,9 @@ import gn.departement.sigep.stock.application.port.in.StockMovementUseCases;
 import jakarta.validation.Valid;
 import org.springframework.data.domain.Pageable;
 import org.springframework.security.access.prepost.PreAuthorize;
+import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
@@ -46,5 +48,11 @@ public class StockMovementController {
         return StockMovementResponse.from(useCases.create(new StockMovementUseCases.CreateMovementCommand(
                 request.warehouseId(), request.itemId(), request.direction(), request.quantity(),
                 request.movementDate(), request.reference(), request.note())));
+    }
+
+    @DeleteMapping("/{id}")
+    @PreAuthorize("hasRole('ADMIN')")
+    public void delete(@PathVariable Long id) {
+        useCases.delete(id);
     }
 }

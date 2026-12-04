@@ -21,6 +21,11 @@ public interface StockMovementUseCases {
      * @param warehouseId filtre optionnel (null = tous entrepôts confondus). */
     int currentStock(Long itemId, Long warehouseId);
 
+    /** Supprime un mouvement erroné et recalcule le stock courant d'autant — à utiliser pour
+     * corriger une saisie, pas pour annuler une opération réelle (préférer un mouvement inverse
+     * dans ce cas, pour garder une trace). */
+    void delete(Long id);
+
     record CreateMovementCommand(
             Long warehouseId, Long itemId, MovementDirection direction, int quantity,
             LocalDate movementDate, String reference, String note) {

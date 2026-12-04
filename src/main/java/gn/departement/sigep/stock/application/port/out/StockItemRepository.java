@@ -13,4 +13,6 @@ public interface StockItemRepository {
     Optional<StockItem> findById(Long id);
 
     Page<StockItem> findAll(Pageable pageable);
+
+    void deleteById(Long id);
 }

@@ -33,4 +33,9 @@ class WarehousePersistenceAdapter implements WarehouseRepository {
     public Page<Warehouse> findAll(Pageable pageable) {
         return jpaRepository.findAll(pageable).map(mapper::toDomain);
     }
+
+    @Override
+    public void deleteById(Long id) {
+        jpaRepository.deleteById(id);
+    }
 }

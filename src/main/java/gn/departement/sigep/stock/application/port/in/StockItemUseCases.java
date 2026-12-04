@@ -2,7 +2,6 @@ package gn.departement.sigep.stock.application.port.in;
 
 import gn.departement.sigep.common.PageResponse;
 import gn.departement.sigep.stock.domain.StockItem;
-import gn.departement.sigep.stock.domain.StockItemCategory;
 import org.springframework.data.domain.Pageable;
 
 public interface StockItemUseCases {
@@ -15,9 +14,15 @@ public interface StockItemUseCases {
 
     PageResponse<StockItem> list(Pageable pageable);
 
-    record CreateStockItemCommand(String name, StockItemCategory category, String unit) {
+    /** Rejetée (voir {@code BusinessRuleException}) si des mouvements ou bons de livraison
+     * référencent cet article — désactiver (voir {@link #update} avec {@code active=false}) est
+     * alors la bonne alternative pour préserver l'historique. */
+    void delete(Long id);
+
+    record CreateStockItemCommand(String name, String category, String unit, String packageLabel, Integer packageQuantity) {
     }
 
-    record UpdateStockItemCommand(String name, StockItemCategory category, String unit, boolean active) {
+    record UpdateStockItemCommand(
+            String name, String category, String unit, String packageLabel, Integer packageQuantity, boolean active) {
     }
 }

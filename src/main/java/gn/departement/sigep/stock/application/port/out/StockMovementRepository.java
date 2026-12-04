@@ -16,4 +16,8 @@ public interface StockMovementRepository {
     /** Somme des quantités pour cet article/direction (et entrepôt si précisé) — base du calcul du
      * stock courant. */
     int sumQuantity(Long itemId, Long warehouseId, MovementDirection direction);
+
+    boolean existsById(Long id);
+
+    void deleteById(Long id);
 }

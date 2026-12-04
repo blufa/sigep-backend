@@ -13,4 +13,6 @@ public interface WarehouseRepository {
     Optional<Warehouse> findById(Long id);
 
     Page<Warehouse> findAll(Pageable pageable);
+
+    void deleteById(Long id);
 }
