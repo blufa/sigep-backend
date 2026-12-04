@@ -37,3 +37,6 @@ build/
 
 .DS_Store
 .claude/
+
+# Documentation interne (cahiers des charges, scénarios de test, notes) — jamais commitée
+*.md
