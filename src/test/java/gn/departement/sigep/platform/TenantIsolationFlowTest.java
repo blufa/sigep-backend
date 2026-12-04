@@ -7,6 +7,7 @@ import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.boot.testcontainers.service.connection.ServiceConnection;
 import org.springframework.boot.webmvc.test.autoconfigure.AutoConfigureMockMvc;
 import org.springframework.http.MediaType;
+import org.springframework.test.context.TestPropertySource;
 import org.springframework.test.web.servlet.MockMvc;
 import org.springframework.test.web.servlet.MvcResult;
 import org.testcontainers.containers.PostgreSQLContainer;
@@ -27,6 +28,9 @@ import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.
 @SpringBootTest(webEnvironment = SpringBootTest.WebEnvironment.MOCK)
 @AutoConfigureMockMvc
 @Testcontainers
+// Les migrations de prod (V6/V13) ne seedent plus de compte admin/superadmin (identifiants retirés
+// du dépôt) — cette migration de test les recrée (voir src/test/resources/db/testmigration).
+@TestPropertySource(properties = "spring.flyway.locations=classpath:db/migration,classpath:db/testmigration")
 class TenantIsolationFlowTest {
 
     @Container
