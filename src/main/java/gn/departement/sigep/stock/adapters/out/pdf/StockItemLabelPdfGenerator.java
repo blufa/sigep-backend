@@ -38,6 +38,7 @@ public class StockItemLabelPdfGenerator implements StockItemLabelRenderer {
     private static final Color NAVY = new Color(0x0F, 0x2A, 0x5C);
     private static final Color MUTED = new Color(0x5a, 0x67, 0x82);
     private static final Color BORDER = new Color(0xc3, 0xcb, 0xdc);
+    private static final String DEFAULT_SERVICE_NAME = "SNIESM";
 
     private final QrCodeGenerator qrCodeGenerator;
 
@@ -46,7 +47,7 @@ public class StockItemLabelPdfGenerator implements StockItemLabelRenderer {
     }
 
     @Override
-    public byte[] renderSingle(StockItemLabelView view) {
+    public byte[] renderSingle(StockItemLabelView view, OrganizationLogo logo) {
         try {
             Document document = new Document(new com.lowagie.text.Rectangle(LABEL_SIZE, LABEL_SIZE), 0, 0, 0, 0);
             ByteArrayOutputStream out = new ByteArrayOutputStream();
@@ -55,7 +56,7 @@ public class StockItemLabelPdfGenerator implements StockItemLabelRenderer {
             PdfPTable table = new PdfPTable(1);
             table.setTotalWidth(LABEL_SIZE);
             table.setLockedWidth(true);
-            table.addCell(labelCell(view, LABEL_SIZE));
+            table.addCell(labelCell(view, logo, LABEL_SIZE));
             table.writeSelectedRows(0, -1, 0, LABEL_SIZE, writer.getDirectContent());
             writer.setPageEmpty(false);
             document.close();
@@ -66,7 +67,7 @@ public class StockItemLabelPdfGenerator implements StockItemLabelRenderer {
     }
 
     @Override
-    public byte[] renderSheet(List<StockItemLabelView> views) {
+    public byte[] renderSheet(List<StockItemLabelView> views, OrganizationLogo logo) {
         try {
             Document document = new Document(com.lowagie.text.PageSize.A4, SHEET_MARGIN, SHEET_MARGIN, SHEET_MARGIN, SHEET_MARGIN);
             ByteArrayOutputStream out = new ByteArrayOutputStream();
@@ -78,7 +79,7 @@ public class StockItemLabelPdfGenerator implements StockItemLabelRenderer {
             grid.getDefaultCell().setBorder(Rectangle.NO_BORDER);
             grid.setSpacingAfter(SHEET_GAP);
             for (StockItemLabelView view : views) {
-                PdfPCell wrapper = new PdfPCell(labelCell(view, 0));
+                PdfPCell wrapper = new PdfPCell(labelCell(view, logo, 0));
                 wrapper.setBorder(Rectangle.NO_BORDER);
                 wrapper.setPadding(SHEET_GAP / 2f);
                 grid.addCell(wrapper);
@@ -99,7 +100,7 @@ public class StockItemLabelPdfGenerator implements StockItemLabelRenderer {
         }
     }
 
-    private PdfPCell labelCell(StockItemLabelView view, float fixedSize) {
+    private PdfPCell labelCell(StockItemLabelView view, OrganizationLogo logo, float fixedSize) {
         PdfPCell cell = new PdfPCell();
         cell.setBorder(Rectangle.BOX);
         cell.setBorderColor(BORDER);
@@ -110,10 +111,18 @@ public class StockItemLabelPdfGenerator implements StockItemLabelRenderer {
             cell.setFixedHeight(fixedSize);
         }
 
-        Paragraph header = new Paragraph("SNIESM", FontFactory.getFont(FontFactory.HELVETICA_BOLD, 7f, NAVY));
-        header.setAlignment(Element.ALIGN_CENTER);
-        header.setSpacingAfter(4f);
-        cell.addElement(header);
+        if (logo.isPresent()) {
+            try {
+                Image logoImage = Image.getInstance(logo.content());
+                logoImage.scaleToFit(10f * MM, 10f * MM);
+                logoImage.setAlignment(Element.ALIGN_CENTER);
+                cell.addElement(logoImage);
+            } catch (Exception e) {
+                cell.addElement(serviceNameHeader(view));
+            }
+        } else {
+            cell.addElement(serviceNameHeader(view));
+        }
 
         Image qr = qrCodeGenerator.generatePdfImage(view.qrContent(), 220);
         float qrSize = fixedSize > 0 ? fixedSize * 0.55f : 110f;
@@ -137,5 +146,14 @@ public class StockItemLabelPdfGenerator implements StockItemLabelRenderer {
         }
 
         return cell;
+    }
+
+    private Paragraph serviceNameHeader(StockItemLabelView view) {
+        String serviceName = view.serviceName() != null && !view.serviceName().isBlank()
+                ? view.serviceName() : DEFAULT_SERVICE_NAME;
+        Paragraph header = new Paragraph(serviceName, FontFactory.getFont(FontFactory.HELVETICA_BOLD, 7f, NAVY));
+        header.setAlignment(Element.ALIGN_CENTER);
+        header.setSpacingAfter(4f);
+        return header;
     }
 }

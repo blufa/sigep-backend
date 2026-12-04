@@ -61,6 +61,11 @@ public interface DeliveryUseCases {
             String recipientName,
             String discrepancyNote,
             int packageCount,
+            /** Habillage du PDF (voir {@code TenantSettingsUseCases}) — {@code null} tant que le
+             * tenant n'a pas configuré son organisation, auquel cas le générateur retombe sur un nom
+             * par défaut. */
+            String ministryName,
+            String serviceName,
             List<LineView> lines,
             Instant createdAt,
             Instant confirmedAt

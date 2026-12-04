@@ -4,8 +4,10 @@ import gn.departement.sigep.common.PageResponse;
 import gn.departement.sigep.common.TenantContext;
 import gn.departement.sigep.common.exception.BusinessRuleException;
 import gn.departement.sigep.common.exception.NotFoundException;
+import gn.departement.sigep.platform.application.port.in.TenantSettingsUseCases;
 import gn.departement.sigep.stock.application.port.in.StockItemUseCases;
 import gn.departement.sigep.stock.application.port.out.StockItemLabelRenderer;
+import gn.departement.sigep.stock.application.port.out.StockItemLabelRenderer.OrganizationLogo;
 import gn.departement.sigep.stock.application.port.out.StockItemLabelRenderer.StockItemLabelView;
 import gn.departement.sigep.stock.application.port.out.StockItemRepository;
 import gn.departement.sigep.stock.domain.StockItem;
@@ -22,13 +24,16 @@ public class StockItemService implements StockItemUseCases {
 
     private final StockItemRepository repository;
     private final StockItemLabelRenderer labelRenderer;
+    private final TenantSettingsUseCases tenantSettingsUseCases;
     private final String frontendBaseUrl;
 
     public StockItemService(
             StockItemRepository repository, StockItemLabelRenderer labelRenderer,
+            TenantSettingsUseCases tenantSettingsUseCases,
             @Value("${sigep.public-frontend-base-url}") String frontendBaseUrl) {
         this.repository = repository;
         this.labelRenderer = labelRenderer;
+        this.tenantSettingsUseCases = tenantSettingsUseCases;
         this.frontendBaseUrl = frontendBaseUrl;
     }
 
@@ -74,17 +79,23 @@ public class StockItemService implements StockItemUseCases {
 
     @Override
     public byte[] generateLabelPdf(Long id) {
-        return labelRenderer.renderSingle(toLabelView(get(id)));
+        return labelRenderer.renderSingle(toLabelView(get(id)), currentLogo());
     }
 
     @Override
     public byte[] generateLabelSheetPdf(List<Long> ids) {
         List<StockItemLabelView> views = ids.stream().map(id -> toLabelView(get(id))).toList();
-        return labelRenderer.renderSheet(views);
+        return labelRenderer.renderSheet(views, currentLogo());
     }
 
     private StockItemLabelView toLabelView(StockItem item) {
         String qrContent = frontendBaseUrl + "/stock?moveItemId=" + item.id();
-        return new StockItemLabelView(item.id(), item.name(), item.category(), item.unit(), qrContent);
+        String serviceName = tenantSettingsUseCases.getCurrent().serviceName();
+        return new StockItemLabelView(item.id(), item.name(), item.category(), item.unit(), qrContent, serviceName);
+    }
+
+    private OrganizationLogo currentLogo() {
+        var logo = tenantSettingsUseCases.getLogo(TenantContext.get());
+        return logo != null ? new OrganizationLogo(logo.content(), logo.contentType()) : OrganizationLogo.NONE;
     }
 }

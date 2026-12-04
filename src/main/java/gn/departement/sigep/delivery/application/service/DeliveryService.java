@@ -10,6 +10,8 @@ import gn.departement.sigep.delivery.application.port.out.DeliveryRepository;
 import gn.departement.sigep.delivery.domain.Delivery;
 import gn.departement.sigep.delivery.domain.DeliveryLine;
 import gn.departement.sigep.delivery.domain.DeliveryStatus;
+import gn.departement.sigep.platform.application.port.in.TenantSettingsUseCases;
+import gn.departement.sigep.platform.domain.Tenant;
 import gn.departement.sigep.stock.application.port.in.StockItemUseCases;
 import gn.departement.sigep.stock.application.port.in.StockMovementUseCases;
 import gn.departement.sigep.stock.application.port.in.WarehouseUseCases;
@@ -39,6 +41,7 @@ public class DeliveryService implements DeliveryUseCases {
     private final WarehouseUseCases warehouseUseCases;
     private final StockMovementUseCases stockMovementUseCases;
     private final DeliveryPdfRenderer pdfRenderer;
+    private final TenantSettingsUseCases tenantSettingsUseCases;
     private final String publicFrontendBaseUrl;
 
     public DeliveryService(
@@ -47,12 +50,14 @@ public class DeliveryService implements DeliveryUseCases {
             WarehouseUseCases warehouseUseCases,
             StockMovementUseCases stockMovementUseCases,
             DeliveryPdfRenderer pdfRenderer,
+            TenantSettingsUseCases tenantSettingsUseCases,
             @Value("${sigep.public-frontend-base-url}") String publicFrontendBaseUrl) {
         this.repository = repository;
         this.stockItemUseCases = stockItemUseCases;
         this.warehouseUseCases = warehouseUseCases;
         this.stockMovementUseCases = stockMovementUseCases;
         this.pdfRenderer = pdfRenderer;
+        this.tenantSettingsUseCases = tenantSettingsUseCases;
         this.publicFrontendBaseUrl = publicFrontendBaseUrl;
     }
 
@@ -101,7 +106,14 @@ public class DeliveryService implements DeliveryUseCases {
 
     @Override
     public byte[] generatePdf(Long id) {
-        return pdfRenderer.render(toView(getOrThrow(id)));
+        return pdfRenderer.render(toView(getOrThrow(id)), currentLogo());
+    }
+
+    private DeliveryPdfRenderer.OrganizationLogo currentLogo() {
+        var logo = tenantSettingsUseCases.getLogo(TenantContext.get());
+        return logo != null
+                ? new DeliveryPdfRenderer.OrganizationLogo(logo.content(), logo.contentType())
+                : DeliveryPdfRenderer.OrganizationLogo.NONE;
     }
 
     @Override
@@ -177,12 +189,14 @@ public class DeliveryService implements DeliveryUseCases {
                             item != null ? item.unit() : null, line.quantityShipped(), line.quantityReceived());
                 })
                 .toList();
+        Tenant organization = tenantSettingsUseCases.getCurrent();
         return new DeliveryView(
                 delivery.id(), delivery.warehouseId(), warehouse != null ? warehouse.name() : "Entrepôt supprimé",
                 delivery.destinationName(), delivery.destinationContact(), delivery.destinationPhone(), delivery.status(),
                 delivery.confirmationToken(), publicFrontendBaseUrl + "/deliveries/confirm/" + delivery.confirmationToken(),
                 delivery.signatureReceptionnaire(), delivery.recipientName(), delivery.discrepancyNote(),
-                delivery.packageCount(), lineViews, delivery.createdAt(), delivery.confirmedAt());
+                delivery.packageCount(), organization.ministryName(), organization.serviceName(),
+                lineViews, delivery.createdAt(), delivery.confirmedAt());
     }
 
     private String generateToken() {

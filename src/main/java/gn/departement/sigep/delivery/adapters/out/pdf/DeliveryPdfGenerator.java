@@ -32,12 +32,15 @@ import java.util.Locale;
 import java.util.Map;
 
 /**
- * Bon de livraison officiel SNIESM, reproduisant le modèle fourni par le client ("Bon de livraison
- * SNIESM.dc.html") : en-tête République de Guinée/MENA-ETFP/armoiries, grille d'informations, tableau
- * des lignes, bloc de confirmation QR, trois blocs de signature. Suivi d'une étiquette par colis
- * (nombre fixé par {@link DeliveryView#packageCount()}), à découper et coller sur chaque paquet
- * physique — permet de vérifier à l'arrivée qu'aucun colis n'a disparu en route (toutes les
- * étiquettes renvoient au même QR de confirmation, il n'y a pas de confirmation par colis séparée).
+ * Bon de livraison, reproduisant le modèle fourni par le client ("Bon de livraison SNIESM.dc.html") :
+ * en-tête République de Guinée/ministère/armoiries, grille d'informations, tableau des lignes, bloc de
+ * confirmation QR, trois blocs de signature. Le logo et le nom du ministère/service viennent de
+ * {@code TenantSettingsUseCases} (configurables par chaque tenant, voir page Paramètres) — seules les
+ * armoiries de la République de Guinée, emblème national, restent fixes. Suivi d'une grille
+ * d'étiquettes colis (nombre fixé par {@link DeliveryView#packageCount()}, 4 par page A4), à découper
+ * et coller sur chaque paquet physique — permet de vérifier à l'arrivée qu'aucun colis n'a disparu en
+ * route (toutes les étiquettes renvoient au même QR de confirmation, il n'y a pas de confirmation par
+ * colis séparée).
  */
 @Component
 public class DeliveryPdfGenerator implements DeliveryPdfRenderer {
@@ -57,17 +60,22 @@ public class DeliveryPdfGenerator implements DeliveryPdfRenderer {
         this.qrCodeGenerator = qrCodeGenerator;
     }
 
+    private static final String DEFAULT_MINISTRY_NAME =
+            "Ministère de l'Éducation Nationale, de l'Alphabétisation, de l'Enseignement Technique et de la Formation Professionnelle";
+    private static final String DEFAULT_SERVICE_NAME =
+            "Service National des Infrastructures, Équipements Scolaires et Maintenance";
+
     @Override
-    public byte[] render(DeliveryView view) {
+    public byte[] render(DeliveryView view, OrganizationLogo logo) {
         try {
             Document document = new Document(PageSize.A4, 28f, 28f, 24f, 24f);
             ByteArrayOutputStream out = new ByteArrayOutputStream();
             PdfWriter.getInstance(document, out);
             document.open();
 
-            document.add(ministryHeader());
+            document.add(ministryHeader(view, logo));
             document.add(rule(1.2f, 10f, 14f));
-            document.add(titleRow(view));
+            document.add(titleRow(view, logo));
             document.add(infoGrid(view));
             document.add(linesTable(view));
             document.add(confirmationBox(view));
@@ -75,13 +83,9 @@ public class DeliveryPdfGenerator implements DeliveryPdfRenderer {
             document.add(footer(view));
 
             int packageCount = Math.max(1, view.packageCount());
-            for (int i = 0; i < packageCount; i += 2) {
+            for (int i = 0; i < packageCount; i += 4) {
                 document.newPage();
-                document.add(packageLabel(view, i + 1, packageCount));
-                document.add(new Paragraph(" ", FontFactory.getFont(FontFactory.HELVETICA, 10f)));
-                if (i + 1 < packageCount) {
-                    document.add(packageLabel(view, i + 2, packageCount));
-                }
+                document.add(packageLabelGrid(view, logo, i, packageCount));
             }
 
             document.close();
@@ -93,12 +97,12 @@ public class DeliveryPdfGenerator implements DeliveryPdfRenderer {
 
     // ───────────────────────── Page 1 : bon de livraison ─────────────────────────
 
-    private PdfPTable ministryHeader() throws IOException {
+    private PdfPTable ministryHeader(DeliveryView view, OrganizationLogo logo) throws IOException {
         PdfPTable table = new PdfPTable(3);
         table.setWidthPercentage(100);
         table.setWidths(new float[]{1f, 3.2f, 1f});
 
-        PdfPCell leftLogo = new PdfPCell(image("logo-mena-etfp.png", 46f));
+        PdfPCell leftLogo = new PdfPCell(logoImage(logo, "logo-mena-etfp.png", 46f));
         leftLogo.setBorder(Rectangle.NO_BORDER);
         leftLogo.setHorizontalAlignment(Element.ALIGN_LEFT);
         leftLogo.setVerticalAlignment(Element.ALIGN_MIDDLE);
@@ -111,18 +115,21 @@ public class DeliveryPdfGenerator implements DeliveryPdfRenderer {
         centerCell.addElement(centeredLetterSpaced("RÉPUBLIQUE DE GUINÉE", FontFactory.getFont(FontFactory.HELVETICA_BOLD, 11f, NAVY), 0.1f, 2f));
         centerCell.addElement(centered("Travail – Justice – Solidarité", FontFactory.getFont(FontFactory.HELVETICA, 9f, MUTED), 3f));
         centerCell.addElement(tricolorBar(46f, 3f, 3f));
-        Paragraph ministry = new Paragraph();
+        Paragraph ministry = new Paragraph(
+                orDefault(view.ministryName(), DEFAULT_MINISTRY_NAME).toUpperCase(Locale.FRENCH),
+                FontFactory.getFont(FontFactory.HELVETICA_BOLD, 8.5f, NAVY));
         ministry.setAlignment(Element.ALIGN_CENTER);
         ministry.setLeading(11f);
-        ministry.add(new Chunk("MINISTÈRE DE L'ÉDUCATION NATIONALE, DE L'ALPHABÉTISATION,\n", FontFactory.getFont(FontFactory.HELVETICA_BOLD, 8.5f, NAVY)));
-        ministry.add(new Chunk("DE L'ENSEIGNEMENT TECHNIQUE ET DE LA FORMATION PROFESSIONNELLE", FontFactory.getFont(FontFactory.HELVETICA_BOLD, 8.5f, NAVY)));
         ministry.setSpacingAfter(2f);
         centerCell.addElement(ministry);
         centerCell.addElement(centered(
-                "Service National des Infrastructures, Équipements Scolaires et Maintenance",
+                orDefault(view.serviceName(), DEFAULT_SERVICE_NAME),
                 FontFactory.getFont(FontFactory.HELVETICA, 8.5f, MUTED), 0f));
         table.addCell(centerCell);
 
+        // Armoiries de la République de Guinée : emblème national, identique pour tous les
+        // ministères/services guinéens — pas un élément d'identité visuelle du tenant, contrairement
+        // au logo ci-dessus (voir TenantSettingsUseCases#getLogo).
         PdfPCell rightLogo = new PdfPCell(image("armoiries-guinee.png", 46f));
         rightLogo.setBorder(Rectangle.NO_BORDER);
         rightLogo.setHorizontalAlignment(Element.ALIGN_RIGHT);
@@ -145,12 +152,12 @@ public class DeliveryPdfGenerator implements DeliveryPdfRenderer {
         return table;
     }
 
-    private PdfPTable titleRow(DeliveryView view) throws IOException {
+    private PdfPTable titleRow(DeliveryView view, OrganizationLogo logo) throws IOException {
         PdfPTable table = new PdfPTable(2);
         table.setWidthPercentage(100);
         table.setSpacingAfter(14f);
 
-        PdfPCell logoCell = new PdfPCell(image("sniesm-sigle.png", 48f));
+        PdfPCell logoCell = new PdfPCell(logoImage(logo, "sniesm-sigle.png", 48f));
         logoCell.setBorder(Rectangle.NO_BORDER);
         logoCell.setVerticalAlignment(Element.ALIGN_BOTTOM);
         table.addCell(logoCell);
@@ -301,7 +308,8 @@ public class DeliveryPdfGenerator implements DeliveryPdfRenderer {
 
         PdfPTable line = new PdfPTable(2);
         line.setWidthPercentage(100);
-        PdfPCell left = new PdfPCell(new Phrase("SNIESM · Bon de livraison N° " + view.id(), FontFactory.getFont(FontFactory.HELVETICA, 8.5f, MUTED)));
+        String serviceLabel = orDefault(view.serviceName(), DEFAULT_SERVICE_NAME);
+        PdfPCell left = new PdfPCell(new Phrase(serviceLabel + " · Bon de livraison N° " + view.id(), FontFactory.getFont(FontFactory.HELVETICA, 8.5f, MUTED)));
         left.setBorder(Rectangle.NO_BORDER);
         line.addCell(left);
         PdfPCell right = new PdfPCell(new Phrase("Page 1", FontFactory.getFont(FontFactory.HELVETICA, 8.5f, MUTED)));
@@ -317,7 +325,31 @@ public class DeliveryPdfGenerator implements DeliveryPdfRenderer {
 
     // ───────────────────────── Pages suivantes : étiquettes colis ─────────────────────────
 
-    private PdfPTable packageLabel(DeliveryView view, int index, int total) throws IOException {
+    /** Grille 2×2 (4 étiquettes par page A4) à partir de l'index {@code startIndex} (0-based) —
+     * au-delà de l'ancienne mise en page à 2 par page, trop grande pour un simple autocollant de
+     * colis (demande explicite : "3 ou 4 sur une page A4"). */
+    private PdfPTable packageLabelGrid(DeliveryView view, OrganizationLogo logo, int startIndex, int total) throws IOException {
+        PdfPTable grid = new PdfPTable(2);
+        grid.setWidthPercentage(100);
+        grid.getDefaultCell().setBorder(Rectangle.NO_BORDER);
+        grid.setSpacingAfter(10f);
+
+        int endIndex = Math.min(startIndex + 4, total);
+        for (int i = startIndex; i < endIndex; i++) {
+            PdfPCell cell = new PdfPCell(packageLabel(view, logo, i + 1, total));
+            cell.setBorder(Rectangle.NO_BORDER);
+            cell.setPadding(5f);
+            grid.addCell(cell);
+        }
+        if ((endIndex - startIndex) % 2 != 0) {
+            PdfPCell empty = new PdfPCell();
+            empty.setBorder(Rectangle.NO_BORDER);
+            grid.addCell(empty);
+        }
+        return grid;
+    }
+
+    private PdfPTable packageLabel(DeliveryView view, OrganizationLogo logo, int index, int total) throws IOException {
         PdfPTable outer = new PdfPTable(1);
         outer.setWidthPercentage(100);
 
@@ -334,14 +366,14 @@ public class DeliveryPdfGenerator implements DeliveryPdfRenderer {
         PdfPCell headLeft = new PdfPCell();
         headLeft.setBorder(Rectangle.BOTTOM);
         headLeft.setBorderColor(NAVY);
-        headLeft.setPadding(8f);
-        headLeft.addElement(image("logo-mena-etfp.png", 26f));
+        headLeft.setPadding(6f);
+        headLeft.addElement(logoImage(logo, "logo-mena-etfp.png", 20f));
         headRow.addCell(headLeft);
-        PdfPCell headRight = new PdfPCell(image("sniesm-sigle.png", 30f));
+        PdfPCell headRight = new PdfPCell(logoImage(logo, "sniesm-sigle.png", 22f));
         headRight.setBorder(Rectangle.BOTTOM);
         headRight.setBorderColor(NAVY);
         headRight.setHorizontalAlignment(Element.ALIGN_RIGHT);
-        headRight.setPadding(8f);
+        headRight.setPadding(6f);
         headRow.addCell(headRight);
         PdfPCell headCell = new PdfPCell(headRow);
         headCell.setBorder(Rectangle.NO_BORDER);
@@ -350,38 +382,38 @@ public class DeliveryPdfGenerator implements DeliveryPdfRenderer {
 
         PdfPTable body = new PdfPTable(2);
         body.setWidthPercentage(100);
-        body.setWidths(new float[]{1f, 1.4f});
+        body.setWidths(new float[]{1f, 1.3f});
 
-        Image qr = qrCodeGenerator.generatePdfImage(view.publicUrl(), 260);
-        qr.scaleToFit(130f, 130f);
+        Image qr = qrCodeGenerator.generatePdfImage(view.publicUrl(), 220);
+        qr.scaleToFit(80f, 80f);
         PdfPCell qrCell = new PdfPCell(qr, false);
         qrCell.setBorder(Rectangle.NO_BORDER);
-        qrCell.setPadding(14f);
+        qrCell.setPadding(8f);
         qrCell.setVerticalAlignment(Element.ALIGN_MIDDLE);
         body.addCell(qrCell);
 
         PdfPCell textCell = new PdfPCell();
         textCell.setBorder(Rectangle.NO_BORDER);
-        textCell.setPadding(14f);
+        textCell.setPadding(8f);
         textCell.setVerticalAlignment(Element.ALIGN_MIDDLE);
 
-        textCell.addElement(labeled("BON DE LIVRAISON", "N° " + view.id(), 15f, NAVY));
-        textCell.addElement(labeled("ARTICLE", articleSummary(view.lines()), 11f, INK));
-        textCell.addElement(labeled("DESTINATION", view.destinationName(), 10f, INK));
+        textCell.addElement(labeled("BON DE LIVRAISON", "N° " + view.id(), 12f, NAVY));
+        textCell.addElement(labeled("ARTICLE", articleSummary(view.lines()), 9f, INK));
+        textCell.addElement(labeled("DESTINATION", view.destinationName(), 8.5f, INK));
         Paragraph colisLine = new Paragraph();
-        colisLine.setSpacingBefore(6f);
-        colisLine.add(new Chunk("COLIS  ", FontFactory.getFont(FontFactory.HELVETICA_BOLD, 7.5f, MUTED)));
-        colisLine.add(new Chunk(index + " / " + total, FontFactory.getFont(FontFactory.HELVETICA_BOLD, 14f, RED)));
+        colisLine.setSpacingBefore(4f);
+        colisLine.add(new Chunk("COLIS  ", FontFactory.getFont(FontFactory.HELVETICA_BOLD, 7f, MUTED)));
+        colisLine.add(new Chunk(index + " / " + total, FontFactory.getFont(FontFactory.HELVETICA_BOLD, 12f, RED)));
         textCell.addElement(colisLine);
 
         body.addCell(textCell);
         PdfPCell bodyCell = new PdfPCell(body);
         bodyCell.setBorder(Rectangle.NO_BORDER);
         bodyCell.setPadding(0f);
-        bodyCell.setFixedHeight(170f);
+        bodyCell.setMinimumHeight(140f);
         inner.addCell(bodyCell);
 
-        PdfPCell barCell = new PdfPCell(tricolorBar(100f, 2.5f, 0f));
+        PdfPCell barCell = new PdfPCell(tricolorBar(100f, 2f, 0f));
         barCell.setBorder(Rectangle.NO_BORDER);
         barCell.setPadding(0f);
         inner.addCell(barCell);
@@ -469,6 +501,26 @@ public class DeliveryPdfGenerator implements DeliveryPdfRenderer {
 
     private String nullToDash(String value) {
         return value != null && !value.isBlank() ? value : "—";
+    }
+
+    /** Logo du tenant si configuré ({@code TenantSettingsUseCases#getLogo}), sinon l'image SNIESM
+     * historique du classpath — mêmes règles que {@code BadgeCardPdfGenerator}. */
+    private Image logoImage(OrganizationLogo logo, String fallbackResourceName, float widthPt) throws IOException {
+        if (!logo.isPresent()) {
+            return image(fallbackResourceName, widthPt);
+        }
+        try {
+            Image source = Image.getInstance(logo.content());
+            float heightPt = widthPt * (source.getHeight() / source.getWidth());
+            source.scaleAbsolute(widthPt, heightPt);
+            return source;
+        } catch (Exception e) {
+            return image(fallbackResourceName, widthPt);
+        }
+    }
+
+    private String orDefault(String value, String fallback) {
+        return value != null && !value.isBlank() ? value : fallback;
     }
 
     private Image image(String resourceName, float widthPt) throws IOException {
