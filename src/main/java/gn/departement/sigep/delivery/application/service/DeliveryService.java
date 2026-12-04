@@ -4,6 +4,7 @@ import gn.departement.sigep.common.PageResponse;
 import gn.departement.sigep.common.TenantContext;
 import gn.departement.sigep.common.exception.BusinessRuleException;
 import gn.departement.sigep.common.exception.NotFoundException;
+import gn.departement.sigep.communication.application.port.in.SmsUseCases;
 import gn.departement.sigep.delivery.application.port.in.DeliveryUseCases;
 import gn.departement.sigep.delivery.application.port.out.DeliveryPdfRenderer;
 import gn.departement.sigep.delivery.application.port.out.DeliveryRepository;
@@ -42,6 +43,7 @@ public class DeliveryService implements DeliveryUseCases {
     private final StockMovementUseCases stockMovementUseCases;
     private final DeliveryPdfRenderer pdfRenderer;
     private final TenantSettingsUseCases tenantSettingsUseCases;
+    private final SmsUseCases smsUseCases;
     private final String publicFrontendBaseUrl;
 
     public DeliveryService(
@@ -51,6 +53,7 @@ public class DeliveryService implements DeliveryUseCases {
             StockMovementUseCases stockMovementUseCases,
             DeliveryPdfRenderer pdfRenderer,
             TenantSettingsUseCases tenantSettingsUseCases,
+            SmsUseCases smsUseCases,
             @Value("${sigep.public-frontend-base-url}") String publicFrontendBaseUrl) {
         this.repository = repository;
         this.stockItemUseCases = stockItemUseCases;
@@ -58,6 +61,7 @@ public class DeliveryService implements DeliveryUseCases {
         this.stockMovementUseCases = stockMovementUseCases;
         this.pdfRenderer = pdfRenderer;
         this.tenantSettingsUseCases = tenantSettingsUseCases;
+        this.smsUseCases = smsUseCases;
         this.publicFrontendBaseUrl = publicFrontendBaseUrl;
     }
 
@@ -89,7 +93,20 @@ public class DeliveryService implements DeliveryUseCases {
                     "Livraison #" + saved.id(), null));
         }
 
-        return toView(saved, warehouse, itemsById(saved.lines()));
+        DeliveryView view = toView(saved, warehouse, itemsById(saved.lines()));
+        notifyRecipient(saved, view);
+        return view;
+    }
+
+    /** SMS envoyé au destinataire avec le lien de confirmation, en plus du QR imprimé sur le bon —
+     * utile si le document papier s'égare, ou pour confirmer avant même l'arrivée du livreur.
+     * {@code SmsUseCases#sendSms} ne lève jamais d'exception et n'envoie rien si le téléphone est
+     * vide : ne met donc jamais en péril la création du bon, déjà persistée à ce stade. */
+    private void notifyRecipient(Delivery delivery, DeliveryView view) {
+        String serviceName = view.serviceName() != null && !view.serviceName().isBlank() ? view.serviceName() : "SIGEP";
+        String message = serviceName + " : bon de livraison N° " + delivery.id() + " pour " + delivery.destinationName()
+                + ". Confirmez la réception ici : " + view.publicUrl();
+        smsUseCases.sendSms(delivery.destinationPhone(), message);
     }
 
     @Override
