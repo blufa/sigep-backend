@@ -14,6 +14,7 @@ import org.springframework.data.domain.PageRequest;
 import org.springframework.scheduling.annotation.Scheduled;
 import org.springframework.stereotype.Component;
 
+import java.time.DayOfWeek;
 import java.time.LocalDate;
 import java.time.format.DateTimeFormatter;
 import java.util.List;
@@ -43,6 +44,11 @@ public class AbsenceSmsNotificationScheduler {
     @Scheduled(cron = "0 0 12 * * *")
     public void notifyTodaysAbsences() {
         LocalDate today = LocalDate.now();
+        // Jour non ouvrable (même définition que le rapport mensuel, voir AttendanceService.buildMonthContext) :
+        // pas de pointage attendu, donc pas de notification d'absence.
+        if (today.getDayOfWeek() == DayOfWeek.SATURDAY || today.getDayOfWeek() == DayOfWeek.SUNDAY) {
+            return;
+        }
         for (Tenant tenant : tenantRepository.findAll()) {
             if (!tenant.active()) {
                 continue;
