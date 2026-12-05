@@ -28,6 +28,7 @@ import org.springframework.data.jpa.repository.Lock;
 import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
 
+import java.time.Clock;
 import java.time.DayOfWeek;
 import java.time.Instant;
 import java.time.LocalDate;
@@ -59,6 +60,7 @@ public class AttendanceService implements AttendanceUseCases {
     private final MonthlyAttendanceReportRenderer reportRenderer;
     private final MissionUseCases missionUseCases;
     private final LeaveUseCases leaveUseCases;
+    private final Clock clock;
 
     public AttendanceService(
             AttendanceRepository attendanceRepository,
@@ -68,7 +70,8 @@ public class AttendanceService implements AttendanceUseCases {
             TenantSettingsUseCases tenantSettingsUseCases,
             MonthlyAttendanceReportRenderer reportRenderer,
             MissionUseCases missionUseCases,
-            LeaveUseCases leaveUseCases) {
+            LeaveUseCases leaveUseCases,
+            Clock clock) {
         this.attendanceRepository = attendanceRepository;
         this.badgeUseCases = badgeUseCases;
         this.employeeRepository = employeeRepository;
@@ -77,6 +80,7 @@ public class AttendanceService implements AttendanceUseCases {
         this.reportRenderer = reportRenderer;
         this.missionUseCases = missionUseCases;
         this.leaveUseCases = leaveUseCases;
+        this.clock = clock;
     }
 
     @Override
@@ -103,7 +107,12 @@ public class AttendanceService implements AttendanceUseCases {
     }
 
     private ScanResult recordPunch(Employee employee, Long badgeId, String source, byte[] photo, String photoContentType) {
-        Instant now = Instant.now();
+        Instant now = clock.instant();
+        DayOfWeek dayOfWeek = now.atZone(ZONE).getDayOfWeek();
+        if (dayOfWeek == DayOfWeek.SATURDAY || dayOfWeek == DayOfWeek.SUNDAY) {
+            throw new BusinessRuleException(
+                    "NON_WORKING_DAY", "Le pointage n'est pas autorisé le week-end (jour non ouvrable).", HttpStatus.FORBIDDEN);
+        }
         Instant[] dayWindow = todayWindow(now);
         Direction direction = attendanceRepository
                 .findLastByEmployeeIdAndScannedAtBetween(employee.id(), dayWindow[0], dayWindow[1])

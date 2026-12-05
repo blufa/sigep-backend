@@ -7,7 +7,10 @@ import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.webmvc.test.autoconfigure.AutoConfigureMockMvc;
 import org.springframework.boot.test.context.SpringBootTest;
+import org.springframework.boot.test.context.TestConfiguration;
 import org.springframework.boot.testcontainers.service.connection.ServiceConnection;
+import org.springframework.context.annotation.Bean;
+import org.springframework.context.annotation.Primary;
 import org.springframework.http.MediaType;
 import org.springframework.test.context.TestPropertySource;
 import org.springframework.test.web.servlet.MockMvc;
@@ -16,6 +19,9 @@ import org.testcontainers.containers.PostgreSQLContainer;
 import org.testcontainers.junit.jupiter.Container;
 import org.testcontainers.junit.jupiter.Testcontainers;
 
+import java.time.Clock;
+import java.time.Instant;
+import java.time.ZoneId;
 import java.util.Map;
 
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
@@ -33,6 +39,19 @@ import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.
 // du dépôt) — cette migration de test les recrée (voir src/test/resources/db/testmigration).
 @TestPropertySource(properties = "spring.flyway.locations=classpath:db/migration,classpath:db/testmigration")
 class AttendanceScanFlowTest {
+
+    // Mardi fixe — le pointage est désormais refusé le week-end (voir
+    // AttendanceService.recordPunch), indépendant du jour réel d'exécution du test.
+    @TestConfiguration
+    static class FixedClockConfig {
+        // Nom différent du bean "clock" de production (ClockConfig) pour éviter un conflit de
+        // définition — @Primary le fait gagner lors de l'injection par type dans AttendanceService.
+        @Bean
+        @Primary
+        Clock fixedTestClock() {
+            return Clock.fixed(Instant.parse("2026-12-08T10:00:00Z"), ZoneId.of("Africa/Conakry"));
+        }
+    }
 
     @Container
     @ServiceConnection

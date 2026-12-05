@@ -19,7 +19,9 @@ import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
+import java.time.Clock;
 import java.time.Instant;
+import java.time.ZoneId;
 import java.util.Optional;
 
 import static org.assertj.core.api.Assertions.assertThat;
@@ -42,9 +44,12 @@ class AttendanceServiceTest {
     private final MonthlyAttendanceReportRenderer reportRenderer = mock(MonthlyAttendanceReportRenderer.class);
     private final MissionUseCases missionUseCases = mock(MissionUseCases.class);
     private final LeaveUseCases leaveUseCases = mock(LeaveUseCases.class);
+    // Mardi fixe — un jour ouvrable connu, indépendant du jour réel d'exécution du test (voir
+    // AttendanceService.recordPunch, qui rejette désormais les pointages le week-end).
+    private final Clock clock = Clock.fixed(Instant.parse("2026-12-08T10:00:00Z"), ZoneId.of("Africa/Conakry"));
     private final AttendanceService service = new AttendanceService(
             attendanceRepository, badgeUseCases, employeeRepository, positionRepository,
-            tenantSettingsUseCases, reportRenderer, missionUseCases, leaveUseCases);
+            tenantSettingsUseCases, reportRenderer, missionUseCases, leaveUseCases, clock);
 
     @BeforeEach
     void setTenant() {
