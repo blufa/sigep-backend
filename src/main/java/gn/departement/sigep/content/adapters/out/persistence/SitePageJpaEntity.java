@@ -35,4 +35,7 @@ class SitePageJpaEntity {
 
     @Column(columnDefinition = "TEXT")
     private String body;
+
+    @Column(name = "image_asset_id")
+    private Long imageAssetId;
 }

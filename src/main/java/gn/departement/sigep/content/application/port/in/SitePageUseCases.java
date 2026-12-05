@@ -9,7 +9,7 @@ public interface SitePageUseCases {
 
     /** Crée la ligne si elle n'existe pas encore pour ce tenant, la met à jour sinon — une seule
      * ligne par {@link PageKey} et par tenant, pas de notion d'identifiant côté appelant. */
-    SitePage upsert(PageKey pageKey, String body);
+    SitePage upsert(PageKey pageKey, String body, Long imageAssetId);
 
     /** Toutes les clés déjà renseignées pour le tenant courant (admin). */
     List<SitePage> list();
