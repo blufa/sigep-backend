@@ -42,7 +42,11 @@ public class WarehouseController {
     @PostMapping
     @PreAuthorize("hasRole('ADMIN')")
     public WarehouseResponse create(@Valid @RequestBody WarehouseRequest request) {
-        return WarehouseResponse.from(useCases.create(new WarehouseUseCases.CreateWarehouseCommand(request.name(), request.location())));
+        var initialStock = request.initialStock() == null ? null : request.initialStock().stream()
+                .map(line -> new WarehouseUseCases.InitialStockLine(line.itemId(), line.quantity()))
+                .toList();
+        return WarehouseResponse.from(useCases.create(
+                new WarehouseUseCases.CreateWarehouseCommand(request.name(), request.location(), initialStock)));
     }
 
     @PutMapping("/{id}")
