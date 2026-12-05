@@ -42,7 +42,10 @@ services:
       DB_PASSWORD: ${POSTGRES_PASSWORD}
       JWT_SECRET: ${JWT_SECRET}
       JWT_EXPIRATION_MINUTES: ${JWT_EXPIRATION_MINUTES:-480}
-      CORS_ALLOWED_ORIGINS: ${FRONT_URL}
+      # Liste séparée par des virgules — Spring convertit automatiquement en List<String>. Inclut à
+      # la fois l'appli de gestion (FRONT_URL) et le site vitrine public (SITE_URL), qui appelle
+      # /api/public/content/** directement depuis le navigateur (formulaire de contact).
+      CORS_ALLOWED_ORIGINS: ${FRONT_URL},${SITE_URL:-}
       # Encodée dans le QR des bons de livraison et des étiquettes article — sans cette variable,
       # elle retombe sur le défaut de application.yaml (http://localhost:3100), illisible depuis un
       # vrai téléphone. Réutilise FRONT_URL (même domaine que CORS_ALLOWED_ORIGINS ci-dessus).
@@ -65,6 +68,18 @@ services:
       - backend
     expose:
       - "3100"
+    networks: [web]
+
+  # Site vitrine public (sigep-site) — projet Next.js séparé, consomme uniquement
+  # /api/public/content/** du backend, jamais authentifié.
+  site:
+    image: ghcr.io/${GHCR_OWNER}/sigep-site:${SITE_TAG}
+    container_name: ${STACK}-site
+    restart: unless-stopped
+    depends_on:
+      - backend
+    expose:
+      - "3200"
     networks: [web]
 
 volumes:
