@@ -33,7 +33,7 @@ public class SitePageController {
     @PutMapping("/api/content/pages/{pageKey}")
     @PreAuthorize("hasRole('ADMIN')")
     public SitePageResponse upsert(@PathVariable PageKey pageKey, @RequestBody SitePageRequest request) {
-        return SitePageResponse.from(useCases.upsert(pageKey, request.body(), request.imageAssetId()));
+        return SitePageResponse.from(useCases.upsert(pageKey, request.title(), request.body(), request.imageAssetId()));
     }
 
     @GetMapping("/api/public/content/pages/{pageKey}")
