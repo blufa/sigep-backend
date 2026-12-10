@@ -1,5 +1,7 @@
 package gn.departement.sigep.businesscards.adapters.in.web;
 
+import gn.departement.sigep.businesscards.adapters.in.web.dto.BusinessCardSettingsRequest;
+import gn.departement.sigep.businesscards.adapters.in.web.dto.BusinessCardSettingsResponse;
 import gn.departement.sigep.businesscards.adapters.in.web.dto.BusinessCardSheetRequest;
 import gn.departement.sigep.businesscards.application.port.in.BusinessCardUseCases;
 import gn.departement.sigep.businesscards.application.port.out.BusinessCardView;
@@ -10,6 +12,7 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.PutMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RestController;
 
@@ -42,6 +45,18 @@ public class BusinessCardController {
     @PostMapping("/api/business-cards/sheet/cards")
     public java.util.List<BusinessCardView> sheetCardViews(@Valid @RequestBody BusinessCardSheetRequest request) {
         return request.employeeIds().stream().map(useCases::getCardView).toList();
+    }
+
+    @GetMapping("/api/employees/{employeeId}/business-card/settings")
+    public BusinessCardSettingsResponse getSettings(@PathVariable Long employeeId) {
+        return BusinessCardSettingsResponse.from(useCases.getSettings(employeeId));
+    }
+
+    @PutMapping("/api/employees/{employeeId}/business-card/settings")
+    public BusinessCardSettingsResponse updateSettings(
+            @PathVariable Long employeeId, @Valid @RequestBody BusinessCardSettingsRequest request) {
+        return BusinessCardSettingsResponse.from(
+                useCases.updateSettings(employeeId, request.showQrCode(), request.showWatermark(), request.customLogoAssetId()));
     }
 
     private ResponseEntity<byte[]> pdfResponse(byte[] pdf, String filename) {

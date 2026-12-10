@@ -33,6 +33,8 @@ class SitePageJpaEntity {
     @Column(name = "page_key", nullable = false, length = 50)
     private PageKey pageKey;
 
+    private String title;
+
     @Column(columnDefinition = "TEXT")
     private String body;
 

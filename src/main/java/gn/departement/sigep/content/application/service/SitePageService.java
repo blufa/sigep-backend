@@ -21,11 +21,11 @@ public class SitePageService implements SitePageUseCases {
     }
 
     @Override
-    public SitePage upsert(PageKey pageKey, String body, Long imageAssetId) {
+    public SitePage upsert(PageKey pageKey, String title, String body, Long imageAssetId) {
         SitePage existing = repository.findByPageKey(pageKey).orElse(null);
         SitePage toSave = existing != null
-                ? new SitePage(existing.id(), existing.tenantId(), pageKey, body, imageAssetId)
-                : new SitePage(null, TenantContext.get(), pageKey, body, imageAssetId);
+                ? new SitePage(existing.id(), existing.tenantId(), pageKey, title, body, imageAssetId)
+                : new SitePage(null, TenantContext.get(), pageKey, title, body, imageAssetId);
         return repository.save(toSave);
     }
 

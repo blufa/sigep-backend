@@ -21,7 +21,10 @@ class BusinessCardPdfGeneratorRenderTest {
                 "+224 655 11 11 11",
                 "dga@sniesm.gov.gn",
                 "Ministère de l'Éducation Nationale, de l'Alphabétisation, de l'Enseignement Technique et de la Formation Professionnelle",
-                "Service National des Infrastructures, Equipements Scolaires et Maintenance"
+                "Service National des Infrastructures, Equipements Scolaires et Maintenance",
+                true,
+                true,
+                null
         );
         byte[] pdf = generator.renderSingle(card);
         try (FileOutputStream out = new FileOutputStream("/tmp/bcardtest/card-fix3.pdf")) {

@@ -147,39 +147,42 @@ public class BusinessCardPdfGenerator implements BusinessCardRenderer {
         float contentWidth = CARD_WIDTH - 2 * paddingSide;
         float availableHeight = CARD_HEIGHT - paddingTop - footerHeight;
 
-        PdfPTable grid = new PdfPTable(2);
+        boolean showQrCode = card.showQrCode();
+        PdfPTable grid = new PdfPTable(showQrCode ? 2 : 1);
         grid.setTotalWidth(contentWidth);
         grid.setLockedWidth(true);
-        grid.setWidths(new float[]{21f, contentWidth / MM - 21f});
+        if (showQrCode) {
+            grid.setWidths(new float[]{21f, contentWidth / MM - 21f});
 
-        PdfPCell logoCell = new PdfPCell();
-        logoCell.setBorder(Rectangle.NO_BORDER);
-        logoCell.setVerticalAlignment(Element.ALIGN_TOP);
-        // Marge avant la ligne de séparation — sans ça le QR touche le filet, trop collé.
-        logoCell.setPaddingRight(2f * MM);
+            PdfPCell logoCell = new PdfPCell();
+            logoCell.setBorder(Rectangle.NO_BORDER);
+            logoCell.setVerticalAlignment(Element.ALIGN_TOP);
+            // Marge avant la ligne de séparation — sans ça le QR touche le filet, trop collé.
+            logoCell.setPaddingRight(2f * MM);
 
-        Image qrImage = qrCodeGenerator.generatePdfImage(buildVCard(card), 300);
-        qrImage.scaleAbsolute(19f * MM, 19f * MM);
-        qrImage.setAlignment(Image.ALIGN_CENTER);
-        logoCell.addElement(qrImage);
+            Image qrImage = qrCodeGenerator.generatePdfImage(buildVCard(card), 300);
+            qrImage.scaleAbsolute(19f * MM, 19f * MM);
+            qrImage.setAlignment(Image.ALIGN_CENTER);
+            logoCell.addElement(qrImage);
 
-        Font contactFont = FontFactory.getFont(FontFactory.HELVETICA_BOLD, 4.2f, GRAY_MUTED);
-        Chunk contactChunk = new Chunk("CONTACT", contactFont);
-        contactChunk.setCharacterSpacing(0.14f * 4.2f);
-        Paragraph contactLabel = new Paragraph(contactChunk);
-        contactLabel.setAlignment(Element.ALIGN_CENTER);
-        contactLabel.setSpacingBefore(0.8f * MM);
-        logoCell.addElement(contactLabel);
+            Font contactFont = FontFactory.getFont(FontFactory.HELVETICA_BOLD, 4.2f, GRAY_MUTED);
+            Chunk contactChunk = new Chunk("CONTACT", contactFont);
+            contactChunk.setCharacterSpacing(0.14f * 4.2f);
+            Paragraph contactLabel = new Paragraph(contactChunk);
+            contactLabel.setAlignment(Element.ALIGN_CENTER);
+            contactLabel.setSpacingBefore(0.8f * MM);
+            logoCell.addElement(contactLabel);
 
-        grid.addCell(logoCell);
+            grid.addCell(logoCell);
+        }
 
         Font ministryFont = FontFactory.getFont(FontFactory.HELVETICA, 5.4f, GRAY_TEXT);
 
         PdfPCell textCell = new PdfPCell();
-        textCell.setBorder(Rectangle.LEFT);
+        textCell.setBorder(showQrCode ? Rectangle.LEFT : Rectangle.NO_BORDER);
         textCell.setBorderColor(GRAY_BORDER);
         textCell.setBorderWidthLeft(0.6f);
-        textCell.setPaddingLeft(3.5f * MM);
+        textCell.setPaddingLeft(showQrCode ? 3.5f * MM : 0f);
         textCell.setVerticalAlignment(Element.ALIGN_TOP);
 
         Paragraph ministry = new Paragraph(
@@ -190,7 +193,7 @@ public class BusinessCardPdfGenerator implements BusinessCardRenderer {
         ministry.setSpacingAfter(2f * MM);
         textCell.addElement(ministry);
 
-        Image sigle = image("sniesm-sigle.png", 45f);
+        Image sigle = resolveLogo(card, 45f);
         sigle.setAlignment(Image.ALIGN_CENTER);
         textCell.addElement(sigle);
         grid.addCell(textCell);
@@ -210,10 +213,13 @@ public class BusinessCardPdfGenerator implements BusinessCardRenderer {
     private void drawVerso(PdfContentByte canvas, float cardX, float cardTopY, BusinessCardView card) throws IOException {
         // Filigrane du logo ministère, centré (left:50%,top:54%,transform:translate(-50%,-50%)) —
         // dessiné en premier pour rester SOUS le texte, 36mm, opacité 14% (plus visible qu'avant).
-        float watermarkWidth = 34f;
-        float watermarkHeight = watermarkWidth * imageRatio("logo-mena-etfp.png");
-        placeImage(canvas, "logo-mena-etfp.png", cardX, cardTopY,
-                42.5f - watermarkWidth / 2f, 36f - watermarkHeight / 2f, watermarkWidth, 0.26f);
+        // Masquable par employé (demande du DG, qui n'en veut pas sur sa carte).
+        if (card.showWatermark()) {
+            float watermarkWidth = 34f;
+            float watermarkHeight = watermarkWidth * imageRatio("logo-mena-etfp.png");
+            placeImage(canvas, "logo-mena-etfp.png", cardX, cardTopY,
+                    42.5f - watermarkWidth / 2f, 36f - watermarkHeight / 2f, watermarkWidth, 0.26f);
+        }
 
         placeImage(canvas, "armoiries-guinee.png", cardX, cardTopY, 3.4f, 3f, 10.5f, null);
         placeImage(canvas, "embleme-guinee.png", cardX, cardTopY,
@@ -427,6 +433,19 @@ public class BusinessCardPdfGenerator implements BusinessCardRenderer {
     }
 
     // ───────────────────────── Images ─────────────────────────
+
+    /** Logo affiché sur le recto — le logo personnalisé de l'employé s'il en a téléversé un
+     * (demande du client : certains employés veulent leur propre logo), sinon le sigle SNIESM par
+     * défaut. */
+    private Image resolveLogo(BusinessCardView card, float widthMm) throws IOException {
+        if (card.customLogo() != null && card.customLogo().length > 0) {
+            Image source = Image.getInstance(card.customLogo());
+            float heightMm = widthMm * (source.getHeight() / source.getWidth());
+            source.scaleAbsolute(widthMm * MM, heightMm * MM);
+            return source;
+        }
+        return image("sniesm-sigle.png", widthMm);
+    }
 
     private Image image(String resourceName, float widthMm) throws IOException {
         Image source = loadImage(resourceName);
